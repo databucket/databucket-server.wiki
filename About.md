@@ -15,7 +15,8 @@ The base API endopoints and methods are documented using Swagger. These allows t
 In Databucket fontend, you can administrate projects and work on collected data.
 
 ## Key features
-* Multitenant architecture
+* ### Multitenant architecture
+For better data management, you can create multiple isolated projects. Each Databucket user can have access to many projects.
 * Two levels user privileges
 * CRUD for test data
 * Data reservation
