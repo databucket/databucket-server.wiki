@@ -3,7 +3,7 @@
 **Databucket** is a flexible test data manager designed for the software development teams. It delivers features to effectively create and maintain test data and metadata for extensive tests on mutliple projects, multiple environments and various tools at the same time. **Databucket** stores data in a database as elastic structures which gives you ready approach for constanly changing test data.
 
 ## Who is this wiki for?
-This wiki is dedicated for users who want to use or administrate Databucket. Here you can find details explanation for every Databucket feature. Furthermore, if there is anything unclear, you can also create Github task with your question or just ask on this [Slack channel](https://databucketworkspace.slack.com/archives/C0100DDGBT8). 
+This wiki is dedicated for users who want to use or administrate Databucket. Here you can find details explanation for every Databucket feature. Furthermore, if there is anything unclear, you can also create Github task with your question or just ask on this  [[https://databucketworkspace.slack.com/archives/C0100DDGBT8|Slack channel]].
 
 ## Components
 * ### Database
