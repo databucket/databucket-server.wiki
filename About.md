@@ -12,8 +12,7 @@ This wiki is dedicated for users who want to use or administrate Databucket. Her
 * ### RESTfull API
 The base API endopoints and methods are documented using Swagger. These allows to use create, read, modify, delete and reserve data. The access to this documentation is available directly from Databucket frontend.
 * ### GUI 
-In Databucket fontend, you can administrate projects and also work on data.
-
+In Databucket fontend, you can administrate projects and work on collected data.
 
 ## Key features
 * Multitenant architecture
