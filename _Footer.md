@@ -1,1 +1,1 @@
-![Logo](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/Logo-blue-30.png)
+![Logo](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/common/Logo-blue-20-spaces.png)
