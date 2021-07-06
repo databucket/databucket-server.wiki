@@ -3,15 +3,20 @@
 * [Home](https://github.com/databucket/databucket-app/wiki)
 
 **Project**
+* Data
+
+**Settings**
+* Teams
+* Users
+* Classes
+* Enums
 * Groups
-* Buckets list
-* Buckets tabs
-* Bucket data
-* User profile
-* Replace project
-* API
-* Settings
-* Info
+* Buckets
+* Tags
+* Columns
+* Filters
+* Views
+* Tasks
 
 **Management**
 * Projects
