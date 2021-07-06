@@ -3,7 +3,7 @@
 * [Home](https://github.com/databucket/databucket-app/wiki)
 
 **Work in the project**
-* Navigation
+* [Navigation](https://github.com/databucket/databucket-app/wiki/Navigation)
 * Searching
 * Filtering
 * CRUD data
