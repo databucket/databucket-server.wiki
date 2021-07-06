@@ -2,7 +2,7 @@
 
 * [Home](https://github.com/databucket/databucket-app/wiki)
 
-**Work in project**
+**Work in the project**
 * Navigation
 * Searching
 * Filtering
@@ -14,7 +14,7 @@
 * Export
 * API
 
-**Configure project**
+**Configure the project**
 * Teams
 * Users
 * Classes
