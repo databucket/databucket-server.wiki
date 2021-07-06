@@ -14,7 +14,7 @@
 * Export
 * API
 
-**Configure the project**
+**Project settings**
 * Teams
 * Users
 * Classes
