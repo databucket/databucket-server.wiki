@@ -2,11 +2,19 @@
 
 * [Home](https://github.com/databucket/databucket-app/wiki)
 
-**Project data**
+**Work in project**
 * Navigation
-* Data table
+* Searching
+* Filtering
+* CRUD data
+* Data reservation
+* Data details
+* Data history
+* Tasks execution
+* Export
+* API
 
-**Project settings**
+**Configure project**
 * Teams
 * Users
 * Classes
