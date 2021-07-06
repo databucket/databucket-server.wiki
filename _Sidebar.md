@@ -2,10 +2,10 @@
 
 * [Home](https://github.com/databucket/databucket-app/wiki)
 
-**Project**
+**Project data**
 * Data
 
-**Settings**
+**Project settings**
 * Teams
 * Users
 * Classes
