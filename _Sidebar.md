@@ -3,7 +3,8 @@
 * [Home](https://github.com/databucket/databucket-app/wiki)
 
 **Project data**
-* Data
+* Navigation
+* Data table
 
 **Project settings**
 * Teams
