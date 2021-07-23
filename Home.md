@@ -15,12 +15,15 @@ The base API endopoints and methods are documented using Swagger. These allows t
 In Databucket fontend, you can administrate projects and work on collected data.
 
 ## Key features
-* ### Multitenant architecture
-For better data management, you can create multiple isolated projects. Each Databucket user can have access to many projects.
-* Two levels user privileges
-* CRUD for test data
+* Project managment
+For better data management, you can create multiple isolated projects in one Databucket instance. Each Databucket user can have access to many projects.
+* Two levels of user privileges
+First, you set up user roles witch grant access to API, fontend, project setttings or projects management. Second, in the project settings, you can set up user access to groups, buckets or views, indirectly by user teams or user roles and directly to user.
 * Data reservation
-* Orphaned data protection
+In addition to the standard CRUD methods, you can use "reserve" method. Reserve method ensures to get unreserved data.
+* Not reserved data protection
+You can hide not reserved data, then users without ADMIN role can see data only after reservation, when they are owners of the data. Users with ADMIN role, see all data.
 * History of data changes
-* Multi-view for data
-
+Enabling on bucket the history functionality, allows on detailed tracking of creating and modifying collected data.
+* Multiple views
+You can define multiple views for buckets. Every view have predefined columns, can have filter and you can configure user access and enabled features.
