@@ -6,12 +6,12 @@
 * [Navigation](https://github.com/databucket/databucket-app/wiki/Navigation)
 * [Searching](https://github.com/databucket/databucket-app/wiki/Searching)
 * [Filtering](https://github.com/databucket/databucket-app/wiki/Filtering)
-* [Create/modify/remove data](https://github.com/databucket/databucket-app/wiki/Create/modify/remove data)
-* [Data reservation](https://github.com/databucket/databucket-app/wiki/Data reservation)
-* [Data details](https://github.com/databucket/databucket-app/wiki/Data details)
-* [Data history](https://github.com/databucket/databucket-app/wiki/Data history)
-* [Tasks execution](https://github.com/databucket/databucket-app/wiki/Tasks execution)
-* [Data export](https://github.com/databucket/databucket-app/wiki/Data export)
+* [Create/modify/remove data](https://github.com/databucket/databucket-app/wiki/Create/modify/remove-data)
+* [Data reservation](https://github.com/databucket/databucket-app/wiki/Data-reservation)
+* [Data details](https://github.com/databucket/databucket-app/wiki/Data-details)
+* [Data history](https://github.com/databucket/databucket-app/wiki/Data-history)
+* [Tasks execution](https://github.com/databucket/databucket-app/wiki/Tasks-execution)
+* [Data export](https://github.com/databucket/databucket-app/wiki/Data-export)
 * [API](https://github.com/databucket/databucket-app/wiki/API)
 
 **Project settings**
