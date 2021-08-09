@@ -1,5 +1,16 @@
 # Defining teams in the project
 ### Required rule: ADMIN
 
-Creating teams is optional. Teams are used to grant indirectly permitions to users. Instead of granting permissions to users, you can grant permissions to the team. This concerns granting permissions for buckets, groups and views. You can find this configuration in the "Access via team" column.
+Creating teams is optional. A user can be assigned to many teams. We can assign any number of users to the team. Teams are used to grant indirectly permitions to users. Instead of granting permissions to users, you can grant permissions to the team. A user inherits permissions from all teams to which he is assigned. This concerns granting permissions for **buckets**, **group**s and **views**. You can find this configuration in the **"Access via team"** column.
+
+### Fields: 
+* **Name** - team name (*)
+* **Description** - explanatory description (*)
+* **Users** - number of users assigned to this team
+* **Created by** - creator name
+* **Created at** - creation date and time
+* **Modified by** - last modifier (*)
+* **Modified at** - last modification date and time (*)
+
+(*) Displayed in the team selection window.
 
