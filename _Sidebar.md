@@ -6,7 +6,7 @@
 * [Navigation](https://github.com/databucket/databucket-app/wiki/Navigation)
 * Searching
 * Filtering
-* CRUD data
+* Create/modify/remove data
 * Data reservation
 * Data details
 * Data history
