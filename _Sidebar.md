@@ -5,28 +5,28 @@
 **Work in the project**
 * [Navigation](https://github.com/databucket/databucket-app/wiki/Navigation)
 * [Searching](https://github.com/databucket/databucket-app/wiki/Searching)
-* Filtering
-* Create/modify/remove data
-* Data reservation
-* Data details
-* Data history
-* Tasks execution
-* Export
-* API
+* [Filtering](https://github.com/databucket/databucket-app/wiki/Filtering)
+* [Create/modify/remove data](https://github.com/databucket/databucket-app/wiki/Create/modify/remove data)
+* [Data reservation](https://github.com/databucket/databucket-app/wiki/Data reservation)
+* [Data details](https://github.com/databucket/databucket-app/wiki/Data details)
+* [Data history](https://github.com/databucket/databucket-app/wiki/Data history)
+* [Tasks execution](https://github.com/databucket/databucket-app/wiki/Tasks execution)
+* [Data export](https://github.com/databucket/databucket-app/wiki/Data export)
+* [API](https://github.com/databucket/databucket-app/wiki/API)
 
 **Project settings**
-* Teams
-* Users
-* Classes
-* Enums
-* Groups
-* Buckets
-* Tags
-* Columns
-* Filters
-* Views
-* Tasks
+* [Teams](https://github.com/databucket/databucket-app/wiki/Teams)
+* [Users](https://github.com/databucket/databucket-app/wiki/Users)
+* [Classes](https://github.com/databucket/databucket-app/wiki/Classes)
+* [Enums](https://github.com/databucket/databucket-app/wiki/Enums)
+* [Groups](https://github.com/databucket/databucket-app/wiki/Groups)
+* [Buckets](https://github.com/databucket/databucket-app/wiki/Buckets)
+* [Tags](https://github.com/databucket/databucket-app/wiki/Tags)
+* [Columns](https://github.com/databucket/databucket-app/wiki/Columns)
+* [Filters](https://github.com/databucket/databucket-app/wiki/Filters)
+* [Views](https://github.com/databucket/databucket-app/wiki/Views)
+* [Tasks](https://github.com/databucket/databucket-app/wiki/Tasks)
 
 **Management**
-* Projects
-* Users
+* [Projects](https://github.com/databucket/databucket-app/wiki/Projects)
+* [Users](https://github.com/databucket/databucket-app/wiki/Users)
