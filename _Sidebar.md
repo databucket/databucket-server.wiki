@@ -4,7 +4,7 @@
 
 **Work in the project**
 * [Navigation](https://github.com/databucket/databucket-app/wiki/Navigation)
-* Searching
+* [Searching](https://github.com/databucket/databucket-app/wiki/Searching)
 * Filtering
 * Create/modify/remove data
 * Data reservation
