@@ -1,10 +1,10 @@
 ### Customizing users in the project
 ### Required rule: ADMIN
 
-Creating and assigning users to the project is possible in the management module. Here we can only assign a user to a team.
+Creating and assigning users to the project is possible in the management module. Here we can only assign a user to teams.
 
 ### Fields: 
-* **Name** - team name (*)
+* **Name** - user name (*)
 * **Roles** - user roles
 * **Teams** - number of teams the user is assigned to
 * **Created by** - creator name
