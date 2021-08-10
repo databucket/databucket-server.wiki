@@ -16,4 +16,4 @@ Creating groups is optional. Groups help organize buckets in Databucket frontend
 * **Modified by** - last modifier (*)
 * **Modified at** - last modification date and time (*)
 
-(*) Displayed in the team selection window.
+(*) Displayed in the group selection window.
