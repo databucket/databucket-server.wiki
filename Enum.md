@@ -1,7 +1,7 @@
-# Defining enums in the project
+# Defining enum in the project
 ### Required rule: ADMIN
 
-Creating enums is optional. Based on the enums, you can strictly define the values that the property takes.
+Creating enums is optional. Based on the enums, you can strictly define the values that the property takes. In addition, each enum element contains a representative text or icon.
 
 ### Enum fields: 
 * **Name** - enum name (*)
