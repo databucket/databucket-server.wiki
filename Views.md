@@ -6,10 +6,10 @@ You need to define views to see buckets data.
 ### View fields: 
 * **Name** - view name (showing in the view list)
 * **Description** - explanatory description (showing in the head of data table)
-* **Columns** - ddd
-* **Filter** - ddd
-* **Show in buckets** - ddd
-* **Show by classes** - ddd
+* **Columns** - columns definition
+* **Filter** - filter definition
+* **Show in buckets** - number of buckets for which the view is available
+* **Show by classes** - number of classes for which the view is available
 * **Access for user** - number of users assigned to the view directly
 * **Access via role** - rule name witch access to the view (ADMIN or MEMBER)
 * **Access via team** - number of teams with access to the view
