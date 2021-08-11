@@ -1,5 +1,5 @@
 # Defining enum in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Creating enums is optional. Based on the enums, you can strictly define the values that the property takes. In addition, each enum element contains a representative text or icon.
 
