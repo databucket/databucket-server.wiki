@@ -1,5 +1,5 @@
 # Defining buckets in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Bucket is the primary item in Databucket. It is used to store data and history of changes.
 
