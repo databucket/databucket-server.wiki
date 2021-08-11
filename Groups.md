@@ -1,5 +1,5 @@
 # Defining groups in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Creating groups is optional. Groups help organize buckets in Databucket frontend.
 
