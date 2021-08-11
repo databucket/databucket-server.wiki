@@ -1,5 +1,5 @@
 # Defining tags in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Creating tags is optional. Each bucket includes a tag field. This field is used to filter data. Filtering by tag is much faster than filtering by properties.
 
