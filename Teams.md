@@ -1,5 +1,5 @@
 # Defining teams in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Creating teams is optional. A user can be assigned to many teams. We can assign any number of users to the team. Teams are used to grant indirectly permitions to users. Instead of granting permissions to users, you can grant permissions to the team. A user inherits permissions from all teams to which he is assigned. This concerns granting permissions for **buckets**, **group**s and **views**. You can find this configuration in the **"Access via team"** column.
 
