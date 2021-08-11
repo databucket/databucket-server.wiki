@@ -1,5 +1,5 @@
 # Defining columns in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Definition of columns are required to create views.
 
