@@ -1,15 +1,25 @@
-### Customizing users in the project
-### Required user role: ADMIN
+# User management
+### Required user role: SUPER
 
-Creating and assigning users to the project is possible in the management module. Here we can only assign a user to teams.
+Here you can create or modify users and assign them to the projects.
+You cannot change the username or delete it.
 
 ### User fields: 
-* **Name** - user name (*)
-* **Roles** - user roles
-* **Teams** - number of teams the user is assigned to
+* **Enabled** - only enabled users can login
+* **Name** - [unique] user name (*)
+* **Roles** - user roles (*)
+* **Description** - explanatory description
+* **Expiration date** - end date of the users's access to the assigned projects
+* **Projects** - number of projects the user is assigned to
 * **Created by** - creator name
 * **Created at** - creation date and time
 * **Modified by** - last modifier (*)
 * **Modified at** - last modification date and time (*)
 
-(*) Displayed in the user selection window.
+(*) Displayed in the users selection dialog.
+
+### User roles:
+* **SUPER** - access to project/user management
+* **ADMIN** - access to project administration
+* **MEMBER** - access to assinged projects (FRONTED & API)
+* **ROBOT** - access to assigned projects (base part of the API)
