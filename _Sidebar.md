@@ -1,6 +1,7 @@
 **Wiki**
 
 * [Home](https://github.com/databucket/databucket-app/wiki)
+* [Installation](https://github.com/databucket/databucket-app/wiki/Installation)
 
 **Work in the project**
 * [Navigation](https://github.com/databucket/databucket-app/wiki/Navigation)
