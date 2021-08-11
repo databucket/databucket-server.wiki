@@ -2,6 +2,7 @@
 ### Required user role: SUPER
 
 To work with Databucket, you have to first create project. The projects are isolated from each other. You can assign multiple users to the project.
+You can not remove project.
 
 ### Project fields: 
 * **Id** - [unique] project id (*)
