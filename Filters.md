@@ -1,5 +1,5 @@
 # Defining filters in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Creating filters is optional. Filters are use to create views or tasks.
 
