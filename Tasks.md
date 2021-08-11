@@ -1,9 +1,9 @@
 # Defining tasks in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Creating tasks is optional. Based on tasks, you can easly modify or remove large amount of data at the same time.
 
-### Tasks fields: 
+### Task fields: 
 * **Name** - task name (*)
 * **Description** - explanatory description
 * **Class support** - class name (links properties in the task action definition)
