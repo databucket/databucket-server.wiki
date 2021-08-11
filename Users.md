@@ -1,7 +1,7 @@
 # User management
 ### Required user role: SUPER
 
-Here you can create or modify users and assign them to the projects.
+Here, you can create or modify user, assign him to the projects and reset his password.
 You cannot change the username or delete it.
 
 ### User fields: 
