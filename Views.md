@@ -1,5 +1,5 @@
 # Defining views in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 You need to define views to see buckets data.
 
