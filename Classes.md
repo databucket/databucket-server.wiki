@@ -1,5 +1,5 @@
 # Defining classes in the project
-### Required rule: ADMIN
+### Required user role: ADMIN
 
 Creating classes is optional. A class is a set of defined properties. Based on the class definition, it is easier to define columns, filters or tasks.
 
