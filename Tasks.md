@@ -1,1 +1,18 @@
-Tasks
+# Defining tasks in the project
+### Required rule: ADMIN
+
+Creating tasks is optional. Based on tasks, you can easly modify or remove large amount of data at the same time.
+
+### Tasks fields: 
+* **Name** - task name (*)
+* **Description** - explanatory description
+* **Class support** - class name (links properties in the task action definition)
+* **Filter** - filter definition (task action will be executed on filtered data)
+* **Show in buckets** - number of buckets for which the task is available
+* **Show by classes** - number of classes for which the task is available
+* **Created by** - creator name
+* **Created at** - creation date and time
+* **Modified by** - last modifier
+* **Modified at** - last modification date and time
+
+(*) Displayed in the task selection list.
