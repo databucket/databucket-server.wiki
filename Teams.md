@@ -12,4 +12,4 @@ Creating teams is optional. A user can be assigned to many teams. We can assign 
 * **Modified by** - last modifier (*)
 * **Modified at** - last modification date and time (*)
 
-(*) Displayed in the team selection window.
+(*) Displayed in the team selection dialog.
