@@ -29,6 +29,6 @@ Suppose you have the following files in your directory:
 * databucket-3.0.0.jar
 
 Then, from the command line you need to run:
-```
+```bash
 java -jar "-Dspring.profiles.active=dev" databucket-server-3.0.0.jar
 ```
