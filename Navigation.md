@@ -1,3 +1,4 @@
+### Required user role: MEMBER
 Here is the Databucket project view. It is the place where you can work on stored data.
 
 ![Working in the project](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/project-navigation.png)
