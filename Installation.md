@@ -1,10 +1,10 @@
 ## Prerequisits
 
-1. **PostgreSQL database**
+**PostgreSQL database**
 
 Databucket works only with PosgreSQL server. It has been tested on PosgreSQL v13, but it should also works on verstion v10+. Before configuration, you need to create an empty database dedicated only for Databucket.
 
-2. **Databucket server JAR file.**
+**Databucket server JAR file.**
 
 You can download the latest Databucket server release from [Releases](https://github.com/databucket/databucket-server/releases/latest) page, or you can build it by yourself. The descrption how to do this you can find in the [README.md](https://github.com/databucket/databucket-server/blob/master/README.md).
 
