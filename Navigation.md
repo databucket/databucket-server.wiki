@@ -2,6 +2,12 @@ The following picture shows how example project looks like.
 
 ![Working in the project](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/project-navigation.png)
 
-* Groups - here you can see selected group of buckets. 
-
-The page is under construction :)
+* **Groups** - a list of groups assigned to the user. 
+* **Bucket list** - a list of buckets pinned to selected group.
+* **Bucket tabs** - opened buckets.
+* **User profile** - here you can see your user name, change theme or logout.
+* **Projects** - the list of accessible projects (visible when a user is assigned at least to two projects).
+* **Api documentation** - Swagger API documentation for the endpoints used to work on data (available for users with **ROBOT** role).
+* **Project configuration** - current project configuraiton (available for users with **ADMIN** role).
+* **Management** - users & projects management (available for users with **SUPER** role).
+* **Application info** - application version, some important links, technology stack.
