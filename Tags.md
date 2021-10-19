@@ -3,6 +3,8 @@
 
 Creating tags is optional. Each bucket includes a tag field. This field is used to filter data. Filtering by tag is much faster than filtering by properties.
 
+![Tags](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/tags.PNG)
+
 ### Tag fields: 
 * **Id** - [unique] tag id
 * **Name** - tag name
