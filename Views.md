@@ -3,6 +3,8 @@
 
 You need to define views to see buckets data.
 
+![Views](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/views.PNG)
+
 ### View fields: 
 * **Name** - view name (showing in the view list)
 * **Description** - explanatory description (showing in the head of data table)
