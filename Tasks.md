@@ -3,6 +3,8 @@
 
 Creating tasks is optional. Based on tasks, you can easly modify or remove large amount of data at the same time.
 
+![Tasks](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/tasks.PNG)
+
 ### Task fields: 
 * **Name** - task name (*)
 * **Description** - explanatory description
