@@ -30,4 +30,4 @@
 
 **Management**
 * [Projects](https://github.com/databucket/databucket-app/wiki/Projects)
-* [Users](https://github.com/databucket/databucket-app/wiki/Users)
+* [Users](https://github.com/databucket/databucket-app/wiki/Manage-users)
