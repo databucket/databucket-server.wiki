@@ -3,6 +3,8 @@
 
 Creating enums is optional. Based on the enums, you can strictly define the values that the property takes. In addition, each enum element contains a representative text or icon.
 
+![Enums](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/enums.PNG)
+
 ### Enum fields: 
 * **Name** - enum name (*)
 * **Description** - explanatory description (*)
