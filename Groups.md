@@ -3,6 +3,8 @@
 
 Creating groups is optional. Groups help organize buckets in Databucket frontend.
 
+![Groups](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/groups.PNG)
+
 ### Group fields: 
 * **Short name** - short group name (1-5 characters) (*)
 * **Name** - group name (5-30 characters) (*)
