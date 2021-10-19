@@ -3,6 +3,8 @@
 
 Definition of columns are required to create views.
 
+![Columns](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/columns.PNG)
+
 ### Columns fields: 
 * **Name** - columns name (*)
 * **Description** - explanatory description (*)
