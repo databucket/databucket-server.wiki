@@ -4,6 +4,8 @@
 Here, you can create or modify user, assign him to the projects and reset his password.
 You cannot change the username or delete it.
 
+![Users](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/users.PNG)
+
 ### User fields: 
 * **Enabled** - only enabled users can login
 * **Name** - [unique] user name (*)
