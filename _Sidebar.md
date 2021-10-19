@@ -29,5 +29,5 @@
 * [Tasks](https://github.com/databucket/databucket-app/wiki/Tasks)
 
 **Management**
-* [Projects](https://github.com/databucket/databucket-app/wiki/Projects)
+* [Projects](https://github.com/databucket/databucket-app/wiki/Manage-projects)
 * [Users](https://github.com/databucket/databucket-app/wiki/Manage-users)
