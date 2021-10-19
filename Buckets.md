@@ -3,6 +3,8 @@
 
 Bucket is the primary item in Databucket. It is used to store data and history of changes.
 
+![Buckets](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/buckets.PNG)
+
 ### Bucket fields: 
 * **Icon** - representative icon
 * **Name** - [unique] bucket name (*)
