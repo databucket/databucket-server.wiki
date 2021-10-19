@@ -3,6 +3,8 @@
 
 Creating classes is optional. A class is a set of defined properties. Based on the class definition, it is easier to define columns, filters or tasks.
 
+![Classes](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/classes.PNG)
+
 ### Class fields: 
 * **Name** - class name (*)
 * **Description** - explanatory description (*)
