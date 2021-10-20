@@ -2,6 +2,7 @@
 
 * [Home](https://github.com/databucket/databucket-app/wiki)
 * [Installation](https://github.com/databucket/databucket-app/wiki/Installation)
+* [Roles & Permissions](https://github.com/databucket/databucket-app/wiki/User-roles-&-permissions)
 
 **Work in the project**
 * [Navigation](https://github.com/databucket/databucket-app/wiki/Navigation)
