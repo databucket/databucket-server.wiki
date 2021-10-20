@@ -36,3 +36,9 @@ Then, from the command line, you need to run:
 ```
 java -jar "-Dspring.profiles.active=dev" databucket-server-3.0.0.jar
 ```
+## Database initialization
+The database is initialize during first Databucket startup. In this process, the application creates tables and default user account with **SUPER** role. Use this account to create your personal account. After that, set this user as disabled.
+
+Default user credentials:
+- User name: **super**
+- User password: **super**
