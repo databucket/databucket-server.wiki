@@ -22,6 +22,7 @@ Custom permittion: **`(access for user) or ((access via role) and (access via te
 | User role     | Result access | Access for user  | Access via role | Access via team |
 | :-----------: | :-----------: | :--------------: | :-------------: | :-------------: |
 | MEMBER        | 👍🏻            | + |  |  |
+| ADMIN         | 👍🏻            | + |  |  |
 | MEMBER        | 👍🏻            | | MEMBER | |
 | ADMIN         | 👎🏻            | | MEMBER | |
 | MEMBER        | 👍🏻            | | MEMBER | + |
@@ -29,3 +30,4 @@ Custom permittion: **`(access for user) or ((access via role) and (access via te
 | MEMBER        | 👍🏻            | + | MEMBER | + |
 | ADMIN         | 👍🏻            | + | MEMBER | + |
 | MEMBER        | 👍🏻            | | | + |
+| ADMIN         | 👍🏻            | | | + |
