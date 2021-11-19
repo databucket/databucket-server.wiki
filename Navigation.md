@@ -1,3 +1,5 @@
+## Project data
+
 ### Required user role: MEMBER
 Here is the Databucket project view. It is the place where you can work on stored data.
 
@@ -12,3 +14,15 @@ Here is the Databucket project view. It is the place where you can work on store
 * **Project configuration** - current project configuraiton (available for users with **ADMIN** role).
 * **Management** - users & projects management (available for users with **SUPER** role).
 * **Application info** - application version, some important links, technology stack.
+
+## Project settings
+
+### Required user role: ADMIN
+
+<in progress>
+
+## Management
+
+### Required user role: SUPER
+
+<in progress>
