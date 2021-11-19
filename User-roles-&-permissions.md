@@ -13,9 +13,19 @@ Databucket has two-tier permission architecture. Each user can be assigned multi
 - You can assign custom access for user to **buckets**, **groups** and **views**.
 - The custom access can be assigned directly for **user** or by user **role** and/or **team**.
 
+Custom permittion: **`(access for user) or ((access via role) and (access via team))`**
+- **access for user** - empty is treated as false
+- **access via role** - empty is treated as true
+- **access via team** - empty is treated as true
+
 ### Examples for custom permissions
-|               | Artifact configuration|    
-| User role     | Access for user  | Access via role | Access via team | Result access |
-| ------------- | -------------    | ------------- | ------------- |
-| Content Cell  | Content Cell     | Content Cell  | fff |
-| Content Cell  | Content Cell     | Content Cell  | ff |
+| User role     | Result access | Access for user  | Access via role | Access via team |
+| :-----------: | :-----------: | :--------------: | :-------------: | :-------------: |
+| MEMBER        | 👍🏻            | + |  |  |
+| MEMBER        | 👍🏻            | | MEMBER | |
+| ADMIN         | 👎🏻            | | MEMBER | |
+| MEMBER        | 👍🏻            | | MEMBER | + |
+| ADMIN         | 👎🏻            | | MEMBER | + |
+| MEMBER        | 👍🏻            | + | MEMBER | + |
+| ADMIN         | 👍🏻            | + | MEMBER | + |
+| MEMBER        | 👍🏻            | | | + |
