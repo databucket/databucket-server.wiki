@@ -1,0 +1,25 @@
+## Fields, properties & functions
+
+### Base fields
+* **id** - (Numeric) data id
+* **tagId** - (Numeric) tag id
+* **owner** - (String) the user name that reserved data
+* **reserved** - (Boolean) is data reserved or not
+* **properties** - (JSON) properties defined by users
+* **createdAt** - (Datetime) date and time of creation
+* **createdBy** - (String) the user name that created data
+* **modifiedAt** - (Datetime) date and time of the last modification
+* **modifiedBy** - (String) the user name that last modified data
+
+### Properties
+Data stored in the properties field. This are defined by users. Use JSON path to refer to the property.
+Examples:
+* **$.name** - returns the **"name"** property from **root** node
+* **$.address.street** - returns the **"street"** property from **"address"** subnode
+
+### Properties functions
+* **$.property.exists()** - Whether the property exists
+* **$.property.notExists()** - Whether the property not exists
+* **$.property.isNull()** - Whether the property is null
+* **$.property.isNotNull()** - Whether the property is not null
+* **$.property.length()** - the number of elements in the array
