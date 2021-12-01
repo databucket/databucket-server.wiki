@@ -21,7 +21,7 @@ The following rules:
 ```
 are interpretted as:
 ```
-id > 10 and $.name == John
+id > 10 and $.name == "John"
 ```
 
 There is also possibility to set manifestly the logical operator:
