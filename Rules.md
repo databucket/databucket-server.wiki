@@ -39,7 +39,7 @@ There is also possibility to set manifestly the logical operator:
 ```
 The above rules are also interpretted as:
 ```
-id > 10 and $.name == John
+id > 10 and $.name == "John"
 ```
 
 You can also create nested rules:
@@ -59,6 +59,6 @@ You can also create nested rules:
 ```
 The above rules are interpretted as:
 ```
-id > 10 and $.name == John and ($.age > 18 or $.address.city like "New%")
+id > 10 and $.name == "John" and ($.age > 18 or $.address.city like "New%")
 ```
 To see more examples go to [Examples page](https://github.com/databucket/databucket-server/wiki/examples)
