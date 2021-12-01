@@ -35,3 +35,4 @@
 **API**
 * [Specification](https://github.com/databucket/databucket-app/wiki/specification)
 * [Rules](https://github.com/databucket/databucket-app/wiki/rules)
+* [Rules Operators](https://github.com/databucket/databucket-app/wiki/rules-operators)
