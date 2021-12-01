@@ -1,4 +1,7 @@
-## Fields, properties & functions
+## Fields
+
+To build a **rule**, you need to use base field, property or property function. 
+There is the list of available fields:
 
 ### Base fields
 * **id** - (Numeric) data id
