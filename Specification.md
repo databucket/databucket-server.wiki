@@ -1,5 +1,4 @@
-# API specification
-### Access does not require any roles.
+### Required user role: ROBOT
 
 The API button in the frontend require ROBOT role besides MEMBER which is obligatory to see Databucket fronted.
 
