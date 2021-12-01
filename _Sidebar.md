@@ -38,3 +38,4 @@
 * [Operators](https://github.com/databucket/databucket-app/wiki/operators)
 * [Fields](https://github.com/databucket/databucket-app/wiki/fields)
 * [Functions](https://github.com/databucket/databucket-app/wiki/functions)
+* [Examples](https://github.com/databucket/databucket-app/wiki/examples)
