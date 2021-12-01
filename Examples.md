@@ -39,3 +39,23 @@ Rules for only reserved data:
   ]
 }
 ```
+
+#### Example 5. 
+Rules for data where properties does not contain "black":
+```json
+{
+  "rules": [
+    ["properties", "!like", "%black%"]
+  ]
+}
+```
+
+#### Example 6. 
+Rules for data created by "userA" or "userB":
+```json
+{
+  "rules": [
+    ["createdBy", "in", ["userA", "userB"]]
+  ]
+}
+```
