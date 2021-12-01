@@ -1,5 +1,7 @@
 ## Rules operators
 
+These are completed list of operators you can use to create rules.
+
 ### Logical operators
 * **and**
 * **or**
