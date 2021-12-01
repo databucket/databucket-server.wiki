@@ -8,9 +8,9 @@ The **"rules"** node must be defined in the request body as an array of rules.
   "rules": []
 }
 ```
-Missing the **rule** node, **null** value of the **rule** node or an empty array is treated as no rules.
-
-By default, rules are treated as conjunction of all rules defined in the array.
+_Missing the **rule** node, **null** value of the **rule** node or an empty array is treated as no rules._<br />
+By default, rules are treated as conjunction of all rules defined in the array.<br />
+The following rules:
 ```json
 {
   "rules": [
@@ -19,11 +19,12 @@ By default, rules are treated as conjunction of all rules defined in the array.
   ]
 }
 ```
+are interpretted as:
 ```
 id > 10 and $.name == John
 ```
 
-There is also possibility to set manifestly a logical operator:
+There is also possibility to set manifestly the logical operator:
 ```json
 {
   "rules": [
@@ -36,23 +37,28 @@ There is also possibility to set manifestly a logical operator:
   ]
 }
 ```
+The above rules are also interpretted as:
+```
+id > 10 and $.name == John
+```
 
 You can also create nested rules:
 ```json
 {
   "rules": [
+    ["id", ">", 10],
+    ["$.name", "==", "John"],
     {
-      "and": [
-        ["id", ">", 10],
-        ["$.name", "==", "John"],
-	{
-	  "or": [
-	    ["$.age", ">", 18],
-	    ["$.address.city", "like", "New%"]
-	  ]
-	}
+      "or": [
+        ["$.age", ">", 18],
+	["$.address.city", "like", "New%"]
       ]
-    } 		
+    }	
   ]
 }
 ```
+The above rules are interpretted as:
+```
+id > 10 and $.name == John and ($.age > 18 or $.address.city like "New%")
+```
+To see more examples go to [Examples page](https://github.com/databucket/databucket-server/wiki/examples)
