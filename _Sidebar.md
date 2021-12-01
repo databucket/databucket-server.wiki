@@ -14,7 +14,6 @@
 * [Data history](https://github.com/databucket/databucket-app/wiki/Data-history)
 * [Tasks execution](https://github.com/databucket/databucket-app/wiki/Tasks-execution)
 * [Data export](https://github.com/databucket/databucket-app/wiki/Data-export)
-* [API specification](https://github.com/databucket/databucket-app/wiki/API)
 
 **Project settings**
 * [Teams](https://github.com/databucket/databucket-app/wiki/Teams)
@@ -32,3 +31,6 @@
 **Management**
 * [Projects](https://github.com/databucket/databucket-app/wiki/Manage-projects)
 * [Users](https://github.com/databucket/databucket-app/wiki/Manage-users)
+
+**API**
+* [Specification](https://github.com/databucket/databucket-app/wiki/specification)
