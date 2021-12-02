@@ -33,7 +33,7 @@
 * [Users](https://github.com/databucket/databucket-app/wiki/Manage-users)
 
 **API**
-* [Specification](https://github.com/databucket/databucket-app/wiki/specification)
+* [Get started](https://github.com/databucket/databucket-app/wiki/Get-started-with-API)
 * [Rules](https://github.com/databucket/databucket-app/wiki/rules)
 * [Operators](https://github.com/databucket/databucket-app/wiki/operators)
 * [Fields](https://github.com/databucket/databucket-app/wiki/fields)
