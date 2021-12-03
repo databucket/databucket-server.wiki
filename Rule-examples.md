@@ -1,4 +1,4 @@
-## Rules examples
+## Rule examples
 
 #### Example 1. 
 Rules for data where id > 0:
