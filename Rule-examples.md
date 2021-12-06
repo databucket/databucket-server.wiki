@@ -90,3 +90,13 @@ Rules for data where the property "$.name" matches regular expression, case inse
   ]
 }
 ```
+
+#### Example 10. 
+Rules for data where the property "$.name" does not contain a, b or c character:
+```json
+{
+  "rules": [
+    ["$.name", "!similar", "%(a|b|c)%"]
+  ]
+}
+```
