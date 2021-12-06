@@ -80,3 +80,13 @@ Rules for data where the property "$.oboarded" exists and the value is true:
   ]
 }
 ```
+
+#### Example 9. 
+Rules for data where the property "$.name" matches regular expression, case insensitively:
+```json
+{
+  "rules": [
+    ["$.name", "~*", "j.*n"]
+  ]
+}
+```
