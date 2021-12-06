@@ -25,6 +25,6 @@ These are completed list of operators you can use to create rules.
 * **similar** - Similar to regular expression
 * **!similar** - Does not similar to regular expression
 * **~** - Matches regular expression, case sensitive
-* **!~** - Matches regular expression, case insensitive
-* **~*** - Does not match regular expression, case sensitive
+* **~*** - Matches regular expression, case insensitive
+* **!~** - Does not match regular expression, case sensitive
 * **!~*** - Does not match regular expression, case insensitive
