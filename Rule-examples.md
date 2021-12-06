@@ -51,11 +51,32 @@ Rules for data where properties does not contain "black":
 ```
 
 #### Example 6. 
-Rules for data created by "userA" or "userB":
+Data is created by "userA" or "userB":
 ```json
 {
   "rules": [
     ["createdBy", "in", ["userA", "userB"]]
+  ]
+}
+```
+
+#### Example 7. 
+Date "execution" is after or equal first of January 2000, 14:30 (expected Zulu time):
+```json
+{
+  "rules": [
+    ["$.execution", ">=", "2000-01-01T14:30:00.000Z"]	
+  ]
+}
+```
+
+#### Example 8. 
+Rules for data where the property "$.oboarded" exists and the value is true:
+```json
+{
+  "rules": [
+    ["$.onboarded.exists()", "==", true],
+    ["$.onboarded", "==", true]
   ]
 }
 ```
