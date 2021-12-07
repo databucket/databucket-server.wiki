@@ -4,7 +4,7 @@ There is possibility to use in a **rule** the database native functions.<br />
 About PostgreSQL native functions, you can read [(here)](https://www.postgresql.org/docs/14/functions.html).
 
 For example, the `NOW()` function, returns the current time as timestamp. So we can create a simple rule using this function.
-The JSON structure forces us to write the function name as a string. So, to distinguish the name of the function from the regular text, add the **"#func:"** prefix before the function name. Databukcet server read such a string as a function.
+The JSON structure forces us to write the function name as a string. So, to distinguish the name of the function from the regular text, add the **#func:** prefix before the function name. Databukcet server read such a string as a function.
 
 ```json
 {
