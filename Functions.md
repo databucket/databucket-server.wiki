@@ -30,5 +30,5 @@ select NOW() - INTERVAL '1 DAY';
 ```
 If the SQL query works, the rule also should work.
 
-
+Let's analyze example with JSON property. In the previous example, we use `createAt` field which is the standard table column with defined timestamp type. The database engine knows how to interprett rules with such a field. What happens when we need to use property, e.g. `$.birthDate`. This is keeping in the JSON, but JSON has no dedicated 
 
