@@ -42,9 +42,9 @@ Response:
         "firstName": "John"
       },
       "createdBy": "user",
-      "createdAt": "2021-10-05T10:09:41.512+00:00",
+      "createdAt": "2021-10-05T10:09:41.512Z",
       "modifiedBy": "user",
-      "modifiedAt": "2021-10-05T10:09:41.512+00:00"
+      "modifiedAt": "2021-10-05T10:09:41.512Z"
     }
   ]
 }
