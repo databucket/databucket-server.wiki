@@ -65,4 +65,4 @@ The above rules are interpretted as:
 ```
 id > 10 and $.name == "John" and ($.age > 18 or $.address.city like "New%")
 ```
-To see more examples go to [Examples page](https://github.com/databucket/databucket-server/wiki/examples)
+To see more examples go to [Rule examples page](https://github.com/databucket/databucket-server/wiki/Rule-examples)
