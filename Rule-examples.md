@@ -100,3 +100,13 @@ Rules for data where the property "$.name" does not contain a, b or c character:
   ]
 }
 ```
+
+#### Example 11. 
+Rules for data where the property "$.purchaseDate" is less than current date minus one day:
+```json
+{
+  "rules": [
+    ["$.purchaseDate::timestamp", "<", "#func:NOW() - INTERVAL '1 DAY'"]
+  ]
+}
+```
