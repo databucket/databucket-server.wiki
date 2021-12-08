@@ -8,11 +8,11 @@ These are completed list of operators you can use to create rules.
 * **!** - not
 
 ### Comparison operators
-* **<* - less than
+* **<** - less than
 * **>** - greater than
 * **<=** - less than or equal to
 * **>=** - greater than or equal to
-* **=** - equal
+* **==** - equal
 * **<>** or **!=** - not equal
 
 ### Additional comparison operators
