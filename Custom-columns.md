@@ -60,7 +60,7 @@ Request:
 ```json
 {
   "rules": [
-    ["id",	">", 0]	
+    ["id", ">", 0]	
   ],
   "columns": [
     {
