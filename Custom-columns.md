@@ -5,7 +5,7 @@ Sometimes you may want to take only particular properties or fields from data.
 In such a cases, you can use `columns` node in the request payload.
 The `columns` item is an array of objects with two items:
 * **field** - a field name, property path or property path with function, e.g. `id`, `tagId`, `$.name`, `$.name.exists()`
-* **title** - a title for values
+* **title** - any string
 
 When the `columns` item is not defined, we've got full data structure in the response. 
 
