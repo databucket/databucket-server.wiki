@@ -20,7 +20,7 @@ Examples:
 * **$.name** - returns the **"name"** property from **root** node
 * **$.address.street** - returns the **"street"** property from **"address"** subnode
 
-### Properties functions
+### Property's functions
 * **$.property.exists()** - Whether the property exists
 * **$.property.notExists()** - Whether the property not exists
 * **$.property.isNull()** - Whether the property is null
