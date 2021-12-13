@@ -21,6 +21,7 @@ Examples:
 * **$.address.street** - returns the **"street"** property from **"address"** subnode
 
 ### Property's functions
+Be aware, the **property** is an example of the property's name. Your property's name is probably different.
 * **$.property.exists()** - Whether the property exists
 * **$.property.notExists()** - Whether the property not exists
 * **$.property.isNull()** - Whether the property is null
