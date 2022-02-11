@@ -4,6 +4,8 @@ This feature must be enabled on the view configuration.
 
 Task are used to modify or remove multiple data rows.
 
+![Task execution dialog](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/show-task-execution-dialog.png)
+
 ![Task actions](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/task-execution-action.png)
 
 
