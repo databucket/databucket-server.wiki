@@ -1,8 +1,8 @@
 **Wiki**
 
 * [Home](https://github.com/databucket/databucket-app/wiki)
-* [Explanations](https://github.com/databucket/databucket-app/wiki/explanations)
 * [Installation](https://github.com/databucket/databucket-app/wiki/Installation)
+* [Dictionary](https://github.com/databucket/databucket-app/wiki/Dictionary)
 * [Roles & Permissions](https://github.com/databucket/databucket-app/wiki/User-roles-&-permissions)
 
 **Work in the project**
