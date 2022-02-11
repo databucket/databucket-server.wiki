@@ -1,4 +1,4 @@
-# Explanations
+# Dictionary
 
 Here are explanations of specific names used in the application nomenclature.
 
