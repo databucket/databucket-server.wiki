@@ -11,5 +11,5 @@ Here are explanations of specific names used in the application nomenclature.
 * **filter** - list of rules to filter data by fields and/or properties.
 * **view** - data view, keeps information about columns, filter and available features. For one bucket there is possibility to assign many views.
 * **task** - used to modify/remove multiple data rows.
-* **role** - user role. It could be **SUPER**, **ADMIN**, **MEMBER**, **ROBOT**. More about roles you can read here.
+* **role** - user role. It could be **SUPER**, **ADMIN**, **MEMBER**, **ROBOT**. More about roles you can read [here](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions).
      
