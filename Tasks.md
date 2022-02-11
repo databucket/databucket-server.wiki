@@ -19,5 +19,5 @@ Creating tasks is optional. Based on tasks, you can easly modify or remove large
 
 (*) Displayed in the task selection list.
 
-![Task action](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/task-config-action.PNG)
-![Task properties](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/task-config-properties.PNG)
+![Task action](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/task-config-action.png)
+![Task properties](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/task-config-properties.png)
