@@ -14,3 +14,5 @@ More about configuring tasks, you can read [here](https://github.com/databucket/
 
 After the task is redy to run, just push the **EXECUTE** button and wait for the confirmation message.
 
+![Confirmation message](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/task-execution-confirmation-message.png)
+
