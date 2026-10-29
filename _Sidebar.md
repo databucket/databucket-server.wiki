@@ -2,6 +2,7 @@
 
 * [Home](https://github.com/databucket/databucket-app/wiki)
 * [Installation](https://github.com/databucket/databucket-app/wiki/Installation)
+* [Single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on)
 * [Dictionary](https://github.com/databucket/databucket-app/wiki/Dictionary)
 * [Roles & Permissions](https://github.com/databucket/databucket-app/wiki/User-roles-&-permissions)
 
