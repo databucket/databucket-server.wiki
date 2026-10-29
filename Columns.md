@@ -1,7 +1,7 @@
 # Defining columns in the project
 ### Required user role: ADMIN
 
-Definition of columns are required to create views.
+Definitions of columns are required to create views. Use the **Duplicate** action to create a new definition from an existing one.
 
 ![Columns](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/columns.PNG)
 
@@ -9,7 +9,7 @@ Definition of columns are required to create views.
 * **Name** - columns name (*)
 * **Description** - explanatory description (*)
 * **Class support** - class name (links columns in the view definition with the same class name)
-* **Columns** - number of defined columns items
+* **Columns** - number of defined column items
 * **Created by** - creator name
 * **Created at** - creation date and time
 * **Modified by** - last modifier (*)
@@ -17,11 +17,11 @@ Definition of columns are required to create views.
 
 (*) Displayed in the columns selection window.
 
-### Columns item fields: 
-* **Enabled** - data for the column are loaded (checked) or not (unchecked)
-* **Title** - column title (taking from proprerty title)
-* **Hidden** - data for the column are loaded but not visible
-* **Width** - column width as percent of whole table width (could not work property, but for example 1% gives you minimum possible width for this column)
-* **Editable** - when data in the column could be editable (Always, Never, On add, On update)
-* **Sorting** - if checked, sorting for the column is enabled
-* **Filtering** - if checked, filtering for the column is enabled
+### Column item fields: 
+* **Enabled** - data for the column is loaded (checked) or not (unchecked)
+* **Title** - column title (taken from the property title)
+* **Hidden** - data for the column is loaded but not visible
+* **Width** - column width as a percentage of the whole table width (it may not work precisely, but e.g. 1% gives the minimum possible width for the column)
+* **Editable** - when the data in the column can be edited (Always, Never, On add, On update)
+* **Sorting** - if checked, sorting by the column is enabled
+* **Filtering** - if checked, filtering by the column is enabled

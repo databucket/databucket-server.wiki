@@ -1,7 +1,7 @@
 # Defining filters in the project
 ### Required user role: ADMIN
 
-Creating filters is optional. Filters are use to create views or tasks.
+Creating filters is optional. Filters are used in views and tasks, and users can also load them in the rich filter dialog (see [Filtering](https://github.com/databucket/databucket-server/wiki/Filtering)). Use the **Clone** action to create a new filter from an existing one.
 
 ![Filters](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/filters.PNG)
 

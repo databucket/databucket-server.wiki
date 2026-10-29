@@ -1,15 +1,17 @@
 # Data history
-### Required user roles: MEMBER
-This feature must be enabled on the view configuration.
+### Required user role: MEMBER
+The **History** feature must be enabled on the view.
 
-In order to collect data changes, you need to enable the **Collect data history** option on the bucket in the project settings.
+To collect data changes, enable the **Collect data history** option on the bucket in the project settings (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)).
 
 ![Data history icon](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/show-data-history-dialog.png)
 
-Data history contains information about any changes on data row.
+The data history contains every change of a data row.
 
 ![Data history dialog](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-history-dialog.png)
 
-You can also see at properties difference, before vs after changes.
+You can also compare the properties before and after a change.
 
 ![Properties diff](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-history-properties-diff.png)
+
+The **Clear data history** button removes the history of the data row. To clear the history of many rows at once, use a task (see [Tasks execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)).

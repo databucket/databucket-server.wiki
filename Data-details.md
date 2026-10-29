@@ -1,11 +1,18 @@
 # Data details
-### Required user roles: MEMBER
-This feature must be enabled on the view configuration.
+### Required user role: MEMBER
+The **Details** feature must be enabled on the view.
 
-You can see some part of data row in the table, while in the data details dialog, you can see everything about data row, except history data.
+The table shows only a part of a data row. The data details dialog shows everything about the row, except its history.
 
 ![Data details button](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-details-dialog-icon.png)
 
-In the data details dialog, you can modify data properties stored as a JSON structure. When the properties structure is incorrect, then you will see exception message in the dialog.
+In the data details dialog you can modify the properties stored as a JSON structure. When the structure is incorrect, the dialog shows an error message.
 
 ![Data details dialog](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-details-dialog.png)
+
+The dialog also lets you:
+* **filter the properties with a JSONPath** expression to see only a part of a large structure,
+* **copy the content** of the properties,
+* **copy a direct link to the data** - the link opens the data details as a separate page (`<databucket url>/project/<project id>/bucket/<bucket name>/data/<data id>`, optionally followed by a JSONPath), which is handy for sharing a data row with your team,
+* **open the details in a new tab**,
+* make the dialog **smaller** or **larger**.

@@ -1,27 +1,16 @@
-# User management
-### Required user role: SUPER
+# Users in the project
+### Required user role: ADMIN
 
-Here, you can create or modify user, assign him to the projects and reset his password.
-You cannot change the username or delete it.
+The **Users** tab of the project settings lists the users assigned to the project. Here you assign them to [teams](https://github.com/databucket/databucket-server/wiki/Teams), which then gives them the permissions granted to those teams.
 
-![Users](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/users.PNG)
+User accounts, their roles and their projects are managed by a SUPER user on the management site (see [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users)). That's why in this tab you can't add users or change their roles: the roles are shown for information only.
 
 ### User fields: 
-* **Enabled** - only enabled users can login
-* **Name** - [unique] user name (*)
-* **Roles** - user roles (*)
-* **Description** - explanatory description
-* **Expiration date** - end date of the users's access to the assigned projects
-* **Projects** - number of projects the user is assigned to
+* **State** - icon showing whether the user is active, disabled or expired
+* **Name** - user name
+* **Roles** - user roles (read-only, see [User roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions))
+* **Teams** - number of teams the user is assigned to; edit the row to select the teams
 * **Created by** - creator name
 * **Created at** - creation date and time
-* **Modified by** - last modifier (*)
-* **Modified at** - last modification date and time (*)
-
-(*) Displayed in the users selection dialog.
-
-### User roles:
-* **SUPER** - access to project/user management
-* **ADMIN** - access to project administration
-* **MEMBER** - access to assinged projects (FRONTED & API)
-* **ROBOT** - access to assigned projects (base part of the API)
+* **Modified by** - last modifier
+* **Modified at** - last modification date and time

@@ -1,7 +1,9 @@
 # Defining tags in the project
 ### Required user role: ADMIN
 
-Creating tags is optional. Each bucket includes a tag field. This field is used to filter data. Filtering by tag is much faster than filtering by properties.
+Creating tags is optional. Each data row in a bucket has a tag field, which is used to filter data. Filtering by tag is much faster than filtering by properties.
+
+A tag is available in a bucket when it is assigned to the bucket directly or to the bucket's class. When the **Available tags** feature is enabled for a view (see [Views](https://github.com/databucket/databucket-server/wiki/Views)), users can see the list of the bucket's tags in the data table toolbar.
 
 ![Tags](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/tags.PNG)
 
@@ -9,8 +11,8 @@ Creating tags is optional. Each bucket includes a tag field. This field is used 
 * **Id** - [unique] tag id
 * **Name** - tag name
 * **Description** - explanatory description
-* **Available for buckets** - number of buckets the tag is directly assinged to
-* **Available for classes** - number of classes the tag is assinged to
+* **Available for buckets** - number of buckets the tag is directly assigned to
+* **Available by classes** - number of classes the tag is assigned to
 * **Created by** - creator name
 * **Created at** - creation date and time
 * **Modified by** - last modifier

@@ -1,26 +1,25 @@
 # Data filtering
-### Required user roles: MEMBER
-This feature must be enabled on the view configuration.
+### Required user role: MEMBER
+There are two types of data filters, each enabled by its own feature on the view:
+* **Filter** - the base filter on table columns,
+* **Rich filter** - filters built from rules on fields and properties.
 
-You can use two types of data filters.
-* Base data filter
-* Rich data filter
-
-Both types of filters can be used together. When you define rules in both types of filters, data are filters as `(base filters) and (ritch filters)`.
+Both types can be used together. When you define rules in both, the data is filtered as `(base filter) and (rich filter)`.
 
 ![Filters](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/filters.png)
 
-## Base data filter
-These are filters you can define on visible columns. Before you'll define filter, you have to enable filters row by cliking on the base filter icon. Yellow filter icon means that some column has enabled filter on it.
+## Base filter
+These are filters on the visible columns. To define one, first show the filter row by clicking the base filter icon. A yellow filter icon means that a filter is set on some column.
 
-## Rich data fitler
-In the rich filter, you can define almost any filter you want. To define filter's rules, you can use defined fields and properties.
+## Rich filter
+In the rich filter you can define almost any filter you want. Build its rules from the fields and properties of the bucket.
 
 ![Rich filter rules](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/rich-filter-rules.png)
 
-You can also add new properties, if you want to build rules on properties currently not existing in the properties list.
+You can also load a predefined filter (see [Filters](https://github.com/databucket/databucket-server/wiki/Filters)) and adjust it.
+
+You can add new properties if you want to build rules on properties that are not on the properties list yet.
 
 ![Rich filter properties](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/rich-filter-properties.png)
 
-After you change a view, properties added into the properties list will be removed. If you want to have these properties always available, you need to define these properties in the data class definition in the project settings.
- 
+Properties added this way are removed from the list when you change the view. To have them always available, define them in the data class in the project settings (see [Classes](https://github.com/databucket/databucket-server/wiki/Classes)).

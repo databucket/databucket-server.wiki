@@ -1,7 +1,9 @@
 # Defining teams in the project
 ### Required user role: ADMIN
 
-Creating teams is optional. A user can be assigned to many teams. We can assign any number of users to the team. Teams are used to grant indirectly permitions to users. Instead of granting permissions to users, you can grant permissions to the team. A user inherits permissions from all teams to which he is assigned. This concerns granting permissions for **buckets**, **group**s and **views**. You can find this configuration in the **"Access via team"** column.
+Creating teams is optional. A user can be assigned to many teams, and a team can have any number of users. Teams are used to grant permissions to users indirectly: instead of granting permissions to each user, you can grant them to the team. A user inherits the permissions of all teams they are assigned to. This applies to permissions for **buckets**, **groups** and **views**, configured in their **"Access via team"** column. See [User roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions) for how team access is combined with role access.
+
+Users are assigned to teams here or in the [Users](https://github.com/databucket/databucket-server/wiki/Users) tab.
 
 ![Teams](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/teams.PNG)
 

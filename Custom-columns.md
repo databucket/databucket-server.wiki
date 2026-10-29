@@ -1,22 +1,22 @@
-## Columns
+## Custom columns
 
-This configuration is related only with the `.../api/bucket/{bucketName}/get` endpoint.
-Sometimes you may want to take only particular properties or fields from data. 
-In such a cases, you can use `columns` node in the request payload.
+This option works only with the `POST /api/bucket/{bucketName}/get` endpoint (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)).
+Sometimes you may want to get only particular properties or fields of the data.
+In such cases, you can use the `columns` item in the request body.
 The `columns` item is an array of objects with two items:
-* **field** - a field name, property path or property path with function, e.g. `id`, `tagId`, `$.name`, `$.name.exists()`
-* **title** - any string
+* **field** - a [base field](https://github.com/databucket/databucket-server/wiki/Fields), a property path or a property path with a function, e.g. `id`, `tagId`, `$.name`, `$.name.exists()`, `$.tags.length()`
+* **title** - any string, used as the name of the value in the response
 
-When the `columns` item is not defined, we've got full data structure in the response. 
+When the `columns` item is not defined, the response contains the full data structure.
 
 Request:
 
 ```json
 {
   "rules": [
-    ["id", ">", 0]	
+    ["id", ">", 0]
   ]
-} 
+}
 ```
 
 Response:
@@ -53,14 +53,14 @@ Response:
 }
 ```
 
-Let's define `columns` to take only `id` and `$.firstName`:
+Let's define `columns` to get only `id` and `$.firstName`:
 
 Request:
 
 ```json
 {
   "rules": [
-    ["id", ">", 0]	
+    ["id", ">", 0]
   ],
   "columns": [
     {
@@ -87,14 +87,12 @@ Response:
   "customData": [
     {
       "ID": 1,
-      "First name": "James"
+      "First name": "John"
     }
   ]
 }
 ```
 
-Be aware, that for request with `columns`, the response data is served in `customData` item!
+Be aware that for a request with `columns`, the response data is returned in the `customData` item, not in `data`.
 
-
-
-
+The data id is always returned: when `columns` doesn't contain the `id` field, Databucket adds it as an `Id` column.

@@ -1,7 +1,7 @@
 ## Rule examples
 
-#### Example 1. 
-Rules for data where id > 0:
+#### Example 1.
+Data where id > 0:
 ```json
 {
   "rules": [
@@ -10,8 +10,8 @@ Rules for data where id > 0:
 }
 ```
 
-#### Example 2. 
-Rules for data where tagId == 5:
+#### Example 2.
+Data where tagId == 5:
 ```json
 {
   "rules": [
@@ -20,18 +20,18 @@ Rules for data where tagId == 5:
 }
 ```
 
-#### Example 3. 
-Rules for data where owner contains "robot":
+#### Example 3.
+Data where the owner contains "robot":
 ```json
 {
   "rules": [
-    ["owner", "like", "%admin%"]
+    ["owner", "like", "%robot%"]
   ]
 }
 ```
 
-#### Example 4. 
-Rules for only reserved data:
+#### Example 4.
+Only reserved data:
 ```json
 {
   "rules": [
@@ -40,8 +40,8 @@ Rules for only reserved data:
 }
 ```
 
-#### Example 5. 
-Rules for data where properties does not contain "black":
+#### Example 5.
+Data where the properties do not contain "black":
 ```json
 {
   "rules": [
@@ -50,8 +50,8 @@ Rules for data where properties does not contain "black":
 }
 ```
 
-#### Example 6. 
-Data is created by "userA" or "userB":
+#### Example 6.
+Data created by "userA" or "userB":
 ```json
 {
   "rules": [
@@ -60,29 +60,28 @@ Data is created by "userA" or "userB":
 }
 ```
 
-#### Example 7. 
-Date "execution" is after or equal first of January 2000, 14:30 (expected Zulu time):
+#### Example 7.
+The date "execution" is on or after the first of January 2000, 14:30 (Zulu time expected):
 ```json
 {
   "rules": [
-    ["$.execution", ">=", "2000-01-01T14:30:00.000Z"]	
+    ["$.execution", ">=", "2000-01-01T14:30:00.000Z"]
   ]
 }
 ```
 
-#### Example 8. 
-Rules for data where the property "$.oboarded" exists and the value is true:
+#### Example 8.
+Data where the property "$.onboarded" is true:
 ```json
 {
   "rules": [
-    ["$.onboarded.exists()", "==", true],
     ["$.onboarded", "==", true]
   ]
 }
 ```
 
-#### Example 9. 
-Rules for data where the property "$.name" matches regular expression, case insensitively:
+#### Example 9.
+Data where the property "$.name" matches a regular expression, case insensitively:
 ```json
 {
   "rules": [
@@ -91,8 +90,8 @@ Rules for data where the property "$.name" matches regular expression, case inse
 }
 ```
 
-#### Example 10. 
-Rules for data where the property "$.name" does not contain a, b or c character:
+#### Example 10.
+Data where the property "$.name" does not contain the a, b or c character:
 ```json
 {
   "rules": [
@@ -101,12 +100,59 @@ Rules for data where the property "$.name" does not contain a, b or c character:
 }
 ```
 
-#### Example 11. 
-Rules for data where the property "$.purchaseDate" is less than current date minus one day:
+#### Example 11.
+Data where the property "$.purchaseDate" is earlier than the current date minus one day:
 ```json
 {
   "rules": [
     ["$.purchaseDate::timestamp", "<", "#func:NOW() - INTERVAL '1 DAY'"]
+  ]
+}
+```
+
+#### Example 12.
+Data reserved by the user who sends the request:
+```json
+{
+  "rules": [
+    ["owner", "==", "@currentUser"]
+  ]
+}
+```
+
+#### Example 13.
+Data where the array property "$.roles" contains "admin":
+```json
+{
+  "rules": [
+    ["admin", "in", "$.roles"]
+  ]
+}
+```
+
+#### Example 14.
+Data where the property "$.phone" is missing or null:
+```json
+{
+  "rules": [
+    ["$.phone.isNull()", "==", true]
+  ]
+}
+```
+
+#### Example 15.
+Data where the status is neither "blocked" nor "deleted":
+```json
+{
+  "rules": [
+    {
+      "!": {
+        "or": [
+          ["$.status", "==", "blocked"],
+          ["$.status", "==", "deleted"]
+        ]
+      }
+    }
   ]
 }
 ```

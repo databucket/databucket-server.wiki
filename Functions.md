@@ -1,51 +1,51 @@
 ## Functions
 
-There is possibility to use the database native functions in a **rule**.<br />
-About PostgreSQL native functions, you can read [(here)](https://www.postgresql.org/docs/14/functions.html).
+You can use the database native functions in a **rule**.<br />
+You can read about PostgreSQL native functions [(here)](https://www.postgresql.org/docs/current/functions.html).
 
-For example, the `NOW()` function, returns the current time as timestamp. So we can create a simple rule using this function.
-The JSON structure forces us to write the function name as a string. So, to distinguish the name of the function from the regular text, add the `#func:` prefix before the function name. Databukcet server read such a string as a function.
-
-```json
-{
-  "rules": [
-    ["createdAt", "<", "#func:NOW()"]		
-  ]
-} 
-```
-The above example is correct, but it does not make much sense, because it is always true. 
-How can we modify this example, to get all data created at least one day ago?
-To create this rule, we can use another function named **"INTERVAL"**:
+For example, the `NOW()` function returns the current time as a timestamp, so we can create a simple rule using this function.
+In JSON, the function has to be written as a string. To distinguish the function from regular text, add the `#func:` prefix before the function name. The Databucket server reads such a string as a function.
 
 ```json
 {
   "rules": [
-    ["createdAt", "<", "#func:NOW() - INTERVAL '1 DAY'"]		
+    ["createdAt", "<", "#func:NOW()"]
   ]
-} 
+}
 ```
-We can also verify the correctness of such a function structures through SQL query:
+The above example is correct, but it doesn't make much sense, because it is always true.
+How can we modify this example to get all data created at least one day ago?
+To create this rule, we can use the **INTERVAL** expression:
+
+```json
+{
+  "rules": [
+    ["createdAt", "<", "#func:NOW() - INTERVAL '1 DAY'"]
+  ]
+}
+```
+You can check such a function in an SQL query:
 ```sql
 select NOW() - INTERVAL '1 DAY';
 ```
-If the SQL query works, the rule also should work.
+If the SQL query works, the rule should also work.
 
-Let's analyze example with JSON property. In the previous example, we used `createdAt` field which is the standard table column with defined type. The database engine knows how to interprett rules with such a field. What happens when we need to use property, e.g. `$.birthDate`. It is stored in the JSON, but there is no information that this is a datetime property. When we try to compare this property with constant datetime, given in the proper format, Databucket knows that the value has to be cast to datetime before comparing. See the following example:
-```
+Let's analyze an example with a JSON property. In the previous example, we used the `createdAt` field, which is a standard table column with a defined type, so the database knows how to interpret rules with it. What happens when we use a property, e.g. `$.birthDate`? It is stored in JSON, and there is no information that it is a date and time. When you compare such a property with a date and time constant, Databucket casts the property to a timestamp before comparing:
+```json
 {
   "rules": [
-    ["$.birthDate", "<", "2000-11-18T20:00:00.000Z"]		
+    ["$.birthDate", "<", "2000-11-18T20:00:00.000Z"]
   ]
-} 
+}
 ```
-But, we might want to compare this to the function result.
-In such a case, we need to forse casting to datetime by adding `::timestamp` like in the following example:
+The constant must have exactly the format `yyyy-MM-ddTHH:mm:ss.SSSZ`, e.g. `2000-11-18T20:00:00.000Z`, with milliseconds and the `Z` at the end. A value in any other format, e.g. `2000-11-18` or `2000-11-18T20:00:00Z`, is compared as text.
 
-```
+When you compare a property with the result of a function, you need to force the cast to a timestamp by adding `::timestamp` to the property, like in the following example:
+
+```json
 {
   "rules": [
-    ["$.birthDate::timestamp", "<", "#func:NOW() - INTERVAL '5 YEARS'"]		
+    ["$.birthDate::timestamp", "<", "#func:NOW() - INTERVAL '5 YEARS'"]
   ]
-} 
+}
 ```
-

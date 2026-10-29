@@ -3,6 +3,7 @@
 * [Home](https://github.com/databucket/databucket-server/wiki)
 * [Installation](https://github.com/databucket/databucket-server/wiki/Installation)
 * [Single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on)
+* [Account](https://github.com/databucket/databucket-server/wiki/Account)
 * [Dictionary](https://github.com/databucket/databucket-server/wiki/Dictionary)
 * [Roles & Permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions)
 
@@ -29,6 +30,7 @@
 * [Filters](https://github.com/databucket/databucket-server/wiki/Filters)
 * [Views](https://github.com/databucket/databucket-server/wiki/Views)
 * [Tasks](https://github.com/databucket/databucket-server/wiki/Tasks)
+* [Icons](https://github.com/databucket/databucket-server/wiki/Icons)
 
 **Management**
 * [Projects](https://github.com/databucket/databucket-server/wiki/Manage-projects)

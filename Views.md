@@ -1,34 +1,38 @@
 # Defining views in the project
 ### Required user role: ADMIN
 
-You need to define views to see buckets data.
+You need to define views to see bucket data. Use the **Duplicate** action to create a new view from an existing one.
 
 ![Views](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/views.PNG)
 
 ### View fields: 
-* **Name** - view name (showing in the view list)
-* **Description** - explanatory description (showing in the head of data table)
+* **Name** - view name (shown in the view list)
+* **Description** - explanatory description (shown in the header of the data table)
 * **Columns** - columns definition
 * **Filter** - filter definition
 * **Show in buckets** - number of buckets for which the view is available
 * **Show by classes** - number of classes for which the view is available
 * **Access for user** - number of users assigned to the view directly
-* **Access via role** - rule name witch access to the view (ADMIN or MEMBER)
+* **Access via role** - role with access to the view (ADMIN or MEMBER)
 * **Access via team** - number of teams with access to the view
-* **Enabled features** - number of enabled features for the view
-* **Created by** - creator name
-* **Created at** - creation date and time
+* **Enabled features** - number of features enabled for the view
 * **Modified by** - last modifier
 * **Modified at** - last modification date and time
 
+See [User roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions) for how the access fields are combined.
+
 ### View features:
-* **Search** - possibility to search data by properties
-* **Details** - possibility to show data details dialog
-* **Creation** - possibility to creating data
-* **Modyfying** - possibility to edit data
-* **Removal** - possibility to delete data
-* **History** - possibility to show data history dialog
-* **Tasks** - possibility to run tasks
-* **Reservation** - possibility to reserve data
-* **Import** - possibility to import data (not implemented yet)
-* **Export** - possibility to export data
+* **Search** - search data by properties
+* **Filter** - filter data in the table columns
+* **Rich filter** - filter data with the rich filter dialog (see [Filtering](https://github.com/databucket/databucket-server/wiki/Filtering))
+* **Details** - show the data details dialog
+* **Creation** - create data
+* **Modifying** - edit data
+* **Duplicate** - create a copy of a data row (with the same tag, reservation and properties)
+* **Removal** - delete data
+* **History** - show the data history dialog
+* **Tasks** - run tasks
+* **Reservation** - reserve data
+* **Available tags** - show the list of tags available in the bucket
+* **Import** - import data (not implemented yet)
+* **Export** - export data

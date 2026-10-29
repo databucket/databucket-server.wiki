@@ -1,7 +1,7 @@
 # Defining classes in the project
 ### Required user role: ADMIN
 
-Creating classes is optional. A class is a set of defined properties. Based on the class definition, it is easier to define columns, filters or tasks.
+Creating classes is optional. A class is a set of defined properties. A class definition makes it easier to define columns, filters or tasks.
 
 ![Classes](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/classes.PNG)
 
@@ -16,8 +16,10 @@ Creating classes is optional. A class is a set of defined properties. Based on t
 
 (*) Displayed in the class selection window.
 
+A class can't be removed while it is used by other items (buckets, tags, columns or filters).
+
 ### Properties fields:
-* **Title** - column title that user see in the frontend
-* **Path** - JSON path for property value
+* **Title** - column title that users see in the web application
+* **Path** - JSON path of the property value
 * **Type** - value type (String, Numeric, Datetime, Date, Time, Boolean, Enum)
-* **Enum** - selected enum (available for Enum type)
+* **Enum** - selected [enum](https://github.com/databucket/databucket-server/wiki/Enums) (available for the Enum type)

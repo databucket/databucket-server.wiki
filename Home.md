@@ -1,43 +1,49 @@
 # Welcome to Databucket wiki!
 
-**Databucket** is an Open Source Test Data Management Tool. It delivers features to effectively create and maintain test data and metadata for extensive tests on multiple projects, environments, and various integrated tools at the same time. **Databucket** stores data in elastic structures which gives a ready approach to maintain constantly changing test data in software development process.
+**Databucket** is an open source Test Data Management tool. It helps you create and maintain test data and metadata for extensive tests across many projects, environments and integrated tools at the same time. Databucket stores data in flexible JSON structures, which makes it easy to keep up with test data that changes constantly during software development.
 
 ## Who is this wiki for?
-This wiki is dedicated for users who want to use or administrate Databucket. You can find here detailed explanation for every Databucket feature. Furthermore, if there is anything unclear, you can also create Github task with your question or just ask on this [Slack channel](https://databucketworkspace.slack.com/archives/C024LBQ4PQU).
+This wiki is intended for people who use or administer Databucket. It explains every Databucket feature in detail. If anything is unclear, create a [GitHub issue](https://github.com/databucket/databucket-server/issues) with your question or ask on the [Slack channel](https://databucketworkspace.slack.com/archives/C024LBQ4PQU).
+
+To install Databucket, start with [Installation](https://github.com/databucket/databucket-server/wiki/Installation). To connect your tests, see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API).
 
 ## Key features
-**Multi-tenant Client-server Architecture**
-- Easy integration through RESTful API.
-- Isolated data for multiple projects.
-- User access for multiple projects.
+**Multi-tenant client-server architecture**
+- Easy integration through a REST API (with Swagger documentation).
+- Data of different projects is isolated from each other.
+- One user can work in several projects.
 
 **Two-tier permissions**
-- Access by user rules.
-- Defined access to artifacts like groups, buckets and views.
+- Access by user roles.
+- Access to groups, buckets and views defined per user, role and team.
+
+**Accounts and sign-in**
+- Sign in with a user name and password, or with [single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on) (Microsoft Entra ID, Google, Okta, Keycloak or any OpenID Connect provider).
+- Self-registration with email confirmation and password reset by email (see [Account](https://github.com/databucket/databucket-server/wiki/Account)).
 
 **Rich data filtering**
-- Searching for properties
-- Standard filtering
-- Extensive filtering
+- Searching in properties.
+- Filtering on table columns.
+- Rich filters built from rules on fields and properties.
 
 **Data history**
-- Enabling the functionality of collecting information about data changes allows for detailed tracking of creating and modifying collected data.
+- Collecting data changes allows detailed tracking of how data was created and modified.
 
 **Data reservation**
-- Data access by reservation.
-- Possible hiding of orphaned data.
+- Access to data by reservation.
+- Optional hiding of data reserved by nobody (orphaned data).
 
 **Tasks**
-- Modifying or deleting performed on multiple datasets.
+- Modifying, removing or clearing the history of many data rows at once.
 
-## What to use for?
+## What to use it for?
 **Test data**
-- Elastic data structure.
-- All test data can be sored in one place.
-- Ready to use methods to deal with dynamic data.
+- Flexible data structure.
+- All test data stored in one place.
+- Ready-to-use methods for dynamic data.
 - Easy work on unique data.
 - Team members and automated tests can work on the same data at the same time.
-- Ready for tests that requires sophisticated approach.
+- Ready for tests that require a sophisticated approach.
 
 **Configuration**
 - Parameters independent of the code.
