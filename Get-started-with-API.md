@@ -7,7 +7,7 @@ The full API specification is served by your Databucket server:
 * Swagger UI: `<databucket url>/swagger-ui/index.html`
 * OpenAPI specification (JSON): `<databucket url>/v3/api-docs`
 
-The Swagger UI has no **Authorize** button yet, so you can't attach a token to its "Try it out" requests. Use it as a reference, and call the secured endpoints with a client such as curl, Postman or your test code.
+To try the data API in the Swagger UI: sign in with `POST /api/public/signin` ("Try it out"), copy the `token` from the response, click **Authorize**, paste the token and confirm. The next "Try it out" requests send it. The Swagger UI lists only the public API: signing in and the bucket data operations.
 
 ### Before you start
 To use the data API you need a Databucket user who:

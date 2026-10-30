@@ -87,5 +87,6 @@ Each script runs in one transaction and can be run more than once.
 |---|---|---|
 | 3.7.0 | [3.7.0.sql](https://github.com/databucket/databucket-server/blob/master/upgrade/3.7.0.sql) | User emails must be unique (single sign-on matches users by email). The script stores the emails trimmed and lower-cased and adds the unique constraint. When several users share an email, it lists them and changes nothing. Give each of them a unique email (or clear it) and run the script again. |
 | 3.7.1 | — | No database changes. Replace the JAR file. |
+| 3.7.2 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.
