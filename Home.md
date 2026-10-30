@@ -3,7 +3,7 @@
 **Databucket** is an open source Test Data Management tool. It helps you create and maintain test data and metadata for extensive tests across many projects, environments and integrated tools at the same time. Databucket stores data in flexible JSON structures, which makes it easy to keep up with test data that changes constantly during software development.
 
 ## Who is this wiki for?
-This wiki is intended for people who use or administer Databucket. It explains every Databucket feature in detail. If anything is unclear, create a [GitHub issue](https://github.com/databucket/databucket-server/issues) with your question or ask on the [Slack channel](https://databucketworkspace.slack.com/archives/C024LBQ4PQU).
+This wiki is intended for people who use or administer Databucket. It explains every Databucket feature in detail. If anything is unclear, create a [GitHub issue](https://github.com/databucket/databucket-server/issues) with your question.
 
 To install Databucket, start with [Installation](https://github.com/databucket/databucket-server/wiki/Installation). To connect your tests, see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API).
 
