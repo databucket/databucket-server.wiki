@@ -13,6 +13,11 @@ In the data details dialog you can modify the properties stored as a JSON struct
 The dialog also lets you:
 * **filter the properties with a JSONPath** expression to see only a part of a large structure,
 * **copy the content** of the properties,
-* **copy a direct link to the data** - the link opens the data details as a separate page (`<databucket url>/project/<project id>/bucket/<bucket name>/data/<data id>`, optionally followed by a JSONPath), which is handy for sharing a data row with your team,
+* **copy a direct link to the data** - the link opens the data details as a separate page (`<databucket url>/project/<project id>/bucket/<bucket name>/data/<data id>`, optionally followed by a JSONPath), which is handy for sharing a data row with your team (see [Sharing a link](#sharing-a-link)),
 * **open the details in a new tab**,
 * make the dialog **smaller** or **larger**.
+
+## Sharing a link
+Anyone who opens the link must sign in to Databucket (with a password or single sign-on); after signing in, the link opens. They see the data only when they have access to its bucket.
+
+The link always opens the data of its project. When the person who opens it is working in another project, Databucket switches to the project of the link first, as when changing the project in the menu (other open Databucket tabs switch too). When they don't belong to that project, they get a message instead of the data.

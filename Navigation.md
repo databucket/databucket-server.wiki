@@ -13,3 +13,12 @@ This is the Databucket project view, where you work on the stored data.
 * **Settings** - the configuration of the current project (available for users with the **ADMIN** role).
 * **Management** - management of users and projects (available for users with the **SUPER** role).
 * **Application info** - the application version, useful links and the technology stack.
+
+## The data table
+The toolbar of the table holds, from the left: the search field, **Refresh**, the **columns** button, **Export**, and the buttons of the other features enabled on the view (tasks, base filter, rich filter, adding data).
+
+**Columns** - the columns button lists the columns of the view; uncheck a column to hide it. Drag a column header to move the column. Databucket remembers the order and visibility of the columns for each bucket and view, also after you sign in again on the same browser. **Reset columns** at the bottom of the columns menu restores the columns as defined in the view.
+
+**Remembered state** - the table keeps its search text, sort, column filters, page and rich filter for each bucket while you work: when you switch buckets, open the settings and come back, or reload the page. It is cleared when you close the browser tab, sign out or select another view. The number of rows per page is kept permanently for each bucket.
+
+The tables in the project settings and in management remember their search, sort, filters and page in the same way, and their number of rows per page.

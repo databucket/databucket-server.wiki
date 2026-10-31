@@ -55,11 +55,11 @@ Every property can also be set as an environment variable instead of in the file
 ## Running
 Suppose you have the following files in your directory:
 * application-prd.yaml
-* databucket-server-3.7.0.jar
+* databucket-server-3.7.3.jar
 
 Then, from the command line, run:
 ```
-java -Dspring.profiles.active=prd -jar databucket-server-3.7.0.jar
+java -Dspring.profiles.active=prd -jar databucket-server-3.7.3.jar
 ```
 
 Open `http://localhost:8080` (with your port and context path) in the browser.
@@ -88,5 +88,6 @@ Each script runs in one transaction and can be run more than once.
 | 3.7.0 | [3.7.0.sql](https://github.com/databucket/databucket-server/blob/master/upgrade/3.7.0.sql) | User emails must be unique (single sign-on matches users by email). The script stores the emails trimmed and lower-cased and adds the unique constraint. When several users share an email, it lists them and changes nothing. Give each of them a unique email (or clear it) and run the script again. |
 | 3.7.1 | — | No database changes. Replace the JAR file. |
 | 3.7.2 | — | No database changes. Replace the JAR file. |
+| 3.7.3 | [3.7.3.sql](https://github.com/databucket/databucket-server/blob/master/upgrade/3.7.3.sql) | Indexes on the tables of the existing buckets (data by tag and reservation, history by data row) and the tag of history entries stored as bigint. Changing the type rewrites the history tables, so run it while Databucket is stopped. Buckets created by 3.7.3 get the indexes themselves. |
 
 A new, empty database doesn't need any scripts.

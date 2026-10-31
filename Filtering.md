@@ -6,6 +6,8 @@ There are two types of data filters, each enabled by its own feature on the view
 
 Both types can be used together. When you define rules in both, the data is filtered as `(base filter) and (rich filter)`.
 
+The table remembers both filters for each bucket until you close the browser tab or select another view; selecting a view starts with the filter defined in it.
+
 ![Filters](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/filters.png)
 
 ## Base filter
