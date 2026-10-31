@@ -34,5 +34,6 @@ See [User roles & permissions](https://github.com/databucket/databucket-server/w
 * **Tasks** - run tasks
 * **Reservation** - reserve data
 * **Available tags** - show the list of tags available in the bucket
-* **Import** - import data (not implemented yet)
-* **Export** - export data
+* **Import** - import data from a CSV file (see [Data import](https://github.com/databucket/databucket-server/wiki/Data-import))
+* **Export** - export data to a CSV file (see [Data export](https://github.com/databucket/databucket-server/wiki/Data-export))
+* **Compact row actions** - the actions of a data row (details, history, duplicate, edit, delete) under one button (⋮) instead of a row of icons, which makes the actions column narrow

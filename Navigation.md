@@ -15,9 +15,15 @@ This is the Databucket project view, where you work on the stored data.
 * **Application info** - the application version, useful links and the technology stack.
 
 ## The data table
-The toolbar of the table holds, from the left: the search field, **Refresh**, the **columns** button, **Export**, and the buttons of the other features enabled on the view (tasks, base filter, rich filter, adding data).
+The toolbar of the table holds, from the left: the search field, **Refresh**, the **columns** button, **Export**, **Import**, and the buttons of the other features enabled on the view (tasks, base filter, rich filter, adding data).
 
 **Columns** - the columns button lists the columns of the view; uncheck a column to hide it. Drag a column header to move the column. Databucket remembers the order and visibility of the columns for each bucket and view, also after you sign in again on the same browser. **Reset columns** at the bottom of the columns menu restores the columns as defined in the view.
+
+**Row actions** - the icons at the start of each row: details, history, duplicate, edit and delete, as enabled on the view. With the view feature **Compact row actions** they are under one button (⋮).
+
+**Copying a value** - double-click a cell to select its whole value, then copy it (Ctrl+C).
+
+**Sorting** - click a column header to sort by the column. Properties are sorted by their value: numbers as numbers, texts alphabetically.
 
 **Remembered state** - the table keeps its search text, sort, column filters, page and rich filter for each bucket while you work: when you switch buckets, open the settings and come back, or reload the page. It is cleared when you close the browser tab, sign out or select another view. The number of rows per page is kept permanently for each bucket.
 

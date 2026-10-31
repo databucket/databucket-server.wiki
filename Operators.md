@@ -15,7 +15,10 @@ This is the complete list of operators you can use to create [rules](https://git
 * **==** or **=** - equal
 * **<>** or **!=** - not equal
 
-To check for null, use **==** or **!=** with `null`, e.g. `["owner", "!=", null]`. Databucket turns such a rule into SQL `IS NULL` / `IS NOT NULL`. Other operators can't be used with `null`. To check whether a property exists or is null, you can also use the [property functions](https://github.com/databucket/databucket-server/wiki/Fields#propertys-functions).
+* **is** - equal, where null counts as a value: `["$.age", "is", null]` matches data without age, `["reserved", "is", true]` reserved data
+* **is not** - not equal, where null counts as a value: `["$.age", "is not", 30]` also matches data without age (`!=` doesn't)
+
+To check for null, use **==** or **!=** with `null`, e.g. `["owner", "!=", null]`. Databucket turns such a rule into SQL `IS NULL` / `IS NOT NULL`. Other operators, except **is** and **is not**, can't be used with `null`. To check whether a property exists or is null, you can also use the [property functions](https://github.com/databucket/databucket-server/wiki/Fields#propertys-functions).
 
 ### Additional comparison operators
 * **in** - is one of the values

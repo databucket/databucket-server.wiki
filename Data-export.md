@@ -10,4 +10,6 @@ The file contains the visible columns, in the order shown in the table (see [Nav
 
 The CSV uses commas as separators and UTF-8 encoding (with a byte order mark, so Excel reads national characters correctly). Excel with a regional setting that uses semicolons as the list separator (e.g. Polish) puts each row into one column when you open the file directly; use **Data → From Text/CSV** instead.
 
+To import such a file back, see [Data import](https://github.com/databucket/databucket-server/wiki/Data-import).
+
 ![Export](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/export-data.png)

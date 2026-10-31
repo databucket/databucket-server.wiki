@@ -89,5 +89,6 @@ Each script runs in one transaction and can be run more than once.
 | 3.7.1 | — | No database changes. Replace the JAR file. |
 | 3.7.2 | — | No database changes. Replace the JAR file. |
 | 3.7.3 | [3.7.3.sql](https://github.com/databucket/databucket-server/blob/master/upgrade/3.7.3.sql) | Indexes on the tables of the existing buckets (data by tag and reservation, history by data row) and the tag of history entries stored as bigint. Changing the type rewrites the history tables, so run it while Databucket is stopped. Buckets created by 3.7.3 get the indexes themselves. |
+| 3.7.4 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.

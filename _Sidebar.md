@@ -17,6 +17,7 @@
 * [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)
 * [Tasks execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)
 * [Data export](https://github.com/databucket/databucket-server/wiki/Data-export)
+* [Data import](https://github.com/databucket/databucket-server/wiki/Data-import)
 
 **Project settings**
 * [Teams](https://github.com/databucket/databucket-server/wiki/Teams)

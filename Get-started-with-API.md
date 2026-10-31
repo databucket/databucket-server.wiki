@@ -63,7 +63,7 @@ All data endpoints start with `<databucket url>/api/bucket/{bucketName}`, where 
 | Method | Path | Body | What it does |
 |---|---|---|---|
 | POST | `/api/bucket/{bucketName}` | data | Inserts one data row |
-| POST | `/api/bucket/{bucketName}/multi` | array of data | Inserts several data rows |
+| POST | `/api/bucket/{bucketName}/multi` | array of data | Inserts several data rows, in one transaction: all of them or none |
 | GET | `/api/bucket/{bucketName}/{ids}` | | Gets data by ids, e.g. `/12` or `/12,13,14` |
 | POST | `/api/bucket/{bucketName}/get` | `rules`, `columns` | Gets data matching the rules |
 | PUT | `/api/bucket/{bucketName}/{ids}` | changes | Modifies data by ids |
@@ -79,7 +79,7 @@ Modifying and deleting by rules require at least one rule, so that you don't cha
 `/get` and `/reserve` accept these query parameters:
 * `limit` - how many data rows to return or reserve, **1 by default**. For `/get`, `limit=0` returns only the number of matching rows (`total`).
 * `page` - (`/get` only) the page number, 1 by default.
-* `sort` - the order, `id` by default. Use a field or property name, optionally wrapped in `asc()` or `desc()`, e.g. `sort=desc(modifiedAt)` or `sort=$.lastName`. Use `sort=random` for a random order.
+* `sort` - the order, `id` by default. Use a field or property name, optionally wrapped in `asc()` or `desc()`, e.g. `sort=desc(modifiedAt)` or `sort=$.lastName`. Properties are sorted by their value (numbers as numbers). Use `sort=random` for a random order.
 
 How to write `rules` is described on the [Rules](https://github.com/databucket/databucket-server/wiki/Rules) page, and `columns` on the [Custom columns](https://github.com/databucket/databucket-server/wiki/Custom-columns) page.
 
