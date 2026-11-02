@@ -7,12 +7,18 @@ Custom icons can be used for:
 * **buckets** (the **Icon** field, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)),
 * **enum items** (the **Icon** field, see [Enums](https://github.com/databucket/databucket-server/wiki/Enums)).
 
-### Adding an icon
+### Adding icons
 1. Open **Settings → Icons**.
-2. Click **Load from file** and select an SVG file.
-3. The icon is added with the file name as its name. You can rename it later by editing the row.
+2. Click **Load from file** and select one or more SVG files.
+3. Each file becomes an icon named after the file (without `.svg`). You can rename it later by editing the row.
 
-The SVG must be 24×24: if the file sets `viewBox`, `width` or `height`, they have to be `viewBox="0 0 24 24"`, `width="24px"` (or `24`) and `height="24px"` (or `24`). Icons are drawn in the current theme colour, or in the colour selected for the bucket.
+When some files can't be added, a message lists them with the reason, e.g. `logo.svg: It isn't an SVG file`.
+
+**Any size.** An icon can have any size or `viewBox` (e.g. 16×16, 24×24, 512×512): it is scaled to the size of the place it is shown in. SVG files exported from Inkscape or Illustrator and icons from icon sets (Material, Font Awesome, Bootstrap, Lucide…) can be used as they are.
+
+**Colour.** Icons are drawn in the current theme colour, or in the colour selected for the bucket or enum item. A single colour set on the whole icon in the file (e.g. `fill="#5f6368"`) is removed, so that the icon takes the theme colour like the built-in icons. Outlined icons (`fill="none" stroke="currentColor"`) keep their outlines. Colours of parts inside the icon stay, so multi-coloured icons keep their colours.
+
+**Limits.** An icon may only draw a picture: scripts, links, styles, embedded or external images, foreign content and references to external resources are removed when the file is loaded, and refused when an icon is saved through the API. An icon can have at most 32 KB.
 
 ### Icon fields: 
 * **Image** - preview of the icon
@@ -22,4 +28,6 @@ The SVG must be 24×24: if the file sets `viewBox`, `width` or `height`, they ha
 * **Modified by** - last modifier
 * **Modified at** - last modification date and time
 
-A bucket keeps its own copy of the selected icon, so changing or removing an icon in this tab doesn't change buckets that already use it.
+A bucket or an enum item keeps its own copy of the selected icon, so changing or removing an icon in this tab doesn't change the buckets and enum items that already use it.
+
+The icons of a project are part of its exported dataset (see [Project management](https://github.com/databucket/databucket-server/wiki/Manage-projects)).

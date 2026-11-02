@@ -49,6 +49,11 @@ spring:
     properties.mail.smtp.starttls.enable: true
 ```
 * **Single sign-on** with Microsoft Entra ID, Google, Okta, Keycloak or another OpenID Connect provider — see [Single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on).
+* **Datasets of the server** — a folder of dataset files (`*.json`, e.g. projects exported for trainings) that are offered in **Management → Projects → Import dataset** next to the built-in ones (see [Project management](https://github.com/databucket/databucket-server/wiki/Manage-projects)). New files are listed without a restart.
+```yaml
+databucket:
+  datasets-dir: /opt/databucket/datasets
+```
 
 Every property can also be set as an environment variable instead of in the file, e.g. `SPRING_DATASOURCE_PASSWORD` or `JWT_SECRET`. This is handy for passwords and secrets.
 
@@ -90,5 +95,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.7.2 | — | No database changes. Replace the JAR file. |
 | 3.7.3 | [3.7.3.sql](https://github.com/databucket/databucket-server/blob/master/upgrade/3.7.3.sql) | Indexes on the tables of the existing buckets (data by tag and reservation, history by data row) and the tag of history entries stored as bigint. Changing the type rewrites the history tables, so run it while Databucket is stopped. Buckets created by 3.7.3 get the indexes themselves. |
 | 3.7.4 | — | No database changes. Replace the JAR file. |
+| 3.7.5 | — | No database changes. Replace the JAR file. Icons are now checked when saved: saving a bucket or an enum whose icon contains unsafe SVG or is larger than 32 KB is refused until another icon is chosen. |
+| 3.8.0 | — | No upgrade script. Replace the JAR file; the new column for the default sort of views is added during startup. |
 
 A new, empty database doesn't need any scripts.

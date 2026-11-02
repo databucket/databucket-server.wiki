@@ -10,6 +10,7 @@ You need to define views to see bucket data. Use the **Duplicate** action to cre
 * **Description** - explanatory description (shown in the header of the data table)
 * **Columns** - columns definition
 * **Filter** - filter definition
+* **Default sort** - the sort the data table starts with: one of the view's columns that can be sorted, ascending or descending; empty = by id. Users can sort the table differently, and their own sort is remembered (see [Navigation](https://github.com/databucket/databucket-server/wiki/Navigation)). Through the API the value has the format of the `sort` parameter, e.g. `desc(modifiedAt)` or `asc($.lastName)`.
 * **Show in buckets** - number of buckets for which the view is available
 * **Show by classes** - number of classes for which the view is available
 * **Access for user** - number of users assigned to the view directly

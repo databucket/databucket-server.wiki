@@ -23,7 +23,7 @@ The toolbar of the table holds, from the left: the search field, **Refresh**, th
 
 **Copying a value** - double-click a cell to select its whole value, then copy it (Ctrl+C).
 
-**Sorting** - click a column header to sort by the column. Properties are sorted by their value: numbers as numbers, texts alphabetically.
+**Sorting** - click a column header to sort by the column. Properties are sorted by their value: numbers as numbers, texts alphabetically. The table starts with the default sort of the view (see [Views](https://github.com/databucket/databucket-server/wiki/Views)), or by id when the view has none.
 
 **Remembered state** - the table keeps its search text, sort, column filters, page and rich filter for each bucket while you work: when you switch buckets, open the settings and come back, or reload the page. It is cleared when you close the browser tab, sign out or select another view. The number of rows per page is kept permanently for each bucket.
 
