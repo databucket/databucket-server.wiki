@@ -3,6 +3,7 @@
 * [Home](https://github.com/databucket/databucket-server/wiki)
 * [Installation](https://github.com/databucket/databucket-server/wiki/Installation)
 * [Single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on)
+* [Logging](https://github.com/databucket/databucket-server/wiki/Logging)
 * [Account](https://github.com/databucket/databucket-server/wiki/Account)
 * [Dictionary](https://github.com/databucket/databucket-server/wiki/Dictionary)
 * [Roles & Permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions)
