@@ -10,6 +10,7 @@
 
 **Work in the project**
 * [Navigation](https://github.com/databucket/databucket-server/wiki/Navigation)
+* [Overview](https://github.com/databucket/databucket-server/wiki/Overview)
 * [Searching](https://github.com/databucket/databucket-server/wiki/Searching)
 * [Filtering](https://github.com/databucket/databucket-server/wiki/Filtering)
 * [Create/modify/remove data](https://github.com/databucket/databucket-server/wiki/Create-modify-remove-data)

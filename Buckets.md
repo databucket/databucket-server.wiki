@@ -13,6 +13,8 @@ A bucket is the primary item in Databucket. It stores data and the history of it
 * **Show in groups** - number of groups the bucket is shown in
 * **Protect orphaned data** - a MEMBER can see only the data reserved by them, an ADMIN sees all data
 * **Collect data history** - enables/disables collecting the data history
+* **Limit data history** - how many of the latest history entries of each data row are kept; older entries are removed every night, the entry of the creation of the row always stays. Empty: all (see [Data history](https://github.com/databucket/databucket-server/wiki/Data-history))
+* **Visible in Overview** - the bucket is listed in [Overview](https://github.com/databucket/databucket-server/wiki/Overview) also for users without access, who can ask for it (on by default)
 * **Access for users** - number of users assigned to the bucket directly
 * **Access via role** - role with access to the bucket (ADMIN or MEMBER)
 * **Access via teams** - number of teams with access to the bucket

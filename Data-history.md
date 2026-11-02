@@ -14,4 +14,15 @@ You can also compare the properties before and after a change.
 
 ![Properties diff](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-history-properties-diff.png)
 
-The **Clear data history** button removes the history of the data row. To clear the history of many rows at once, use a task (see [Tasks execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)).
+The **Clear data history** button removes the history of the data row. To clear the history of many rows at once, use a task (see [Tasks execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)); users with the **ADMIN** role can clear the whole history of a bucket in [Overview](https://github.com/databucket/databucket-server/wiki/Overview), which also shows how big the history of each bucket is.
+
+### History limit
+Every change of a row adds a history entry with its properties, so the history of busy buckets grows. Set **Limit data history** on the bucket (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)) to keep only the latest entries of each data row: every night the older entries are removed, the entry of the creation of the row always stays. With several instances of Databucket, one of them cleans a bucket at a time.
+
+The time of the cleanup is set in the configuration file (cron expression, default 2:30 every night):
+```yaml
+databucket:
+  history-cleanup:
+    enabled: true
+    cron: "0 30 2 * * *"
+```
