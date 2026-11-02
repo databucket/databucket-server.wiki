@@ -5,10 +5,10 @@ This is the Databucket project view, where you work on the stored data.
 
 * **Groups** - the groups of buckets you have access to. Buckets that belong to no group are shown in the automatic **Orphaned** group.
 * **Bucket list** - the buckets of the selected group.
-* **Bucket tabs** - the opened buckets.
+* **Bucket tabs** - the opened buckets. Drag a tab by its icon or name to change the order; Databucket remembers it for each project.
 * **Views** - the views available for the active bucket, selected in the table toolbar. Each view defines the columns, the filter and the available features.
-* **User profile** - your user name, switching between the light and dark theme, and logout.
-* **Projects** - the list of projects you can switch to (visible when you are assigned to at least two projects).
+* **User profile** - your user name, the active project and your roles in it, switching between the light and dark theme (**Dark mode** / **Light mode**), and **Logout**.
+* **Switch project** (⇄) - the list of projects you can switch to (visible when you are assigned to at least two projects).
 * **Swagger** - the API documentation (available for users with the **ROBOT** role). See [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API).
 * **Settings** - the configuration of the current project (available for users with the **ADMIN** role).
 * **Management** - management of users and projects (available for users with the **SUPER** role).
@@ -33,7 +33,7 @@ The tables in the project settings and in management remember their search, sort
 Select rows with the checkboxes in the first column (the checkbox in the header selects the whole page). The toolbar then shows how many rows are selected and the actions on them:
 * **Copy as Markdown table** - copies the selected rows as a table: the visible columns in their order, the values as shown. Pasted into Mattermost, Slack or another Markdown editor, it shows as a table.
 * **Set tag** - sets the chosen tag on the selected rows (with the **Modifying** feature).
-* **Reserve** / **Release** - reserves the selected rows for you, or releases them (with the **Reservation** feature).
+* **Reserve** / **Release** - reserves the selected rows that are not reserved yet for you, or releases the selected rows (with the **Reservation** feature). See [Data reservation](https://github.com/databucket/databucket-server/wiki/Data-reservation).
 * **Delete** - deletes the selected rows after a confirmation (with the **Removal** feature).
 
 The selection is of the current page. To change all rows matching some rules, use a task (see [Task execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)).

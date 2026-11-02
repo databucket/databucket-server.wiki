@@ -98,5 +98,6 @@ Each script runs in one transaction and can be run more than once.
 | 3.7.5 | — | No database changes. Replace the JAR file. Icons are now checked when saved: saving a bucket or an enum whose icon contains unsafe SVG or is larger than 32 KB is refused until another icon is chosen. |
 | 3.8.0 | — | No upgrade script. Replace the JAR file; the new column for the default sort of views is added during startup. |
 | 3.8.1 | — | No database changes. Replace the JAR file. |
+| 3.8.2 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.
