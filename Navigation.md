@@ -15,11 +15,11 @@ This is the Databucket project view, where you work on the stored data.
 * **Application info** - the application version, useful links and the technology stack.
 
 ## The data table
-The toolbar of the table holds, from the left: the search field, **Refresh**, the **columns** button, **Export**, **Import**, and the buttons of the other features enabled on the view (tasks, base filter, rich filter, adding data).
+The toolbar of the table holds, from the left: the search field, **Refresh**, the **columns** button, **Import / Export** (⇅, a menu with the export and import of CSV files), and the buttons of the other features enabled on the view (task execution, base filter, rich filter, adding data).
 
 **Columns** - the columns button lists the columns of the view; uncheck a column to hide it. Drag a column header to move the column. Databucket remembers the order and visibility of the columns for each bucket and view, also after you sign in again on the same browser. **Reset columns** at the bottom of the columns menu restores the columns as defined in the view.
 
-**Row actions** - the icons at the start of each row: details, history, duplicate, edit and delete, as enabled on the view. With the view feature **Compact row actions** they are under one button (⋮).
+**Row actions** - the icons at the start of each row, after its checkbox: details, history (in buckets that collect history), duplicate, edit and delete, as enabled on the view. With the view feature **Compact row actions** they are under one button (⋮).
 
 **Copying a value** - double-click a cell to select its whole value, then copy it (Ctrl+C).
 
@@ -28,3 +28,12 @@ The toolbar of the table holds, from the left: the search field, **Refresh**, th
 **Remembered state** - the table keeps its search text, sort, column filters, page and rich filter for each bucket while you work: when you switch buckets, open the settings and come back, or reload the page. It is cleared when you close the browser tab, sign out or select another view. The number of rows per page is kept permanently for each bucket.
 
 The tables in the project settings and in management remember their search, sort, filters and page in the same way, and their number of rows per page.
+
+### Selected rows
+Select rows with the checkboxes in the first column (the checkbox in the header selects the whole page). The toolbar then shows how many rows are selected and the actions on them:
+* **Copy as Markdown table** - copies the selected rows as a table: the visible columns in their order, the values as shown. Pasted into Mattermost, Slack or another Markdown editor, it shows as a table.
+* **Set tag** - sets the chosen tag on the selected rows (with the **Modifying** feature).
+* **Reserve** / **Release** - reserves the selected rows for you, or releases them (with the **Reservation** feature).
+* **Delete** - deletes the selected rows after a confirmation (with the **Removal** feature).
+
+The selection is of the current page. To change all rows matching some rules, use a task (see [Task execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)).

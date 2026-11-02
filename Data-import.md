@@ -2,7 +2,7 @@
 ### Required user role: MEMBER
 The **Import** feature must be enabled on the view.
 
-The import button in the table toolbar (next to the export button) adds new data rows from a CSV file. The file has the same format as the [export](https://github.com/databucket/databucket-server/wiki/Data-export) writes, so you can export data, change it in a spreadsheet and import it into the same or another bucket with the same view.
+The **Import CSV…** item of the **Import / Export** menu (⇅) in the table toolbar adds new data rows from a CSV file. The file has the same format as the [export](https://github.com/databucket/databucket-server/wiki/Data-export) writes, so you can export data, change it in a spreadsheet and import it into the same or another bucket with the same view.
 
 ### The file
 * The first line holds the titles of the columns, as they are shown in the table. A column of the file is imported into the column of the view with the same title; columns of the file that the view doesn't have are ignored.
@@ -21,7 +21,7 @@ scheduled,Piotr,"Zieliński, Jr",Black,Less than 1m
 ```
 
 ### Importing
-1. Click the import button and **Choose file**.
+1. Click **Import / Export** → **Import CSV…** and **Choose file**.
 2. Choose whether the new rows are **Not reserved (no owner)** or **Reserved for me (I become the owner)**. The choice applies to all rows of the file.
 3. Check the summary: the number of rows, the imported and the ignored columns. Values that don't fit their column (an unknown tag or enum value, a text in a number column...) are listed with their row and column; a file with such errors can't be imported.
 4. Click **Import**.

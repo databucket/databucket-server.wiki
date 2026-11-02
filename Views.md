@@ -32,8 +32,8 @@ See [User roles & permissions](https://github.com/databucket/databucket-server/w
 * **Duplicate** - create a copy of a data row (with the same tag, reservation and properties)
 * **Removal** - delete data
 * **History** - show the data history dialog
-* **Tasks** - run tasks
-* **Reservation** - reserve data
+* **Tasks** - run tasks (modify, remove, clear history)
+* **Reservation** - reserve data: the **Reserve data** action of the task execution, and **Reserve** / **Release** of selected rows
 * **Available tags** - show the list of tags available in the bucket
 * **Import** - import data from a CSV file (see [Data import](https://github.com/databucket/databucket-server/wiki/Data-import))
 * **Export** - export data to a CSV file (see [Data export](https://github.com/databucket/databucket-server/wiki/Data-export))

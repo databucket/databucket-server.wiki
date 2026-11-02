@@ -16,7 +16,7 @@ When some files can't be added, a message lists them with the reason, e.g. `logo
 
 **Any size.** An icon can have any size or `viewBox` (e.g. 16×16, 24×24, 512×512): it is scaled to the size of the place it is shown in. SVG files exported from Inkscape or Illustrator and icons from icon sets (Material, Font Awesome, Bootstrap, Lucide…) can be used as they are.
 
-**Colour.** Icons are drawn in the current theme colour, or in the colour selected for the bucket or enum item. A single colour set on the whole icon in the file (e.g. `fill="#5f6368"`) is removed, so that the icon takes the theme colour like the built-in icons. Outlined icons (`fill="none" stroke="currentColor"`) keep their outlines. Colours of parts inside the icon stay, so multi-coloured icons keep their colours.
+**Colour.** Icons are drawn in the current theme colour, or in the colour selected for the bucket or enum item. A single colour set on the whole icon in the file (e.g. `fill="#5f6368"`) is removed, so that the icon takes the theme colour like the built-in icons. Outlined icons (`fill="none" stroke="currentColor"`) keep their outlines. Colours of parts inside the icon stay, so multi-coloured icons keep their colours, also those an editor such as Adobe Illustrator keeps as classes in a `<style>` (`.st0{fill:#E30613}`): they are written to the shapes when the file is loaded. Icons built of a `<symbol>` and `<use>` (common in icon sets) work too.
 
 **Limits.** An icon may only draw a picture: scripts, links, styles, embedded or external images, foreign content and references to external resources are removed when the file is loaded, and refused when an icon is saved through the API. An icon can have at most 32 KB.
 

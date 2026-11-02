@@ -2,7 +2,7 @@
 ### Required user role: MEMBER
 The **Export** feature must be enabled on the view.
 
-The export button in the table toolbar (next to the columns button) saves the data as a CSV file. Choose what to export:
+The **Import / Export** button (⇅) in the table toolbar, next to the columns button, opens a menu; its export items save the data as a CSV file:
 * **Export CSV - current page** - the rows shown on the current page of the table,
 * **Export CSV - all matching rows** - all rows that match the current search, base filter and rich filter, in the current sort order, up to 10 000 rows. When more rows match, Databucket exports the first 10 000 and tells you how many there are.
 

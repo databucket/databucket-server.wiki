@@ -1,15 +1,18 @@
 # Task execution
 ### Required user role: MEMBER
-The **Tasks** feature must be enabled on the view.
+The **Tasks** feature must be enabled on the view (for reserving data, the **Reservation** feature).
 
-Tasks modify or remove many data rows of the selected bucket at once, or clear their history.
+Tasks modify or remove many data rows of the selected bucket at once, clear their history, or reserve free rows.
 
 ![Task execution dialog](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/show-task-execution-dialog.png)
 
 You can load a predefined configuration (action and rules) from the list of available tasks, or define a new one yourself. The available actions are:
 * **Modify data** - set a tag, set the reservation (true or false) and change properties,
 * **Remove data** - remove the data rows,
-* **Clear history** - remove the history of the data rows.
+* **Clear history** - remove the history of the data rows; only in buckets that collect data history,
+* **Reserve data** - reserve free data rows for you or, for an **ADMIN**, another user; only with the **Reservation** feature (see [Data reservation](https://github.com/databucket/databucket-server/wiki/Data-reservation)).
+
+The actions apply to the rows matching the rules of the **Rules** tab, which start with the rich filter of the table. The bottom of the dialog shows how many rows match them; with **Reserve data**, how many free rows.
 
 ![Task actions](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/task-execution-action.png)
 

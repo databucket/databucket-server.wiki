@@ -6,13 +6,15 @@ Reserving a data row marks it as yours (you become its **owner**), so that other
 
 Reservation is most useful in buckets with the **Protect orphaned data** option enabled (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)). In such buckets, **MEMBER** users see only the data reserved by them, while users with the **ADMIN** role still see all data. To take another data row, a **MEMBER** reserves it.
 
-![Reservation icon](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/reservation-icon.png)
+### Reserving free rows
+Open the task execution dialog (the **Task execution** button in the table toolbar) and choose the action **Reserve data**. When the view has reservation but not tasks, the dialog is called **Reservation** and has only this action.
+* **Number of data rows** - how many rows to reserve at once (1 to 1000),
+* **Target owner** - the user to reserve the data for (only for users with the **ADMIN** role),
+* **Random data rows** - reserve randomly chosen rows instead of the first ones.
 
-In the reservation dialog you choose:
-* **Number of data rows** - how many rows to reserve at once (1 to 20),
-* **Random data** - reserve randomly chosen rows instead of the first ones,
-* **Target owner** - the user to reserve the data for (available only for users with the **ADMIN** role).
+Only free rows (not reserved by anyone) are reserved, among the rows matching the rules of the **Rules** tab. The rules start with the rich filter of the table; the search text and the column filters don't count. The bottom of the dialog shows how many free rows match the rules. Click **EXECUTE**; the message tells how many rows were reserved and how many free rows are left, e.g. *Reserved 4 data rows · 354 free rows match the rules now*.
 
-![Reservation form](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/reservation-form.png)
+### Reserving or releasing chosen rows
+Select rows with their checkboxes and click **Reserve** or **Release** in the toolbar (see [Navigation](https://github.com/databucket/databucket-server/wiki/Navigation#selected-rows)). **Reserve** makes you the owner of the selected rows, also of rows reserved by someone else, like editing a row and checking **Reserved**.
 
 Automated tests can reserve data through the API, see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API).

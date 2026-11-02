@@ -122,11 +122,12 @@ curl -X DELETE <databucket url>/api/bucket/users/12 -H "Authorization: Bearer $T
 ```
 
 ### Errors
-Errors are returned with a `message` field describing the problem:
+Errors are returned with a `message` field describing the problem, e.g. `{"message": "The tag 999 doesn't exist"}` or, for an invalid field, `{"message": "icon.svg: The icon contains a forbidden element: style"}`. Server errors (500) name the request id, which is also in the `X-Request-Id` header, to find the details in the server log.
 
 | Status | Meaning |
 |---|---|
-| 400 | The rules are invalid, e.g. both sides of a rule are constants |
+| 400 | The request is invalid, e.g. both sides of a rule are constants, a value that doesn't fit the type used in a rule, an invalid field |
+| 409 | The data conflicts with other data |
 | 401 | Missing, invalid or expired token; wrong user name or password |
 | 403 | The user may not sign in to the project, or doesn't have the role required by the endpoint |
 | 404 | The bucket doesn't exist or the user has no access to it |

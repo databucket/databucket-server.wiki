@@ -21,8 +21,7 @@ To work with Databucket, you first have to create a project. Projects are isolat
 
 ### Row actions
 * **Edit** - change the project's fields and users
-* **Import dataset** - fill an empty project with a dataset (see below); disabled when the project isn't empty
-* **Export dataset** - download the project's content as a dataset file; disabled for an empty project
+* **Import / Export dataset** (⇅) - a menu with **Import dataset…**, to fill an empty project with a dataset (see below; greyed out when the project isn't empty), and **Export dataset**, to download the project's content as a dataset file (greyed out for an empty project)
 * **Clear project** - remove all the content of the project: buckets with their data and history, views, columns, filters, classes, enums, tags, groups, teams, tasks and icons. The project and its users stay. The dialog shows what the project holds and asks you to type the project's name to confirm. This can't be undone.
 * **Delete** - delete the project; only an empty project can be deleted, so clear it first
 
