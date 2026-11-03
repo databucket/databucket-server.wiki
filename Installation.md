@@ -36,7 +36,7 @@ spring:
 
 **Optional settings**
 
-* **Emails** (registration confirmation, account activation, forgot password links and temporary passwords) are sent through the SMTP server configured in `spring.mail`:
+* **Emails** (registration confirmation, account activation, forgot password links, temporary passwords and requests for access to buckets from [Overview](https://github.com/databucket/databucket-server/wiki/Overview)) are sent through the SMTP server configured in `spring.mail`:
 ```yaml
 spring:
   mail:

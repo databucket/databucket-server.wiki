@@ -14,16 +14,18 @@
 Users with the **ADMIN** role can **clear the whole history** of a bucket (the icon at the end of the row). The data stay; the space is freed at once. To keep the history small for good, set the history limit of the bucket (**Limit data history**, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets) and [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)).
 
 ### Buckets without access
-Buckets with **Visible in Overview** (on by default, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)) are listed also for users without access to their data: the name (greyed, with a lock), the description, **Rows** and **Reserved**. **Ask for access** sends a request to the admins of the project; the row then shows *Requested* with the date. After a rejection the button is back.
+Buckets with **Visible in Overview** (on by default, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)) are listed also for users without access to their data: the name (greyed, with a lock), the description, **Rows** and **Reserved**. **Ask for access** emails the admins of the project: who asks and for which bucket. Nothing is granted automatically and the request is not stored; each click sends the email again.
+
+The button is shown only when the email can reach someone: email is configured (see [Installation](https://github.com/databucket/databucket-server/wiki/Installation)) and at least one enabled admin of the project, other than you, has an email address. Otherwise ask the admins directly.
 
 A bucket with **Visible in Overview** turned off is not listed for users without access. Users with access always see their buckets.
 
-### Access requests
-Users with the **ADMIN** role see the number of waiting requests next to the **Overview** item in the side panel, and the requests at the top of Overview:
-* **Approve** - adds the user to the users of the bucket (**Access for users**). The views of the bucket are not changed: make sure the user has access to a view (by user, role or team), otherwise the data can't be shown.
-* **Reject** - the user can ask again.
+### Giving access
+An admin who got the email gives the access in **Settings**, as for anyone else. Access to the data needs both the bucket and a view of it, by user, role or team:
+* usually: add the user to a team that has the bucket and its views (see [Teams](https://github.com/databucket/databucket-server/wiki/Teams)),
+* or add the user to the users of the bucket (**Access for users**, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)) and of a view of it (see [Views](https://github.com/databucket/databucket-server/wiki/Views)).
 
-When email is configured, the admins of the project are also emailed about a new request.
+The user sees the new bucket after reloading the page.
 
 ### Settings
 In the configuration file (see [Installation](https://github.com/databucket/databucket-server/wiki/Installation)):
