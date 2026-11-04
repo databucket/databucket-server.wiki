@@ -105,5 +105,6 @@ Each script runs in one transaction and can be run more than once.
 | 3.9.3 | — | No upgrade script. Replace the JAR file; the table of used SSO sign-in codes is added during startup. |
 | 3.10.0 | — | No upgrade script. Replace the JAR file; the user name columns are widened to 50 characters during startup. |
 | 3.11.0 | — | No database changes. Replace the JAR file. |
+| 3.12.0 | — | No upgrade script. Replace the JAR file. One role per user now: users with several roles work with their highest one. Roles of buckets, views and groups now mean that role or higher; check them after upgrading. |
 
 A new, empty database doesn't need any scripts.

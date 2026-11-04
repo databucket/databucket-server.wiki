@@ -13,7 +13,7 @@ When at least one group is defined, buckets that the user can see but that aren'
 * **Description** - explanatory description (*)
 * **Assigned buckets** - number of buckets assigned to the group
 * **Access for user** - number of users assigned to the group directly
-* **Access via role** - role with access to the group (ADMIN or MEMBER)
+* **Access via role** - role with access to the group (ADMIN or MEMBER); the role or a higher one, so MEMBER also lets in admins and SUPER users
 * **Access via team** - number of teams with access to the group
 * **Created by** - creator name
 * **Created at** - creation date and time

@@ -1,14 +1,22 @@
 # Two-tier permissions
-Databucket has a two-tier permission architecture: **user roles** decide which parts of Databucket a user can use, and **custom permissions** decide which buckets, groups and views the user can see in a project. Each user can be assigned multiple roles.
+Databucket has a two-tier permission architecture: **user roles** decide which parts of Databucket a user can use, and **custom permissions** decide which buckets, groups and views the user can see in a project. Since 3.12.0 each user has **one role**.
 
 ## User roles
 
-Roles are assigned to the user account by a SUPER user (see [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users)). They are global: a user has the same roles in every project they are assigned to.
+The role is assigned to the user account by a SUPER user (see [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users)). It is global: a user has the same role in every project they are assigned to.
 
-- **SUPER** - access to the management site (creating projects and user accounts, assigning users to projects)
-- **ADMIN** - access to the project settings (creating project artifacts, assigning users to teams, custom permissions)
-- **MEMBER** - access to the project data in the web application and through the API (access to artifacts by custom permissions)
-- **ROBOT** - API access only: reading, creating, modifying, deleting and reserving data (access to artifacts by custom permissions). A ROBOT can't read or clear the data history.
+The roles form a hierarchy, **SUPER > ADMIN > MEMBER > ROBOT**: each role can do everything the roles below it can.
+
+| Role | Can do | Plus everything of |
+|---|---|---|
+| **ROBOT** | API access to the data: reading, creating, modifying, deleting and reserving data; Swagger; sign-in with a client token from the SSO provider. No web application, no data history. | - |
+| **MEMBER** | The project data in the web application, incl. the data history | ROBOT |
+| **ADMIN** | The project settings: creating project artifacts, assigning users to teams, custom permissions; protected data | MEMBER, ROBOT |
+| **SUPER** | The management site: creating projects and user accounts, assigning users to projects | ADMIN, MEMBER, ROBOT |
+
+Access to buckets, groups and views still depends on the custom permissions below, also for ADMIN and SUPER users.
+
+Accounts created before 3.12.0 could have several roles; they work with the highest one, and saving the user in Management keeps only that one.
 
 ## Custom permissions
 
@@ -20,7 +28,7 @@ A user has access when:
 **`(access for user) or ((access via role) and (access via team))`**
 
 - **access for user** - the user is on the list; an empty list gives no access
-- **access via role** - the user has the selected role; when no role is selected, this part is fulfilled only if at least one team is selected
+- **access via role** - the user's role is the selected role **or higher** (e.g. the role MEMBER lets in members, admins and SUPER users); when no role is selected, this part is fulfilled only if at least one team is selected. Before 3.12.0 the user needed exactly the selected role.
 - **access via team** - the user belongs to one of the selected teams; when no team is selected, this part is fulfilled only if a role is selected
 
 As a result, an item with no users, no role and no teams is **not visible to anyone**.
@@ -33,10 +41,11 @@ As a result, an item with no users, no role and no teams is **not visible to any
 | MEMBER        | 👍🏻            | + |  |  |
 | ADMIN         | 👍🏻            | + |  |  |
 | MEMBER        | 👍🏻            | | MEMBER | |
-| ADMIN         | 👎🏻            | | MEMBER | |
+| ADMIN         | 👍🏻            | | MEMBER | |
+| MEMBER        | 👎🏻            | | ADMIN | |
 | MEMBER        | 👍🏻            | | MEMBER | + |
 | MEMBER        | 👎🏻            | | MEMBER | - |
-| ADMIN         | 👎🏻            | | MEMBER | + |
+| ADMIN         | 👍🏻            | | MEMBER | + |
 | MEMBER        | 👍🏻            | + | MEMBER | + |
 | ADMIN         | 👍🏻            | + | MEMBER | + |
 | MEMBER        | 👍🏻            | | | + |

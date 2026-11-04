@@ -14,7 +14,7 @@ You need to define views to see bucket data. Use the **Duplicate** action to cre
 * **Show in buckets** - number of buckets for which the view is available
 * **Show by classes** - number of classes for which the view is available
 * **Access for user** - number of users assigned to the view directly
-* **Access via role** - role with access to the view (ADMIN or MEMBER)
+* **Access via role** - role with access to the view (ADMIN or MEMBER); the role or a higher one, so MEMBER also lets in admins and SUPER users
 * **Access via team** - number of teams with access to the view
 * **Enabled features** - number of features enabled for the view
 * **Modified by** - last modifier
