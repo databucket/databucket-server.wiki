@@ -109,3 +109,13 @@ Each script runs in one transaction and can be run more than once.
 | 3.13.0 | — | No database changes. Replace the JAR file. API version 2 (header `Databucket-Api-Version: 2`); move automated tests to it, version 1 will be removed. |
 
 A new, empty database doesn't need any scripts.
+
+## Copying the database
+To copy a Databucket database, e.g. to rehearse an upgrade or to test on a copy of the data, restore the copy into an empty database **before** Databucket starts on it:
+
+1. Make the copy: `pg_dump -h <host> -U <user> -d databucket -F c -f databucket.dump`
+2. Create an empty database: `CREATE DATABASE databucket_copy OWNER <user>;`
+3. Restore the copy into it: `pg_restore -h <host> -U <user> -d databucket_copy databucket.dump`
+4. Only now start Databucket with `spring.datasource.url` pointing to `databucket_copy`.
+
+Don't start Databucket on the empty database first. On its first start Databucket creates its tables and the default user with the **SUPER** role (see above). Restoring the copy afterwards fails on everything that already exists (`pg_restore` reports many "already exists" errors): the users of the copy are not restored, only the default user remains, and the users of the copy can't sign in. In that case drop the database, create it again and restore the copy, or restore with `pg_restore --clean --if-exists -d databucket_copy databucket.dump`.
