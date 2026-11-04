@@ -101,7 +101,7 @@ Data where the property "$.name" does not contain the a, b or c character:
 ```
 
 #### Example 11.
-Data where the property "$.purchaseDate" is earlier than the current date minus one day:
+Data where the property "$.purchaseDate" is earlier than the current date minus one day (API version 1 only, `#func:` is refused by version 2; with version 2 compute the date in the test and compare with it, e.g. `["$.purchaseDate", "<", "2026-11-03T12:00:00.000Z"]`):
 ```json
 {
   "rules": [

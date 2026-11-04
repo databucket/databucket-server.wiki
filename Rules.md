@@ -4,6 +4,8 @@ Rules are used to filter data. To create a rule, you can use [base fields, prope
 
 An atomic rule is a three-element array: left side, operator, right side, e.g. `["id", ">", 0]`.
 
+> **API version 2** (since 3.13.0). Send the header `Databucket-Api-Version: 2` with the data requests (`/get`, `/reserve`, modifying and removing by rules, clearing the history by rules). The rules keep the format described here; the server checks them and builds the SQL safely. Version 2 refuses (with **400 Bad Request**) only the rules given as SQL text and the `#func:` prefix (see [below](#rules-as-text-and-func-version-1-only)), and the old `conditions` item. Without the header the old version 1 answers; it will be marked as deprecated and later removed, so move your tests to version 2. The web application already uses version 2.
+
 The **"rules"** item must be defined in the request body as an array of rules.
 ```json
 {
@@ -95,13 +97,16 @@ The `@currentUser` value is replaced with the name of the user who sends the req
 ```
 
 ### Invalid rules
-Each side of a rule must be a field, a property (starting with `$.`) or a function (starting with `#func:`). When both sides are constants, the server answers with **400 Bad Request**. This usually happens when a property name is missing the `$.` prefix, e.g. `["name", "==", "John"]` instead of `["$.name", "==", "John"]`.
+Each side of a rule must be a field, a property (starting with `$.`), a property function (e.g. `$.items.length()`, see [Functions](https://github.com/databucket/databucket-server/wiki/Functions)) or a constant. When both sides are constants, the server answers with **400 Bad Request**. This usually happens when a property name is missing the `$.` prefix, e.g. `["name", "==", "John"]` instead of `["$.name", "==", "John"]`.
 
-### Rules as text (legacy)
-A rule can also be a string with a native SQL condition, e.g. `"id > 0"`. This is an old format and it is not recommended:
+### The rich filter format (logic)
+Instead of `rules`, a request can send `logic`: the [JsonLogic](https://jsonlogic.com) the rich filter of the web application saves, e.g. `{"and": [{"==": [{"var": "$.name"}, "John"]}]}`. With version 2 both can be sent; they are combined with **and**.
+
+### Rules as text and #func: (version 1 only)
+With API version 1 a rule can also be a string with a native SQL condition, e.g. `"id > 0"`, and a side of a rule can be SQL with the `#func:` prefix. **Version 2 refuses both.** This is an old format and it is not recommended:
 * the condition goes to the database almost as is; only the base field names (`id`, `tagId`, `owner`, `createdBy`, ...) and `@currentUser` are replaced by simple text substitution, which can also change other words containing them,
 * properties have to be written in PostgreSQL JSON syntax, e.g. `properties->>'name'`.
 
-Use the three-element arrays instead.
+Use the three-element arrays instead; they work with both versions.
 
 To see more examples, go to the [Rule examples page](https://github.com/databucket/databucket-server/wiki/Rule-examples).

@@ -55,6 +55,8 @@ Send the token in the `Authorization` header of every request:
 Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
 ```
 
+Also send the header `Databucket-Api-Version: 2` with the data requests: it selects API version 2, which checks the rules and builds the SQL safely (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules)). Without it the old version 1 answers, which will be removed.
+
 The token is valid for the number of hours set in `jwt.expire.hours` (24 in the example configuration, see [Installation](https://github.com/databucket/databucket-server/wiki/Installation)). There is no refresh token: when the token expires, the API answers **401** and you sign in again. The token is bound to the project you signed in to; to work with another project, sign in with its `projectId`.
 
 ### Data endpoints
@@ -105,14 +107,14 @@ curl -X POST <databucket url>/api/bucket/users \
 Get up to 10 active users, the newest first:
 ```
 curl -X POST "<databucket url>/api/bucket/users/get?limit=10&sort=desc(id)" \
-  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Databucket-Api-Version: 2" \
   -d '{"rules": [["$.active", "==", true]]}'
 ```
 
 Reserve one unreserved active user:
 ```
 curl -X POST "<databucket url>/api/bucket/users/reserve?limit=1" \
-  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Databucket-Api-Version: 2" \
   -d '{"rules": [["reserved", "==", false], ["$.active", "==", true]]}'
 ```
 
