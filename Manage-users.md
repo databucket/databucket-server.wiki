@@ -30,5 +30,7 @@ Users with an email address can also reset their password themselves with the **
 ### Users who sign up themselves
 When self-registration is used, the new account gets the **MEMBER** role and stays disabled until the user confirms their email address with the link sent to them. A SUPER user still has to assign the user to projects.
 
+Since 3.11.0 the SUPER users (enabled, with an email) get an email about every new account, from the sign-up or from [SSO self-registration](https://github.com/databucket/databucket-server/wiki/Single-sign-on#self-registration), with the **Public** projects the person asked for and their message. Nothing is stored: the email is the request. Assign the projects here (edit the user), if you agree.
+
 ### Single sign-on
-With [Single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on) enabled, a person signs in with an existing Databucket account that has the same email as at the identity provider. Accounts aren't created automatically, so create the user here first and enter their email.
+With [Single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on) enabled, a person signs in with an existing Databucket account that has the same email as at the identity provider. Create the user here first and enter their email, or let people create their accounts themselves with [SSO self-registration](https://github.com/databucket/databucket-server/wiki/Single-sign-on#self-registration).

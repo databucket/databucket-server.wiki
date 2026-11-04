@@ -10,6 +10,7 @@ To work with Databucket, you first have to create a project. Projects are isolat
 * **Enabled** - users can sign in only to enabled projects; signing in to a disabled project is refused with the message "The project is disabled!"
 * **Name** - project name (*)
 * **Description** - explanatory description
+* **Public** - new users can ask for access to the project while registering (the sign-up, or [SSO self-registration](https://github.com/databucket/databucket-server/wiki/Single-sign-on#self-registration)); the name and description of a public project are shown on the registration form to anyone. The SUPER users get the request by email.
 * **Expiration date** - end date of the project's activity; after it users can't sign in to the project
 * **Users** - number of users assigned to the project; edit the row to select the users
 * **Created at** - creation date and time

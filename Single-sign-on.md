@@ -4,7 +4,7 @@ Since version **3.7.0** users can sign in to Databucket through any **OpenID Con
 
 Single sign-on only **authenticates** the user. Everything else stays in Databucket:
 
-- A person can sign in only if a Databucket user with the **same email** already exists. Accounts are not created automatically. Create the user in Databucket first (see [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users)) and enter the email the person has at the identity provider.
+- A person can sign in only if a Databucket user with the **same email** already exists. Create the user in Databucket first (see [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users)) and enter the email the person has at the identity provider, or let people create their accounts themselves (see [Self-registration](#self-registration), since 3.11.0).
 - Roles, projects and teams are still assigned in Databucket.
 - The user name and password login and the API keep working, unless you switch the password sign-in off (see [Without passwords](#without-passwords)).
 
@@ -56,11 +56,34 @@ sso:
 | `sso.password-login` | `true` | `false` switches off every sign-in with a password, see [Without passwords](#without-passwords). Since 3.10.0. |
 | `sso.robot-claim` | `azp` | Claim of a robot's client token whose value is the robot's user name, see [Robots](#robots). Since 3.10.0. |
 | `sso.robot-audience` | | Audience a robot's client token must have. Empty = `sso.client-id`. Since 3.10.0. |
+| `sso.self-registration` | `false` | Someone without an account can create one after signing in at the provider, see [Self-registration](#self-registration). Since 3.11.0. |
+| `sso.self-registration-domains` | | Email domains allowed to register themselves, e.g. `[example.com]`. Empty = anyone the provider lets in. Since 3.11.0. |
 | `sso.code-ttl-seconds` | `120` | How long the short-lived sign-in code handed to the browser after the provider login is valid. Since 3.9.3 the code can be used only once: it travels in a URL and may end up in proxy access logs. |
 
 Like any Spring Boot property, they can also be set as environment variables, which is handy for the secret: `SSO_ENABLED=true`, `SSO_ISSUER_URI=...`, `SSO_CLIENT_ID=...`, `SSO_CLIENT_SECRET=...`.
 
 Databucket contacts the provider only when someone clicks the SSO button. If the provider is unreachable, Databucket still starts and the user name and password login works. Clicking the SSO button then shows a "not available" message.
+
+## Self-registration
+
+By default, someone who signs in at the provider without a Databucket account sees *There is no Databucket account for your email address*. With self-registration they can create the account themselves:
+
+```yaml
+sso:
+  self-registration: true
+  self-registration-domains: [example.com]   # optional; empty = anyone the provider lets in
+```
+
+1. After the provider login, the login page shows **Create an account**: a user name suggested from the email (it can be changed; up to 50 characters, unique), the projects to ask for and an optional message. The ⓘ next to the title shows the email given by the provider.
+2. **Create account** creates a user with the **MEMBER** role, the email from the provider, no projects and no password: they always sign in with SSO.
+3. The SUPER users get an email with the new user, the projects asked for and the message. They decide and assign projects in [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users); then the admins of the project give access to buckets in the project's settings.
+4. Until the user has a project, signing in ends with *The user is not assigned to any project!*
+
+While registering, the person can tick the projects they need from the projects marked as **Public** (see [Manage projects](https://github.com/databucket/databucket-server/wiki/Manage-projects)) and write a message. The SUPER users (enabled, with an email) get both by email; nothing is stored. The list is shown only when mail is configured and at least one project is public.
+
+The form has to be sent within 15 minutes of the provider login, and each login allows one account; after that, sign in with SSO again. A taken user name can be corrected in the same form.
+
+Restrict who can register with `self-registration-domains`, or at the provider (e.g. only the users of your Entra ID tenant, or an assignment of the Databucket application to a group).
 
 ## Without passwords
 
@@ -220,6 +243,7 @@ When the SSO sign-in does not succeed, the login page shows one of these message
 | Single sign-on is not available at the moment. | Databucket cannot read the provider's configuration from `issuer-uri`. Check the URL and that Databucket can reach the provider. The server log shows the details. |
 | Signing in with the identity provider failed. | The provider returned an error, or the client ID or secret is wrong. The server log shows the details. |
 | The sign-in has expired. Please sign in again. | The sign-in code was older than `sso.code-ttl-seconds`, or it had already been used (each code works once). Start the sign-in again. |
+| The registration has expired. Sign in with single sign-on again. | The **Create an account** form was sent more than 15 minutes after the provider login, or an account was already created with that login. |
 | Password sign-in is disabled. Use single sign-on. | `sso.password-login` is `false`; use the SSO button. |
 | User access has expired! / The user is not assigned to any project! | The same checks as for the user name and password login. |
 

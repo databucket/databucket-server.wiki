@@ -104,5 +104,6 @@ Each script runs in one transaction and can be run more than once.
 | 3.9.2 | — | No database changes. Replace the JAR file. |
 | 3.9.3 | — | No upgrade script. Replace the JAR file; the table of used SSO sign-in codes is added during startup. |
 | 3.10.0 | — | No upgrade script. Replace the JAR file; the user name columns are widened to 50 characters during startup. |
+| 3.11.0 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.
