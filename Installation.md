@@ -101,5 +101,6 @@ Each script runs in one transaction and can be run more than once.
 | 3.8.2 | — | No database changes. Replace the JAR file. |
 | 3.9.0 | — | No upgrade script. Replace the JAR file; the new bucket settings (**Visible in Overview**, on for existing buckets, and **Limit data history**) and the table of access requests are added during startup. |
 | 3.9.1 | — | No database changes. Replace the JAR file. |
+| 3.9.2 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.

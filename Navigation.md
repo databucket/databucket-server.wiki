@@ -7,8 +7,7 @@ This is the Databucket project view, where you work on the stored data.
 * **Bucket list** - the buckets of the selected group.
 * **Bucket tabs** - the opened buckets. Drag a tab by its icon or name to change the order; Databucket remembers it for each project.
 * **Views** - the views available for the active bucket, selected in the table toolbar. Each view defines the columns, the filter and the available features.
-* **User profile** - your user name, the active project and your roles in it, switching between the light and dark theme (**Dark mode** / **Light mode**), and **Logout**.
-* **Switch project** (⇄) - the list of projects you can switch to (visible when you are assigned to at least two projects).
+* **User profile** - your user name and roles; **Current project** - the active project; **Switch project** - your other projects, sorted by name (click one to switch; shown when you are assigned to at least two projects); switching between the light and dark theme (**Dark mode** / **Light mode**), and **Logout**. The browser tab shows the active project (*Databucket - &lt;project&gt;*).
 * **Overview** - the buckets of the project with their numbers of rows and reserved rows and the size of their history; buckets without access can be asked for. See [Overview](https://github.com/databucket/databucket-server/wiki/Overview).
 * **Swagger** - the API documentation (available for users with the **ROBOT** role). See [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API).
 * **Settings** - the configuration of the current project (available for users with the **ADMIN** role).
