@@ -11,7 +11,7 @@ To try the data API in the Swagger UI: sign in with `POST /api/public/signin` ("
 
 ### Before you start
 To use the data API you need a Databucket user who:
-* signs in with a **user name and password**. Single sign-on accounts are meant for the web application. For tests and other automation, create a dedicated user, e.g. with the **ROBOT** role,
+* signs in with a **user name and password**, or - when single sign-on is enabled - with a **client token** from the provider (see [Single sign-on → Robots](https://github.com/databucket/databucket-server/wiki/Single-sign-on#robots); required when the password sign-in is switched off). Accounts of people who sign in through SSO are meant for the web application. For tests and other automation, create a dedicated user, e.g. with the **ROBOT** role,
 * has the **MEMBER** or **ROBOT** role (see [Roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions)),
 * is assigned to the project and has access to the bucket.
 

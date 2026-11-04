@@ -6,7 +6,7 @@ Single sign-on only **authenticates** the user. Everything else stays in Databuc
 
 - A person can sign in only if a Databucket user with the **same email** already exists. Accounts are not created automatically. Create the user in Databucket first (see [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users)) and enter the email the person has at the identity provider.
 - Roles, projects and teams are still assigned in Databucket.
-- The user name and password login and the API keep working as before.
+- The user name and password login and the API keep working, unless you switch the password sign-in off (see [Without passwords](#without-passwords)).
 
 Emails are compared case-insensitively, and since 3.7.0 every user must have a unique email. When upgrading an existing database, run the upgrade script first (see [Installation → Upgrading](https://github.com/databucket/databucket-server/wiki/Installation#upgrading)).
 
@@ -53,11 +53,77 @@ sso:
 | `sso.scopes` | `openid, email, profile` | Requested scopes. |
 | `sso.email-claim` | `email` | Claim of the ID token compared with the users' emails. |
 | `sso.provider-logout` | `false` | Logging out of Databucket also logs out of the provider, see [Logout](#logout). |
+| `sso.password-login` | `true` | `false` switches off every sign-in with a password, see [Without passwords](#without-passwords). Since 3.10.0. |
+| `sso.robot-claim` | `azp` | Claim of a robot's client token whose value is the robot's user name, see [Robots](#robots). Since 3.10.0. |
+| `sso.robot-audience` | | Audience a robot's client token must have. Empty = `sso.client-id`. Since 3.10.0. |
 | `sso.code-ttl-seconds` | `120` | How long the short-lived sign-in code handed to the browser after the provider login is valid. Since 3.9.3 the code can be used only once: it travels in a URL and may end up in proxy access logs. |
 
 Like any Spring Boot property, they can also be set as environment variables, which is handy for the secret: `SSO_ENABLED=true`, `SSO_ISSUER_URI=...`, `SSO_CLIENT_ID=...`, `SSO_CLIENT_SECRET=...`.
 
 Databucket contacts the provider only when someone clicks the SSO button. If the provider is unreachable, Databucket still starts and the user name and password login works. Clicking the SSO button then shows a "not available" message.
+
+## Without passwords
+
+Since 3.10.0 Databucket can work without any passwords: people sign in through SSO and robots (test automation) with a client token from the provider.
+
+### Switching the password sign-in off
+
+```yaml
+sso:
+  enabled: true
+  password-login: false
+```
+
+The server then refuses every sign-in with a user name and password, for all roles including **SUPER** and **ROBOT**, as well as the sign-up and the forgotten password. The login page shows *Password sign-in is disabled. Use single sign-on.* Tokens issued before keep working until they expire.
+
+There is no exception for the SUPER user. If SSO stops working, stop Databucket, set `password-login: true` (or remove it), start Databucket and sign in with a password.
+
+Before switching the passwords off, move the robots to client tokens (below): otherwise the tests can't sign in.
+
+### Robots
+
+A robot signs in with the **client credentials** grant of the provider instead of a password:
+
+1. Register the robot at the provider as a client (an application with its own client ID and secret) that may get tokens for Databucket.
+2. In Databucket, create a user with the **ROBOT** role whose **user name is the robot's client ID**, and assign the projects (and teams/buckets) as for any robot. The password of this user is never used.
+3. The test gets an access token from the provider and exchanges it for a Databucket token:
+
+```bash
+# 1. token from the provider (Keycloak shown; the token URL is in <issuer-uri>/.well-known/openid-configuration)
+PROVIDER_TOKEN=$(curl -s https://<keycloak host>/realms/<realm>/protocol/openid-connect/token \
+  -d grant_type=client_credentials -d client_id=tests-robot -d client_secret=<robot secret> | jq -r .access_token)
+
+# 2. Databucket token, the same response as POST /api/public/signin
+TOKEN=$(curl -s -X POST <databucket url>/api/public/sso/token-exchange \
+  -H "Content-Type: application/json" \
+  -d "{\"token\": \"$PROVIDER_TOKEN\", \"projectId\": 1}" | jq -r .token)
+```
+
+Databucket accepts the provider's token only when it is signed by the provider (`sso.issuer-uri`), not expired, and issued for Databucket: its audience (`aud`) must contain `sso.robot-audience` (by default `sso.client-id`). The claim `sso.robot-claim` (by default `azp`, the client ID of the robot) names the Databucket user, who must be enabled and have the ROBOT role. Like `/api/public/signin`, without `projectId` the response holds the token for the only project or the list of projects.
+
+```yaml
+sso:
+  robot-claim: azp          # Keycloak, Entra ID: azp; Okta: cid
+  robot-audience:           # empty = client-id
+```
+
+**Keycloak**
+1. **Clients → Create client** `tests-robot`: **Client authentication: On**, only **Service accounts roles** enabled (no standard flow). Copy the secret from **Credentials**.
+2. The token must name Databucket as its audience: **Client scopes → tests-robot-dedicated → Configure a new mapper → Audience**, **Included Client Audience** `databucket` (the Databucket client), **Add to access token: On**.
+3. Databucket user: `tests-robot`, role ROBOT.
+
+**Microsoft Entra ID**
+1. In the app registration of **Databucket**: **Expose an API → Application ID URI** (accept `api://<client id>`), and in the **Manifest** set `"requestedAccessTokenVersion": 2` (older manifests: `"accessTokenAcceptedVersion": 2`). With version 2 the tokens have the issuer `https://login.microsoftonline.com/<tenant id>/v2.0` and the audience `<client id>`, as Databucket expects.
+2. Register the robot as a **separate app registration** with a client secret (**Certificates & secrets**).
+3. The robot asks for the scope `api://<databucket client id>/.default`:
+   `curl https://login.microsoftonline.com/<tenant id>/oauth2/v2.0/token -d grant_type=client_credentials -d client_id=<robot client id> -d client_secret=<robot secret> -d scope=api://<databucket client id>/.default`
+4. Databucket user: the robot's **Application (client) ID**, e.g. `3f2a9c1e-7b4d-4e1a-9c2f-8d6e5a4b3c21` (user names can have up to 50 characters); describe the robot in the user's description.
+
+**Okta**
+1. Client credentials work only with a **custom authorization server**, so `sso.issuer-uri` must be one too, e.g. `https://<your org>.okta.com/oauth2/default` (it serves the browser sign-in as well).
+2. Create an **API Services** application for the robot and allow it a scope of the authorization server (**Security → API → default → Scopes**, e.g. `databucket`).
+3. `sso.robot-claim: cid` (Okta puts the client ID in `cid`), and `sso.robot-audience`: the audience of the authorization server (`api://default` for the default one).
+4. Databucket user: the robot's client ID.
 
 ## Provider examples
 
@@ -154,6 +220,17 @@ When the SSO sign-in does not succeed, the login page shows one of these message
 | Single sign-on is not available at the moment. | Databucket cannot read the provider's configuration from `issuer-uri`. Check the URL and that Databucket can reach the provider. The server log shows the details. |
 | Signing in with the identity provider failed. | The provider returned an error, or the client ID or secret is wrong. The server log shows the details. |
 | The sign-in has expired. Please sign in again. | The sign-in code was older than `sso.code-ttl-seconds`, or it had already been used (each code works once). Start the sign-in again. |
+| Password sign-in is disabled. Use single sign-on. | `sso.password-login` is `false`; use the SSO button. |
 | User access has expired! / The user is not assigned to any project! | The same checks as for the user name and password login. |
 
 Each SSO sign-in and each refusal is written to the server log by the `pl.databucket.server.operation.auth` logger, with the email and the reason.
+
+Robots signing in with a client token get these answers from `POST /api/public/sso/token-exchange` (the server log has the details, event `auth.robot-signin-failed`):
+
+| Status, message | Reason |
+|---|---|
+| 401 The token is not valid for Databucket | Wrong signature, expired, another issuer, or the audience doesn't contain `sso.robot-audience` / `sso.client-id`; or the token has no `sso.robot-claim` claim. |
+| 401 There is no enabled Databucket user ... | Create a user named like the robot's client ID, or enable it. |
+| 403 Only users with the ROBOT role can sign in with a client token | Give the user the ROBOT role. |
+| 404 Single sign-on is not enabled | `sso.enabled` is `false`. |
+| 503 Single sign-on is not available at the moment. | Databucket can't read the provider's configuration from `sso.issuer-uri`. |
