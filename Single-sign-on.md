@@ -53,7 +53,7 @@ sso:
 | `sso.scopes` | `openid, email, profile` | Requested scopes. |
 | `sso.email-claim` | `email` | Claim of the ID token compared with the users' emails. |
 | `sso.provider-logout` | `false` | Logging out of Databucket also logs out of the provider, see [Logout](#logout). |
-| `sso.code-ttl-seconds` | `120` | How long the short-lived sign-in code handed to the browser after the provider login is valid. |
+| `sso.code-ttl-seconds` | `120` | How long the short-lived sign-in code handed to the browser after the provider login is valid. Since 3.9.3 the code can be used only once: it travels in a URL and may end up in proxy access logs. |
 
 Like any Spring Boot property, they can also be set as environment variables, which is handy for the secret: `SSO_ENABLED=true`, `SSO_ISSUER_URI=...`, `SSO_CLIENT_ID=...`, `SSO_CLIENT_SECRET=...`.
 
@@ -137,7 +137,7 @@ With `sso.provider-logout: true`, logging out of Databucket after an SSO sign-in
 
 ## Several instances and reverse proxies
 
-The SSO login keeps no state on the server, so it works with several Databucket instances behind a load balancer without sticky sessions. All instances must use the same `jwt.secret`.
+The SSO login keeps no session on the server (only the ids of used sign-in codes, in the database), so it works with several Databucket instances behind a load balancer without sticky sessions. All instances must use the same `jwt.secret`.
 
 Behind a reverse proxy, Databucket builds the redirect URI from the `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-Port` headers. It trusts them only from internal addresses (10.x, 172.16–31.x, 192.168.x, localhost). If the provider reports a redirect URI mismatch, e.g. `http://` instead of `https://`, check that the proxy sends these headers.
 
@@ -153,6 +153,7 @@ When the SSO sign-in does not succeed, the login page shows one of these message
 | The identity provider did not send your email address. | The ID token has no email claim. Add the claim at the provider (Entra ID: optional claim `email`), check that the `email` scope is allowed, or change `sso.email-claim`. |
 | Single sign-on is not available at the moment. | Databucket cannot read the provider's configuration from `issuer-uri`. Check the URL and that Databucket can reach the provider. The server log shows the details. |
 | Signing in with the identity provider failed. | The provider returned an error, or the client ID or secret is wrong. The server log shows the details. |
+| The sign-in has expired. Please sign in again. | The sign-in code was older than `sso.code-ttl-seconds`, or it had already been used (each code works once). Start the sign-in again. |
 | User access has expired! / The user is not assigned to any project! | The same checks as for the user name and password login. |
 
 Each SSO sign-in and each refusal is written to the server log by the `pl.databucket.server.operation.auth` logger, with the email and the reason.
