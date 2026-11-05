@@ -11,8 +11,9 @@ In the data details dialog you can modify the properties stored as a JSON struct
 ![Data details dialog](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-details-dialog.png)
 
 The dialog also lets you:
-* **filter the properties with a JSONPath** expression to see only a part of a large structure,
+* **filter the properties with a JSONPath** expression to see only a part of a large structure (the ✕ at the start of the field clears it),
 * **copy the content** of the properties,
+* **choose the JSON colors** (the palette button): three palettes for the light theme and three for the dark one; the browser remembers the choice for each theme, and the [data history](https://github.com/databucket/databucket-server/wiki/Data-history) shows the JSON in the same colors,
 * **copy a direct link to the data** - the link opens the data details as a separate page (`<databucket url>/project/<project id>/bucket/<bucket name>/data/<data id>`, optionally followed by a JSONPath), which is handy for sharing a data row with your team (see [Sharing a link](#sharing-a-link)),
 * **open the details in a new tab**,
 * make the dialog **smaller** or **larger**.

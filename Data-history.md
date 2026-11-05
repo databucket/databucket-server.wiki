@@ -6,11 +6,11 @@ To collect data changes, enable the **Collect data history** option on the bucke
 
 ![Data history icon](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/show-data-history-dialog.png)
 
-The data history contains every change of a data row.
+The data history contains every change of a data row. In buckets with **Protect orphaned data** (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)), a user below **ADMIN** sees the history only of the data rows reserved by them, as the data itself.
 
 ![Data history dialog](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-history-dialog.png)
 
-You can also compare the properties before and after a change.
+You can also compare the properties before and after a change. The JSON is shown in the colors chosen in the [data details](https://github.com/databucket/databucket-server/wiki/Data-details).
 
 ![Properties diff](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-history-properties-diff.png)
 

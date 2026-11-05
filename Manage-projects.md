@@ -29,11 +29,11 @@ To work with Databucket, you first have to create a project. Projects are isolat
 ## Datasets
 A dataset is the content of a project in one JSON file: the project's structure (classes, enums, tags, groups, buckets, columns, filters, views, tasks, teams, icons) and the data rows of its buckets. Use datasets to start a project with example data, or to keep a project for a training or a demo in a file and recreate it whenever you need it.
 
-Users are not part of a dataset: after the import, assign users to the project and to its teams.
+An exported dataset holds no users: after the import, assign users to the project and to its teams. A dataset can list its own users (as DEMO does): those that don't exist yet are created with the password and role of the dataset, existing users keep theirs, and all of them get access to the project. A dataset can also hold a history of changes: it is replayed after the data is created, by the users of the dataset, and back-dated to the days before the import.
 
 ### Importing a dataset
 **Import dataset** fills an **empty** project. You can choose:
-* **a built-in dataset** - shipped with Databucket. **DEMO** is an example project with users, scheduler, jobs and configuration buckets in dev, int and prd environments, with tags, enums, filters, views, tasks and 1868 data rows.
+* **a built-in dataset** - shipped with Databucket. **DEMO** is an example project: users of a tested application in dev, int and prd environments (1074 in each, with country flags, payment and account icons), scheduler, jobs and configuration buckets, with tags, enums, filters, views and tasks, 3658 data rows with a history of 30 days, and the demo users `demo-admin` (ADMIN), `demo-member` (MEMBER) and `demo-robot` (ROBOT), password `test`.
 * **a dataset of the server** (marked *server*) - a file from the folder set in the configuration with `databucket.datasets-dir` (see [Installation](https://github.com/databucket/databucket-server/wiki/Installation)). A file named like a built-in dataset replaces it.
 * **From a file…** - a dataset file from your disk, e.g. a project exported before. The dialog shows its name, description and what it holds before you import it. The file can be up to 50 MB.
 
@@ -50,4 +50,4 @@ The import runs in one transaction: when it fails, the project stays empty.
 ### Exporting a project
 **Export dataset** downloads the project as `<project name>.json` in the same format. Objects deleted before are not exported, and references to them are removed, so the file can always be imported again. You can put the file into the server's datasets folder, keep it on your disk, or edit it, e.g. to change the description.
 
-A dataset file starts with its format version (`"format": 1`). A file of a newer format than the running Databucket reads is refused with a message saying so.
+A dataset file starts with its format version (`"format": 2` since 3.13.1, which added the users and the history; files of format 1 are read too). A file of a newer format than the running Databucket reads is refused with a message saying so.

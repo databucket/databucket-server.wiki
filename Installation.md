@@ -107,6 +107,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.11.0 | — | No database changes. Replace the JAR file. |
 | 3.12.0 | — | No upgrade script. Replace the JAR file. One role per user now: users with several roles work with their highest one. Roles of buckets, views and groups now mean that role or higher; check them after upgrading. |
 | 3.13.0 | — | No database changes. Replace the JAR file. API version 2 (header `Databucket-Api-Version: 2`); move automated tests to it, version 1 will be removed. |
+| 3.13.1 | — | No database changes. Replace the JAR file. The checkboxes of the data table are a view feature now (**Selection**), off in existing views: enable it in Settings → Views where they are wanted. |
 
 A new, empty database doesn't need any scripts.
 

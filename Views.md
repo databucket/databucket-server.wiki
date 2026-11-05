@@ -38,3 +38,4 @@ See [User roles & permissions](https://github.com/databucket/databucket-server/w
 * **Import** - import data from a CSV file (see [Data import](https://github.com/databucket/databucket-server/wiki/Data-import))
 * **Export** - export data to a CSV file (see [Data export](https://github.com/databucket/databucket-server/wiki/Data-export))
 * **Compact row actions** - the actions of a data row (details, history, duplicate, edit, delete) under one button (⋮) instead of a row of icons, which makes the actions column narrow
+* **Selection** - the checkboxes of the data rows, to act on the selected rows (see [Navigation](https://github.com/databucket/databucket-server/wiki/Navigation#selected-rows)). Views created before 3.13.1 don't have it: enable it where the checkboxes are wanted

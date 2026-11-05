@@ -30,7 +30,7 @@ The toolbar of the table holds, from the left: the search field, **Refresh**, th
 The tables in the project settings and in management remember their search, sort, filters and page in the same way, and their number of rows per page.
 
 ### Selected rows
-Select rows with the checkboxes in the first column (the checkbox in the header selects the whole page). The toolbar then shows how many rows are selected and the actions on them:
+Select rows with the checkboxes in the first column (the checkbox in the header selects the whole page); the checkboxes are shown when the view has the feature **Selection** (see [Views](https://github.com/databucket/databucket-server/wiki/Views)). The toolbar then shows how many rows are selected and the actions on them:
 * **Copy as Markdown table** - copies the selected rows as a table: the visible columns in their order, the values as shown. Pasted into Mattermost, Slack or another Markdown editor, it shows as a table.
 * **Set tag** - sets the chosen tag on the selected rows (with the **Modifying** feature).
 * **Reserve** / **Release** - reserves the selected rows that are not reserved yet for you, or releases the selected rows (with the **Reservation** feature). See [Data reservation](https://github.com/databucket/databucket-server/wiki/Data-reservation).
