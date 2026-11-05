@@ -4,9 +4,9 @@ This page describes what users can do with their own account: sign up, confirm t
 Users can also sign in with [single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on) when it is configured. Their account must still exist in Databucket.
 
 ## Sign up
-On the login page, click **Don't have an account?** and fill in the user name, email and password (twice). When reCAPTCHA is enabled in the configuration (`recaptcha.enabled`), the form is protected by Google reCAPTCHA.
+On the login page, click **Don't have an account?** and fill in the user name, email and password (twice); the eye in a password field shows what you typed. When reCAPTCHA is enabled in the configuration (`recaptcha.enabled`), the form is protected by Google reCAPTCHA.
 
-Since 3.11.0 the form also lists the projects marked as **Public**: tick the ones you need and, optionally, write a message (**Ask for access to projects**, **Message (optional)**). They are emailed to the SUPER users once you confirm your email. The list is shown only when mail is configured and some project is public.
+When some project is marked as **Public** (and mail is configured), signing up has two steps: after the account, **Next** shows the public projects; tick the ones you need and, optionally, write a message (**Ask for access to projects**, **Message (optional)**), then **Submit** — you can also submit without choosing any, and **Back** returns to the account. The projects and the message are emailed to the SUPER users once you confirm your email. When the server refuses the account (e.g. the user name or the email is taken), the form returns to the account.
 
 After signing up:
 1. Databucket creates the account with the **MEMBER** role. The account stays **disabled** until the email is confirmed.
@@ -30,4 +30,4 @@ To prevent abuse, each of these emails is sent at most once every 48 hours. If y
 A user with the **SUPER** role can also reset a user's password in [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users). Databucket generates a new random password, which the administrator passes to the user; the user has to change it at the next sign-in.
 
 ## Change password
-Databucket asks you to change your password after you sign in with a temporary password or with a password set by an administrator. Enter the new password twice.
+Databucket asks you to change your password after you sign in with a temporary password or with a password set by an administrator. Enter the current password and the new one twice; the eye in each field shows what you typed.

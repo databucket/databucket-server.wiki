@@ -79,13 +79,13 @@ The data body has these optional items: `tagId`, `reserved` and `properties` (an
 Modifying and deleting by rules require at least one rule, so that you don't change the whole bucket by accident.
 
 `/get` and `/reserve` accept these query parameters:
-* `limit` - how many data rows to return or reserve, **1 by default**. For `/get`, `limit=0` returns only the number of matching rows (`total`).
+* `limit` - how many data rows to return or reserve, **1 by default**. For `/get`, `limit=0` returns only the number of matching rows (`total`); for `/reserve`, `limit=0` reserves nothing and returns only the number of free rows matching the rules (`available`).
 * `page` - (`/get` only) the page number, 1 by default.
 * `sort` - the order, `id` by default. Use a field or property name, optionally wrapped in `asc()` or `desc()`, e.g. `sort=desc(modifiedAt)` or `sort=$.lastName`. Properties are sorted by their value (numbers as numbers). Use `sort=random` for a random order.
 
 How to write `rules` is described on the [Rules](https://github.com/databucket/databucket-server/wiki/Rules) page, and `columns` on the [Custom columns](https://github.com/databucket/databucket-server/wiki/Custom-columns) page.
 
-The reserve response says how many rows were reserved (`reserved`), how many unreserved rows still match the rules (`available`), and contains the reserved rows (`data`). A user with the ADMIN role can reserve data for another user with `targetOwnerUsername` in the body.
+The reserve response says how many rows were reserved (`reserved`), how many unreserved rows still match the rules (`available`, counting all free rows, also in a bucket with protected data), and contains the reserved rows (`data`). A user with the ADMIN role can reserve data for another user with `targetOwnerUsername` in the body.
 
 In a bucket with **protected data**, users without the ADMIN role can see and change only the data they reserved.
 
