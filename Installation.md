@@ -109,6 +109,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.13.0 | — | No database changes. Replace the JAR file. API version 2 (header `Databucket-Api-Version: 2`); move automated tests to it, version 1 will be removed. |
 | 3.13.1 | — | No database changes. Replace the JAR file. The checkboxes of the data table are a view feature now (**Selection**), off in existing views: enable it in Settings → Views where they are wanted. |
 | 3.13.2 | — | No database changes. Replace the JAR file. |
+| 3.13.3 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.
 
