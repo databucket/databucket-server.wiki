@@ -111,6 +111,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.13.2 | — | No database changes. Replace the JAR file. |
 | 3.13.3 | — | No database changes. Replace the JAR file. |
 | 3.13.4 | — | No database changes. Replace the JAR file. |
+| 3.13.5 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.
 

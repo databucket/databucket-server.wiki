@@ -20,6 +20,11 @@ In the rich filter you can define almost any filter you want. Build its rules fr
 
 You can also load a predefined filter (see [Filters](https://github.com/databucket/databucket-server/wiki/Filters)) and adjust it.
 
+### The filter as an API request
+The last tab of the rich filter, **API request**, shows the filter as a request of the API, ready for an API client (Postman, Bruno) or an automated test: the URL of the bucket, the headers and the body with the rules in the format of [Rules](https://github.com/databucket/databucket-server/wiki/Rules), a rule per line. **JSON** copies the body, **curl** the whole request; replace `$TOKEN` with your token (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)).
+
+The body is read-only: change the filter in the **Rules** tab. A filter that can't be written as rules is shown as its `logic` (JsonLogic), which the API takes as well.
+
 You can add new properties if you want to build rules on properties that are not on the properties list yet.
 
 ![Rich filter properties](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/rich-filter-properties.png)

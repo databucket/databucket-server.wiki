@@ -16,6 +16,8 @@ The actions apply to the rows matching the rules of the **Rules** tab, which sta
 
 ![Task actions](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/task-execution-action.png)
 
+The last tab, **API request**, shows the task as the request of the chosen action (method, URL, headers and body), to run the same task from an API client (Postman, Bruno) or an automated test – see [The filter as an API request](https://github.com/databucket/databucket-server/wiki/Filtering#the-filter-as-an-api-request). The request is the one **EXECUTE** sends.
+
 When the task is ready, click **EXECUTE** and wait for the confirmation message.
 
 ![Confirmation message](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/task-execution-confirmation-message.png)
