@@ -1,7 +1,7 @@
 ### Required user role: MEMBER
 This is the Databucket project view, where you work on the stored data.
 
-![Working in the project](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/project-navigation.png)
+![Working in the project](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/project-navigation.png)
 
 * **Groups** - the groups of buckets you have access to. Buckets that belong to no group are shown in the automatic **Orphaned** group.
 * **Bucket list** - the buckets of the selected group.

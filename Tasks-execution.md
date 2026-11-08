@@ -4,7 +4,7 @@ The **Tasks** feature must be enabled on the view (for reserving data, the **Res
 
 Tasks modify or remove many data rows of the selected bucket at once, clear their history, or reserve free rows.
 
-![Task execution dialog](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/show-task-execution-dialog.png)
+![Task execution dialog](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/show-task-execution-dialog.png)
 
 You can load a predefined configuration (action and rules) from the list of available tasks, or define a new one yourself. The available actions are:
 * **Modify data** - set a tag, set the reservation (true or false) and change properties,
@@ -14,10 +14,10 @@ You can load a predefined configuration (action and rules) from the list of avai
 
 The actions apply to the rows matching the rules of the **Rules** tab, which start with the rich filter of the table. The bottom of the dialog shows how many rows match them; with **Reserve data**, how many free rows.
 
-![Task actions](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/task-execution-action.png)
+![Task actions](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/task-execution-action.png)
 
 When the task is ready, click **EXECUTE** and wait for the confirmation message.
 
-![Confirmation message](https://github.com/databucket/databucket-app-wiki-resources/blob/master/resources/project/task-execution-confirmation-message.png)
+![Confirmation message](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/task-execution-confirmation-message.png)
 
 Read more about configuring tasks in [Tasks](https://github.com/databucket/databucket-server/wiki/Tasks).
