@@ -99,6 +99,8 @@ The `@currentUser` value is replaced with the name of the user who sends the req
 ### Invalid rules
 Each side of a rule must be a field, a property (starting with `$.`), a property function (e.g. `$.items.length()`, see [Functions](https://github.com/databucket/databucket-server/wiki/Functions)) or a constant. When both sides are constants, the server answers with **400 Bad Request**. This usually happens when a property name is missing the `$.` prefix, e.g. `["name", "==", "John"]` instead of `["$.name", "==", "John"]`.
 
+Both sides are read the same way, so a rule can compare two properties, e.g. `["$.price", "<", "$.limit"]`. The other way round, a **text value that starts with `$` or equals a field name** (`id`, `tagId`, `owner`, `reserved`, `properties`, `createdBy`, `createdAt`, `modifiedBy`, `modifiedAt`) is read as a property or a field, not as text: `["$.price", "==", "$10"]` fails with **400** (unknown field `$10`), and `["$.role", "==", "owner"]` compares `$.role` with the owner of the row. To compare with such a text, use the [rich filter format](#the-rich-filter-format-logic), where a constant is always a constant: `{"==": [{"var": "$.role"}, "owner"]}`.
+
 ### The rich filter format (logic)
 Instead of `rules`, a request can send `logic`: the [JsonLogic](https://jsonlogic.com) the rich filter of the web application saves, e.g. `{"and": [{"==": [{"var": "$.name"}, "John"]}]}`. With version 2 both can be sent; they are combined with **and**.
 

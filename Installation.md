@@ -112,6 +112,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.13.3 | — | No database changes. Replace the JAR file. |
 | 3.13.4 | — | No database changes. Replace the JAR file. |
 | 3.13.5 | — | No database changes. Replace the JAR file. |
+| 3.14.0 | — | No database changes. Replace the JAR file. ROBOT accounts can read and clear the data history; new endpoint to search the history. |
 
 A new, empty database doesn't need any scripts.
 

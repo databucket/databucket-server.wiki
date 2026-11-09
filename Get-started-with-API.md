@@ -89,6 +89,39 @@ The reserve response says how many rows were reserved (`reserved`), how many unr
 
 In a bucket with **protected data**, users without the ADMIN role can see and change only the data they reserved.
 
+### Data history
+In buckets with history (see [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)) these endpoints are open to MEMBER and ROBOT accounts (ROBOT since 3.14.0):
+
+| Method | Path | Body | What it does |
+|---|---|---|---|
+| GET | `/api/bucket/{bucketName}/{id}/history` | | The changes of a data row, oldest first |
+| GET | `/api/bucket/{bucketName}/{id}/history/{historyIds}` | | The properties of the row in the given history entries |
+| DELETE | `/api/bucket/{bucketName}/{id}/history/clear` | | Clears the history of a data row |
+| DELETE | `/api/bucket/{bucketName}/history/clear` | `rules` | Clears the history of the data matching the rules |
+| POST | `/api/bucket/{bucketName}/history/get` | `rules`, `historyRules` | Searches the history (since 3.14.0, version 2 only) |
+
+The search takes:
+* `rules` (or `logic`) - which data rows, by their **current** state, as for `/get`; without them the history of all rows,
+* `historyRules` (or `historyLogic`) - which history entries, written as [Rules](https://github.com/databucket/databucket-server/wiki/Rules) on the fields of the entries: `id` (of the entry), `dataId`, `tagId`, `reserved`, `modifiedBy`, `modifiedAt`. The properties of past versions can't be searched,
+* query parameters `page`, `limit` (20 by default, at most 1000; `0` returns only `total`), `sort` (one of the fields above, e.g. `desc(modifiedAt)`) and `properties=true` to get the properties of each version.
+
+For example, the changes made by `nightly-robot` since 1 November on the rows that are now in Great Britain, newest first:
+```shell
+curl -X POST "http://localhost:8080/api/bucket/users/history/get?limit=50&sort=desc(modifiedAt)" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Databucket-Api-Version: 2" \
+  -d '{"rules": [["$.address.country", "==", "GB"]],
+       "historyRules": [["modifiedBy", "==", "nightly-robot"], ["modifiedAt", ">=", "2026-11-01T00:00:00.000Z"]]}'
+```
+```json
+{"page": 1, "limit": 50, "sort": "desc(modifiedAt)", "total": 2, "totalPages": 1, "history": [
+  {"id": 3215, "dataId": 716, "propertiesChanged": true, "modifiedAt": "2026-11-07T23:00:00.000Z", "modifiedBy": "nightly-robot"},
+  {"id": 3120, "dataId": 716, "reserved": true, "propertiesChanged": false, "modifiedAt": "2026-11-05T08:12:00.000Z", "modifiedBy": "nightly-robot"}
+]}
+```
+Only the items that changed are set: `tagId` and `reserved` show the new value, `propertiesChanged` whether the properties changed.
+
 ### Example with curl
 Sign in and keep the token:
 ```
