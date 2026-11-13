@@ -108,7 +108,7 @@ Before switching the passwords off, move the robots to client tokens (below): ot
 A robot signs in with the **client credentials** grant of the provider instead of a password:
 
 1. Register the robot at the provider as a client (an application with its own client ID and secret) that may get tokens for Databucket.
-2. In Databucket, create a user with the **ROBOT** role whose **user name is the robot's client ID**, and assign the projects (and teams/buckets) as for any robot. The password of this user is never used.
+2. In Databucket, create a user with the **ROBOT** role (or **AGENT** for an AI agent, see [AI agents](https://github.com/databucket/databucket-server/wiki/AI-agents)) whose **user name is the robot's client ID**, and assign the projects (and teams/buckets) as for any robot. The password of this user is never used.
 3. The test gets an access token from the provider and exchanges it for a Databucket token:
 
 ```bash
@@ -122,7 +122,7 @@ TOKEN=$(curl -s -X POST <databucket url>/api/public/sso/token-exchange \
   -d "{\"token\": \"$PROVIDER_TOKEN\", \"projectId\": 1}" | jq -r .token)
 ```
 
-Databucket accepts the provider's token only when it is signed by the provider (`sso.issuer-uri`), not expired, and issued for Databucket: its audience (`aud`) must contain `sso.robot-audience` (by default `sso.client-id`). The claim `sso.robot-claim` (by default `azp`, the client ID of the robot) names the Databucket user, who must be enabled and have the ROBOT role. Like `/api/public/signin`, without `projectId` the response holds the token for the only project or the list of projects.
+Databucket accepts the provider's token only when it is signed by the provider (`sso.issuer-uri`), not expired, and issued for Databucket: its audience (`aud`) must contain `sso.robot-audience` (by default `sso.client-id`). The claim `sso.robot-claim` (by default `azp`, the client ID of the robot) names the Databucket user, who must be enabled and have a role (AGENT or higher). Like `/api/public/signin`, without `projectId` the response holds the token for the only project or the list of projects.
 
 ```yaml
 sso:
@@ -255,6 +255,6 @@ Robots signing in with a client token get these answers from `POST /api/public/s
 |---|---|
 | 401 The token is not valid for Databucket | Wrong signature, expired, another issuer, or the audience doesn't contain `sso.robot-audience` / `sso.client-id`; or the token has no `sso.robot-claim` claim. |
 | 401 There is no enabled Databucket user ... | Create a user named like the robot's client ID, or enable it. |
-| 403 Only users with the ROBOT role can sign in with a client token | Give the user the ROBOT role. |
+| 403 The user has no role | Give the user a role: ROBOT, or AGENT for an AI agent. |
 | 404 Single sign-on is not enabled | `sso.enabled` is `false`. |
 | 503 Single sign-on is not available at the moment. | Databucket can't read the provider's configuration from `sso.issuer-uri`. |

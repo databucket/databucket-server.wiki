@@ -55,6 +55,13 @@ databucket:
   datasets-dir: /opt/databucket/datasets
 ```
 
+* **MCP server for AI agents** (since 3.15.0) at `<databucket url>/mcp`, off by default - see [AI agents (MCP)](https://github.com/databucket/databucket-server/wiki/AI-agents):
+```yaml
+databucket:
+  mcp:
+    enabled: true
+```
+
 Every property can also be set as an environment variable instead of in the file, e.g. `SPRING_DATASOURCE_PASSWORD` or `JWT_SECRET`. This is handy for passwords and secrets.
 
 ## Running

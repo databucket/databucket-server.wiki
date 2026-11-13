@@ -1,6 +1,6 @@
 ## Get started with API
 
-Everything you can do with data in the Databucket web application, you can also do through the REST API: insert, search, modify, reserve and delete data. This page shows how to sign in and how to call the data endpoints. In the examples, `<databucket url>` is the address of your Databucket server, e.g. `http://localhost:8080`.
+Everything you can do with data in the Databucket web application, you can also do through the REST API: insert, search, modify, reserve and delete data. This page shows how to sign in and how to call the data endpoints. AI agents can use the same token with the [MCP server](https://github.com/databucket/databucket-server/wiki/AI-agents). In the examples, `<databucket url>` is the address of your Databucket server, e.g. `http://localhost:8080`.
 
 ### API documentation (Swagger)
 The full API specification is served by your Databucket server:
@@ -12,7 +12,7 @@ To try the data API in the Swagger UI: sign in with `POST /api/public/signin` ("
 ### Before you start
 To use the data API you need a Databucket user who:
 * signs in with a **user name and password**, or - when single sign-on is enabled - with a **client token** from the provider (see [Single sign-on → Robots](https://github.com/databucket/databucket-server/wiki/Single-sign-on#robots); required when the password sign-in is switched off). Accounts of people who sign in through SSO are meant for the web application. For tests and other automation, create a dedicated user, e.g. with the **ROBOT** role,
-* has the **MEMBER** or **ROBOT** role (see [Roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions)),
+* has the **AGENT** role or higher; deleting data and clearing the history need **ROBOT** or higher (see [Roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions)),
 * is assigned to the project and has access to the bucket.
 
 ### Sign in
@@ -90,7 +90,7 @@ The reserve response says how many rows were reserved (`reserved`), how many unr
 In a bucket with **protected data**, users without the ADMIN role can see and change only the data they reserved.
 
 ### Data history
-In buckets with history (see [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)) these endpoints are open to MEMBER and ROBOT accounts (ROBOT since 3.14.0):
+In buckets with history (see [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)) these endpoints are open to MEMBER and ROBOT accounts (ROBOT since 3.14.0); AGENT accounts (since 3.15.0) can read and search the history, but not clear it:
 
 | Method | Path | Body | What it does |
 |---|---|---|---|

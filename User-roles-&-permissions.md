@@ -5,14 +5,15 @@ Databucket has a two-tier permission architecture: **user roles** decide which p
 
 The role is assigned to the user account by a SUPER user (see [Manage users](https://github.com/databucket/databucket-server/wiki/Manage-users)). It is global: a user has the same role in every project they are assigned to.
 
-The roles form a hierarchy, **SUPER > ADMIN > MEMBER > ROBOT**: each role can do everything the roles below it can.
+The roles form a hierarchy, **SUPER > ADMIN > MEMBER > ROBOT > AGENT**: each role can do everything the roles below it can.
 
 | Role | Can do | Plus everything of |
 |---|---|---|
-| **ROBOT** | API access to the data: reading, creating, modifying, deleting and reserving data; Swagger; sign-in with a client token from the SSO provider. No web application, no data history. | - |
-| **MEMBER** | The project data in the web application, incl. the data history | ROBOT |
-| **ADMIN** | The project settings: creating project artifacts, assigning users to teams, custom permissions; protected data | MEMBER, ROBOT |
-| **SUPER** | The management site: creating projects and user accounts, assigning users to projects | ADMIN, MEMBER, ROBOT |
+| **AGENT** | For AI agents (since 3.15.0): the API and the [MCP server](https://github.com/databucket/databucket-server/wiki/AI-agents): reading, creating, modifying and reserving data, reading and searching the data history; sign-in with a client token from the SSO provider. **No deleting data, no clearing the history**, no web application. | - |
+| **ROBOT** | For tests and other automation: also deleting data and clearing the data history through the API and MCP; Swagger. No web application. | AGENT |
+| **MEMBER** | The project data in the web application, incl. the data history | ROBOT, AGENT |
+| **ADMIN** | The project settings: creating project artifacts, assigning users to teams, custom permissions; protected data | MEMBER, ROBOT, AGENT |
+| **SUPER** | The management site: creating projects and user accounts, assigning users to projects | ADMIN, MEMBER, ROBOT, AGENT |
 
 Access to buckets, groups and views still depends on the custom permissions below, also for ADMIN and SUPER users.
 

@@ -12,7 +12,7 @@ Here, you create and modify user accounts, assign their roles and projects, and 
 * **Name** - [unique] user name, set when the user is created (*)
 * **Email** - [unique] email address, used for the password reset and for [Single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on); emails are compared case-insensitively
 * **Description** - explanatory description
-* **Role** - the user's role, one of SUPER, ADMIN, MEMBER, ROBOT; a higher role includes the lower ones, see [User roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions) (*)
+* **Role** - the user's role, one of SUPER, ADMIN, MEMBER, ROBOT, AGENT; a higher role includes the lower ones, see [User roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions) (*)
 * **Projects** - number of projects the user is assigned to; edit the row to select the projects
 * **Expiration date** - end date of the user's access; after it the user can't sign in
 * **Created at** - creation date and time

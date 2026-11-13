@@ -47,3 +47,4 @@
 * [Functions](https://github.com/databucket/databucket-server/wiki/Functions)
 * [Rule Examples](https://github.com/databucket/databucket-server/wiki/Rule-examples)
 * [Custom columns](https://github.com/databucket/databucket-server/wiki/Custom-columns)
+* [AI agents (MCP)](https://github.com/databucket/databucket-server/wiki/AI-agents)
