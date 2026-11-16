@@ -171,4 +171,5 @@ Errors are returned with a `message` field describing the problem, e.g. `{"messa
 ### Next steps
 * [Rules](https://github.com/databucket/databucket-server/wiki/Rules), [Operators](https://github.com/databucket/databucket-server/wiki/Operators), [Fields](https://github.com/databucket/databucket-server/wiki/Fields), [Functions](https://github.com/databucket/databucket-server/wiki/Functions) and [Rule examples](https://github.com/databucket/databucket-server/wiki/Rule-examples) - how to select data
 * [Custom columns](https://github.com/databucket/databucket-server/wiki/Custom-columns) - how to get only some fields and properties
-* [Example Java project](https://github.com/databucket/databucket-api-examples-java) - a client written in Java
+* [Clients](https://github.com/databucket/databucket-server/wiki/Clients) - client libraries for Java and Python
+* [Example Java project](https://github.com/databucket/databucket-api-examples-java) - an older example (2023, API version 1, its own client code); for new tests use the [clients](https://github.com/databucket/databucket-server/wiki/Clients)

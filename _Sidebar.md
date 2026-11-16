@@ -41,6 +41,7 @@
 
 **API**
 * [Get started](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)
+* [Clients (Java, Python)](https://github.com/databucket/databucket-server/wiki/Clients)
 * [Rules](https://github.com/databucket/databucket-server/wiki/Rules)
 * [Operators](https://github.com/databucket/databucket-server/wiki/Operators)
 * [Fields](https://github.com/databucket/databucket-server/wiki/Fields)

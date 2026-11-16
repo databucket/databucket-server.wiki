@@ -1,0 +1,79 @@
+## Clients
+
+Instead of calling the [API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API) yourself, use a client library in your automated tests. The clients have the same features and version numbers:
+* sign-in with a user name and password, or with a token of your identity provider ([SSO robot accounts](https://github.com/databucket/databucket-server/wiki/Single-sign-on#robots)); the token is renewed when it expires,
+* the project by name or id,
+* insert, get, find (paging, sort, count), reserve and release, update, delete, the data history and the history search,
+* [rules](https://github.com/databucket/databucket-server/wiki/Rules) written in code, e.g. `Rule.property("$.account.status").eq("active")`; the rules of the **API request** tab of the rich filter (see [Filtering](https://github.com/databucket/databucket-server/wiki/Filtering#the-filter-as-an-api-request)) can be passed as they are,
+* parallel tests never reserve the same row.
+
+The clients 2.0.0 use API version 2: Databucket **3.13.0** or newer (the history search and the history for ROBOT accounts need **3.14.0**).
+
+| Language | Package | Requirements | Repository |
+|---|---|---|---|
+| Java | Maven Central [`pl.databucket:databucket-client`](https://central.sonatype.com/artifact/pl.databucket/databucket-client) | Java 11+ | [databucket-java-client](https://github.com/databucket/databucket-java-client) |
+| Python | PyPI [`databucket-client`](https://pypi.org/project/databucket-client/) | Python 3.10+ | [databucket-python-client](https://github.com/databucket/databucket-python-client) |
+
+The README of each repository describes the whole API of the client, with examples for test frameworks (e.g. a pytest fixture).
+
+### Java
+```xml
+<dependency>
+  <groupId>pl.databucket</groupId>
+  <artifactId>databucket-client</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
+```java
+Databucket databucket = Databucket.builder("https://databucket.example.com")
+        .password("tests-robot", System.getenv("DATABUCKET_PASSWORD"))
+        .project("Acme Shop")
+        .build();
+
+Bucket<Map<String, Object>> users = databucket.bucket("dev-users");
+
+// reserve one free active user for this test
+DataRow<Map<String, Object>> user = users.reserve(Rules.where(
+                Rule.property("$.account.status").eq("active"),
+                Rule.property("$.address.country").in("GB", "PL")))
+        .one()
+        .orElseThrow();
+
+// ... the test ...
+
+users.release(user.getId());
+```
+
+### Python
+```shell
+pip install databucket-client
+```
+```python
+import os
+from databucket import Databucket, Rule, Rules
+
+databucket = Databucket(
+    "https://databucket.example.com",
+    username="tests-robot",
+    password=os.environ["DATABUCKET_PASSWORD"],
+    project="Acme Shop",
+)
+
+users = databucket.bucket("dev-users")
+
+# reserve one free active user for this test
+user = users.reserve(
+    Rules.where(
+        Rule.property("$.account.status").eq("active"),
+        Rule.property("$.address.country").in_("GB", "PL"),
+    )
+).one()
+assert user, "No free active user"
+
+# ... the test ...
+
+users.release(user.id)
+```
+
+### The user of the tests
+Create a dedicated user for the tests, e.g. with the **ROBOT** role (see [Roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions)), and keep its password or client secret in the secrets of your CI, not in the code. AI agents use the [MCP server](https://github.com/databucket/databucket-server/wiki/AI-agents) instead of a client.

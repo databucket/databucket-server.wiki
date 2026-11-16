@@ -5,7 +5,7 @@
 ## Who is this wiki for?
 This wiki is intended for people who use or administer Databucket. It explains every Databucket feature in detail. If anything is unclear, create a [GitHub issue](https://github.com/databucket/databucket-server/issues) with your question.
 
-To install Databucket, start with [Installation](https://github.com/databucket/databucket-server/wiki/Installation). To connect your tests, see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API).
+To install Databucket, start with [Installation](https://github.com/databucket/databucket-server/wiki/Installation). To connect your tests, see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API) and the [clients](https://github.com/databucket/databucket-server/wiki/Clients) for Java and Python.
 
 ## Key features
 **Multi-tenant client-server architecture**
