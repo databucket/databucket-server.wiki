@@ -13,6 +13,7 @@ The clients 2.0.0 use API version 2: Databucket **3.13.0** or newer (the history
 |---|---|---|---|
 | Java | Maven Central [`pl.databucket:databucket-client`](https://central.sonatype.com/artifact/pl.databucket/databucket-client) | Java 11+ | [databucket-java-client](https://github.com/databucket/databucket-java-client) |
 | Python | PyPI [`databucket-client`](https://pypi.org/project/databucket-client/) | Python 3.10+ | [databucket-python-client](https://github.com/databucket/databucket-python-client) |
+| JavaScript / TypeScript | npm [`databucket-client`](https://www.npmjs.com/package/databucket-client) | Node.js 20.19+ | [databucket-js-client](https://github.com/databucket/databucket-js-client) |
 
 The README of each repository describes the whole API of the client, with examples for test frameworks (e.g. a pytest fixture).
 
@@ -73,6 +74,35 @@ assert user, "No free active user"
 # ... the test ...
 
 users.release(user.id)
+```
+
+### JavaScript / TypeScript
+```shell
+npm install --save-dev databucket-client
+```
+```ts
+import { Databucket, Rule, Rules } from 'databucket-client';
+
+const databucket = new Databucket({
+  url: 'https://databucket.example.com',
+  username: 'tests-robot',
+  password: process.env.DATABUCKET_PASSWORD,
+  project: 'Acme Shop',
+});
+
+const users = databucket.bucket('dev-users');
+
+// reserve one free active user for this test
+const user = await users
+  .reserve(Rules.where(
+    Rule.property('$.account.status').eq('active'),
+    Rule.property('$.address.country').in('GB', 'PL')))
+  .one();
+if (!user) throw new Error('No free active user');
+
+// ... the test ...
+
+await users.release(user.id);
 ```
 
 ### The user of the tests
