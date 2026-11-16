@@ -17,6 +17,8 @@ The clients 2.0.0 use API version 2: Databucket **3.13.0** or newer (the history
 
 The README of each repository describes the whole API of the client, with examples for test frameworks (e.g. a pytest fixture).
 
+**Runnable examples:** [databucket-examples](https://github.com/databucket/databucket-examples) - small projects with tests that reserve, change, create and find data on the DEMO dataset: reserving a user for a test and releasing it afterwards (also when the test fails), parallel tests, recording changes and checking the history, environment configuration. Java (JUnit 5) now; Python and JavaScript follow.
+
 ### Java
 ```xml
 <dependency>
