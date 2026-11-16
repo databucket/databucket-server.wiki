@@ -121,6 +121,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.13.5 | — | No database changes. Replace the JAR file. |
 | 3.14.0 | — | No database changes. Replace the JAR file. ROBOT accounts can read and clear the data history; new endpoint to search the history. |
 | 3.15.0 | — | No database changes. Replace the JAR file; the AGENT role is added during startup. MCP server for AI agents, off by default (see [AI agents](https://github.com/databucket/databucket-server/wiki/AI-agents)). |
+| 3.15.1 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.
 
