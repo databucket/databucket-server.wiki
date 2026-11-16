@@ -1,12 +1,22 @@
 ## Rules
 
-Rules are used to filter data. To create a rule, you can use [base fields, properties](https://github.com/databucket/databucket-server/wiki/Fields), [operators](https://github.com/databucket/databucket-server/wiki/Operators) and [functions](https://github.com/databucket/databucket-server/wiki/Functions). You can combine rules to create more sophisticated filters.
+Rules select data rows: in the data requests of the API (`/get`, `/reserve`, modifying and removing by rules, the data history) and in the tools of the [MCP server](https://github.com/databucket/databucket-server/wiki/AI-agents). A rule uses [base fields, properties](https://github.com/databucket/databucket-server/wiki/Fields) and [operators](https://github.com/databucket/databucket-server/wiki/Operators); rules can be combined into more sophisticated filters.
 
-An atomic rule is a three-element array: left side, operator, right side, e.g. `["id", ">", 0]`.
+> Send the header `Databucket-Api-Version: 2` with the data requests (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)). With version 2 the server checks the rules and builds the SQL safely; an invalid rule is refused with **400 Bad Request** and a message saying what is wrong. Without the header the old version 1 answers; it will be removed (see [Version 1](#version-1)).
 
-> **API version 2** (since 3.13.0). Send the header `Databucket-Api-Version: 2` with the data requests (`/get`, `/reserve`, modifying and removing by rules, clearing the history by rules). The rules keep the format described here; the server checks them and builds the SQL safely. Version 2 refuses (with **400 Bad Request**) only the rules given as SQL text and the `#func:` prefix (see [below](#rules-as-text-and-func-version-1-only)), and the old `conditions` item. Without the header the old version 1 answers; it will be marked as deprecated and later removed, so move your tests to version 2. The web application already uses version 2.
+### A rule
+A rule is a three-element array: left side, operator, right side, e.g. `["id", ">", 0]`.
 
-The **"rules"** item must be defined in the request body as an array of rules.
+Each side is one of:
+* a base field: `id`, `tagId`, `owner`, `reserved`, `properties`, `createdBy`, `createdAt`, `modifiedBy`, `modifiedAt`,
+* a property, written as a path starting with `$.`, e.g. `$.name`, `$.address.city`,
+* a property function, e.g. `$.items.length()`, `$.phone.isNull()` (see [Fields](https://github.com/databucket/databucket-server/wiki/Fields#propertys-functions)),
+* a constant: text, a number, `true`/`false`, `null`, or a list of constants (for `in`).
+
+The operators are listed on the [Operators](https://github.com/databucket/databucket-server/wiki/Operators) page.
+
+### Combining rules
+The **"rules"** item of the request body is an array of rules.
 ```json
 {
   "rules": []
@@ -96,19 +106,34 @@ The `@currentUser` value is replaced with the name of the user who sends the req
 }
 ```
 
+### Dates
+A constant in the format `yyyy-MM-ddTHH:mm:ss.SSSZ` (with milliseconds and the `Z`, e.g. `2026-11-01T00:00:00.000Z`) is a date and time: a property compared with it is read as a timestamp, e.g. `["$.birthDate", "<", "2000-01-01T00:00:00.000Z"]`. A value in any other format is compared as text. There are no SQL functions in the rules, so a relative date ("one day ago") is computed in the test or the script and sent as such a constant, see [Functions](https://github.com/databucket/databucket-server/wiki/Functions).
+
+### Text that looks like a field or a property
+Both sides of a rule are read the same way, so a rule can compare two properties, e.g. `["$.price", "<", "$.limit"]`, or a property with a field, e.g. `["$.assignee", "==", "owner"]`. The other way round, a **text constant that starts with `$` or equals a field name** (`id`, `tagId`, `owner`, `reserved`, `properties`, `createdBy`, `createdAt`, `modifiedBy`, `modifiedAt`) is not read as text:
+* `["$.price", "==", "$10"]` is refused with **400** (unknown field `$10`),
+* `["$.role", "==", "owner"]` compares `$.role` with the owner of the row, not with the text `owner`.
+
+The values in the list of `in` are always constants, so compare with such a text using `in` and a one-element list, and `!in` instead of `!=`:
+```json
+{
+  "rules": [
+    ["$.price", "in", ["$10"]],
+    ["$.role", "!in", ["owner"]]
+  ]
+}
+```
+For a pattern, escape the `$` at the start with a backslash (in JSON written as `\\`), e.g. `["$.price", "like", "\\$1%"]`.
+
 ### Invalid rules
-Each side of a rule must be a field, a property (starting with `$.`), a property function (e.g. `$.items.length()`, see [Functions](https://github.com/databucket/databucket-server/wiki/Functions)) or a constant. When both sides are constants, the server answers with **400 Bad Request**. This usually happens when a property name is missing the `$.` prefix, e.g. `["name", "==", "John"]` instead of `["$.name", "==", "John"]`.
+When both sides of a rule are constants, the server answers with **400 Bad Request**. This usually happens when a property is missing the `$.` prefix, e.g. `["name", "==", "John"]` instead of `["$.name", "==", "John"]`. Unknown fields, operators and property functions are refused the same way.
 
-Both sides are read the same way, so a rule can compare two properties, e.g. `["$.price", "<", "$.limit"]`. The other way round, a **text value that starts with `$` or equals a field name** (`id`, `tagId`, `owner`, `reserved`, `properties`, `createdBy`, `createdAt`, `modifiedBy`, `modifiedAt`) is read as a property or a field, not as text: `["$.price", "==", "$10"]` fails with **400** (unknown field `$10`), and `["$.role", "==", "owner"]` compares `$.role` with the owner of the row. To compare with such a text, use the [rich filter format](#the-rich-filter-format-logic), where a constant is always a constant: `{"==": [{"var": "$.role"}, "owner"]}`.
+### Version 1
+Without the header `Databucket-Api-Version: 2` the old version 1 answers. It reads the same three-element rules, and also accepts formats that version 2 refuses with **400**:
+* a rule given as a string with a native SQL condition, e.g. `"id > 0"`,
+* a side of a rule given as SQL with the `#func:` prefix, e.g. `"#func:NOW() - INTERVAL '1 DAY'"`,
+* the old `conditions` item.
 
-### The rich filter format (logic)
-Instead of `rules`, a request can send `logic`: the [JsonLogic](https://jsonlogic.com) the rich filter of the web application saves, e.g. `{"and": [{"==": [{"var": "$.name"}, "John"]}]}`. With version 2 both can be sent; they are combined with **and**.
-
-### Rules as text and #func: (version 1 only)
-With API version 1 a rule can also be a string with a native SQL condition, e.g. `"id > 0"`, and a side of a rule can be SQL with the `#func:` prefix. **Version 2 refuses both.** This is an old format and it is not recommended:
-* the condition goes to the database almost as is; only the base field names (`id`, `tagId`, `owner`, `createdBy`, ...) and `@currentUser` are replaced by simple text substitution, which can also change other words containing them,
-* properties have to be written in PostgreSQL JSON syntax, e.g. `properties->>'name'`.
-
-Use the three-element arrays instead; they work with both versions.
+These formats put SQL from the request into the database query; move your tests to version 2 and the three-element rules.
 
 To see more examples, go to the [Rule examples page](https://github.com/databucket/databucket-server/wiki/Rule-examples).

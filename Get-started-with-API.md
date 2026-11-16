@@ -101,8 +101,8 @@ In buckets with history (see [Data history](https://github.com/databucket/databu
 | POST | `/api/bucket/{bucketName}/history/get` | `rules`, `historyRules` | Searches the history (since 3.14.0, version 2 only) |
 
 The search takes:
-* `rules` (or `logic`) - which data rows, by their **current** state, as for `/get`; without them the history of all rows,
-* `historyRules` (or `historyLogic`) - which history entries, written as [Rules](https://github.com/databucket/databucket-server/wiki/Rules) on the fields of the entries: `id` (of the entry), `dataId`, `tagId`, `reserved`, `modifiedBy`, `modifiedAt`. The properties of past versions can't be searched,
+* `rules` - which data rows, by their **current** state, as for `/get`; without them the history of all rows,
+* `historyRules` - which history entries, written as [Rules](https://github.com/databucket/databucket-server/wiki/Rules) on the fields of the entries: `id` (of the entry), `dataId`, `tagId`, `reserved`, `modifiedBy`, `modifiedAt`. The properties of past versions can't be searched,
 * query parameters `page`, `limit` (20 by default, at most 1000; `0` returns only `total`), `sort` (one of the fields above, e.g. `desc(modifiedAt)`) and `properties=true` to get the properties of each version.
 
 For example, the changes made by `nightly-robot` since 1 November on the rows that are now in Great Britain, newest first:

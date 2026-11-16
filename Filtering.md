@@ -23,7 +23,7 @@ You can also load a predefined filter (see [Filters](https://github.com/databuck
 ### The filter as an API request
 The last tab of the rich filter, **API request**, shows the filter as a request of the API, ready for an API client (Postman, Bruno) or an automated test: the URL of the bucket, the headers and the body with the rules in the format of [Rules](https://github.com/databucket/databucket-server/wiki/Rules), a rule per line. **JSON** copies the body, **curl** the whole request; replace `$TOKEN` with your token (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)).
 
-The body is read-only: change the filter in the **Rules** tab. A filter that can't be written as rules is shown as its `logic` (JsonLogic), which the API takes as well. This includes a filter with a text value that the rules would read as a property or a field: a text starting with `$` (e.g. `$10`) or equal to a field name (e.g. `owner`), see [Rules](https://github.com/databucket/databucket-server/wiki/Rules#invalid-rules).
+The body is read-only: change the filter in the **Rules** tab. A filter that can't be written as rules is shown in the internal format of the rich filter (`logic`). This happens with a text value that the rules would read as a property or a field: a text starting with `$` (e.g. `$10`) or equal to a field name (e.g. `owner`). In your request write such a comparison with `in` and a one-element list, e.g. `["$.price", "in", ["$10"]]`, see [Rules](https://github.com/databucket/databucket-server/wiki/Rules#text-that-looks-like-a-field-or-a-property).
 
 You can add new properties if you want to build rules on properties that are not on the properties list yet.
 

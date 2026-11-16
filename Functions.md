@@ -1,36 +1,25 @@
 ## Functions
 
-You can use the database native functions in a **rule**.<br />
-You can read about PostgreSQL native functions [(here)](https://www.postgresql.org/docs/current/functions.html).
+The [rules](https://github.com/databucket/databucket-server/wiki/Rules) of API version 2 have no database functions: a rule compares fields, properties and constants with an [operator](https://github.com/databucket/databucket-server/wiki/Operators). What you can use instead:
+* the [property functions](https://github.com/databucket/databucket-server/wiki/Fields#propertys-functions), e.g. `["$.items.length()", ">", 0]` or `["$.phone.isNull()", "==", true]`,
+* `@currentUser` as a value, the name of the user who sends the request (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules#the-current-user)),
+* values computed by your test or script before the request, e.g. a relative date.
 
-For example, the `NOW()` function returns the current time as a timestamp, so we can create a simple rule using this function.
-In JSON, the function has to be written as a string. To distinguish the function from regular text, add the `#func:` prefix before the function name. The Databucket server reads such a string as a function.
-
+### Relative dates
+To select data created at least one day ago, compute the date in your test and send it as a constant in the format `yyyy-MM-ddTHH:mm:ss.SSSZ`:
 ```json
 {
   "rules": [
-    ["createdAt", "<", "#func:NOW()"]
+    ["createdAt", "<", "2026-11-15T12:00:00.000Z"]
   ]
 }
 ```
-The above example is correct, but it doesn't make much sense, because it is always true.
-How can we modify this example to get all data created at least one day ago?
-To create this rule, we can use the **INTERVAL** expression:
+The format needs milliseconds and the `Z` at the end. For example:
+* JavaScript: `new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()`
+* Java: `Instant.now().minus(1, ChronoUnit.DAYS).truncatedTo(ChronoUnit.MILLIS).toString()` (prints no milliseconds when they are 0; use `DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").withZone(ZoneOffset.UTC)` to be sure)
+* Python: `(datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"`
 
-```json
-{
-  "rules": [
-    ["createdAt", "<", "#func:NOW() - INTERVAL '1 DAY'"]
-  ]
-}
-```
-You can check such a function in an SQL query:
-```sql
-select NOW() - INTERVAL '1 DAY';
-```
-If the SQL query works, the rule should also work.
-
-Let's analyze an example with a JSON property. In the previous example, we used the `createdAt` field, which is a standard table column with a defined type, so the database knows how to interpret rules with it. What happens when we use a property, e.g. `$.birthDate`? It is stored in JSON, and there is no information that it is a date and time. When you compare such a property with a date and time constant, Databucket casts the property to a timestamp before comparing:
+The same works for properties. A property is stored in JSON, without a type; when it is compared with such a date constant, Databucket reads it as a timestamp:
 ```json
 {
   "rules": [
@@ -38,14 +27,7 @@ Let's analyze an example with a JSON property. In the previous example, we used 
   ]
 }
 ```
-The constant must have exactly the format `yyyy-MM-ddTHH:mm:ss.SSSZ`, e.g. `2000-11-18T20:00:00.000Z`, with milliseconds and the `Z` at the end. A value in any other format, e.g. `2000-11-18` or `2000-11-18T20:00:00Z`, is compared as text.
+A value in any other format, e.g. `2000-11-18` or `2000-11-18T20:00:00Z`, is compared as text. Properties whose value doesn't start with a date (`yyyy-MM-dd`) don't match.
 
-When you compare a property with the result of a function, you need to force the cast to a timestamp by adding `::timestamp` to the property, like in the following example:
-
-```json
-{
-  "rules": [
-    ["$.birthDate::timestamp", "<", "#func:NOW() - INTERVAL '5 YEARS'"]
-  ]
-}
-```
+### Version 1
+The old API version 1 (without the header `Databucket-Api-Version: 2`) accepted native SQL functions with the `#func:` prefix, e.g. `["createdAt", "<", "#func:NOW() - INTERVAL '1 DAY'"]`. Version 2 refuses them with **400 Bad Request**; compute the value in the test as shown above.

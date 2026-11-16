@@ -101,11 +101,11 @@ Data where the property "$.name" does not contain the a, b or c character:
 ```
 
 #### Example 11.
-Data where the property "$.purchaseDate" is earlier than the current date minus one day (API version 1 only, `#func:` is refused by version 2; with version 2 compute the date in the test and compare with it, e.g. `["$.purchaseDate", "<", "2026-11-03T12:00:00.000Z"]`):
+Data where the property "$.purchaseDate" is earlier than the current date minus one day. The rules have no SQL functions: the test computes the date (here on 4 November 2026, 12:00 UTC) and sends it as a constant, see [Functions](https://github.com/databucket/databucket-server/wiki/Functions#relative-dates):
 ```json
 {
   "rules": [
-    ["$.purchaseDate::timestamp", "<", "#func:NOW() - INTERVAL '1 DAY'"]
+    ["$.purchaseDate", "<", "2026-11-03T12:00:00.000Z"]
   ]
 }
 ```
@@ -153,6 +153,17 @@ Data where the status is neither "blocked" nor "deleted":
         ]
       }
     }
+  ]
+}
+```
+
+#### Example 16.
+Data where the property "$.price" is the text "$10" and the property "$.role" is not the text "owner". A text starting with `$` or equal to a field name would be read as a property or a field, so it is given in the list of `in` / `!in` (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules#text-that-looks-like-a-field-or-a-property)):
+```json
+{
+  "rules": [
+    ["$.price", "in", ["$10"]],
+    ["$.role", "!in", ["owner"]]
   ]
 }
 ```
