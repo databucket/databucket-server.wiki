@@ -124,6 +124,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.15.1 | — | No database changes. Replace the JAR file. |
 | 3.16.0 | — | No database changes. Replace the JAR file. From this version Databucket is licensed under the Apache License 2.0 (up to 3.15.1: MIT). |
 | 3.16.1 | — | No database changes. Replace the JAR file. |
+| 3.16.2 | — | No database changes. Replace the JAR file. |
 
 A new, empty database doesn't need any scripts.
 

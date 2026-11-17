@@ -11,7 +11,9 @@ The table remembers both filters for each bucket until you close the browser tab
 ![Filters](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/filters.png)
 
 ## Base filter
-These are filters on the visible columns. To define one, first show the filter row by clicking the base filter icon. A yellow filter icon means that a filter is set on some column.
+These are filters on the visible columns. To define one, first show the filter row by clicking the base filter icon. A yellow filter icon means that a filter is set on some column. Hiding the filter row clears the column filters.
+
+The tables in **Settings** and **Management** filter the same way (since 3.16.2): the filter icon shows the filter row, turns yellow while some column is filtered, and hiding the row clears the filters.
 
 ## Rich filter
 In the rich filter you can define almost any filter you want. Build its rules from the fields and properties of the bucket.
