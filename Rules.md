@@ -136,4 +136,4 @@ Without the header `Databucket-Api-Version: 2` the old version 1 answers. It rea
 
 These formats put SQL from the request into the database query; move your tests to version 2 and the three-element rules.
 
-To see more examples, go to the [Rule examples page](https://github.com/databucket/databucket-server/wiki/Rule-examples).
+To see more examples, go to the [Rule examples page](https://github.com/databucket/databucket-server/wiki/Rule-examples): test data scenarios on the DEMO dataset (a user to sign in with, a valid or expired card, an adult, over the credit limit, a problem account…) and one rule at a time.
