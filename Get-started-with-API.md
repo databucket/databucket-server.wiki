@@ -82,10 +82,11 @@ Modifying and deleting by rules require at least one rule, so that you don't cha
 * `limit` - how many data rows to return or reserve, **1 by default**. For `/get`, `limit=0` returns only the number of matching rows (`total`); for `/reserve`, `limit=0` reserves nothing and returns only the number of free rows matching the rules (`available`).
 * `page` - (`/get` only) the page number, 1 by default.
 * `sort` - the order, `id` by default. Use a field or property name, optionally wrapped in `asc()` or `desc()`, e.g. `sort=desc(modifiedAt)` or `sort=$.lastName`. Properties are sorted by their value (numbers as numbers). Use `sort=random` for a random order.
+* `count` - (`/reserve` only, since 3.16.3) `count=false` reserves without counting the free rows that still match (`available` is then left out of the response). Counting reads all of them: when many rows match, it takes most of the time of the reservation, so use `count=false` when you don't need the number. `true` by default; `limit=0` always counts.
 
 How to write `rules` is described on the [Rules](https://github.com/databucket/databucket-server/wiki/Rules) page, and `columns` on the [Custom columns](https://github.com/databucket/databucket-server/wiki/Custom-columns) page.
 
-The reserve response says how many rows were reserved (`reserved`), how many unreserved rows still match the rules (`available`, counting all free rows, also in a bucket with protected data), and contains the reserved rows (`data`). A user with the ADMIN role can reserve data for another user with `targetOwnerUsername` in the body.
+The reserve response says how many rows were reserved (`reserved`), how many unreserved rows still match the rules (`available`, counting all free rows, also in a bucket with protected data; not with `count=false`), and contains the reserved rows (`data`). A user with the ADMIN role can reserve data for another user with `targetOwnerUsername` in the body.
 
 In a bucket with **protected data**, users without the ADMIN role can see and change only the data they reserved.
 
