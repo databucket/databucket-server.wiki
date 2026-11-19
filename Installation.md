@@ -126,6 +126,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.16.1 | — | No database changes. Replace the JAR file. |
 | 3.16.2 | — | No database changes. Replace the JAR file. |
 | 3.16.3 | — | No database changes. Replace the JAR file. |
+| 3.17.0 | — | No database changes. Replace the JAR file. API version 1 removed: rules given as SQL text and the `#func:` prefix are refused with 400 (write them as `[left, operator, right]` rules); `conditions` still work, translated like the rules. The header `Databucket-Api-Version` is ignored. |
 
 A new, empty database doesn't need any scripts.
 

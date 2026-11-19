@@ -37,7 +37,7 @@ A free (not reserved), active and verified user. Reserve it, so that a test runn
 ```
 ```bash
 curl -X POST "<databucket url>/api/bucket/dev-users/reserve?limit=1" \
-  -H "Authorization: Bearer $TOKEN" -H "Databucket-Api-Version: 2" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"rules": [["reserved", "==", false], ["$.account.status", "==", "active"], ["$.account.verified", "==", true]]}'
 ```
 With `limit=0`, `/reserve` reserves nothing and only says how many such users are free (`available`) - a quick check before a test run.

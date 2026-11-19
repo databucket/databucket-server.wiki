@@ -7,7 +7,7 @@ Instead of calling the [API](https://github.com/databucket/databucket-server/wik
 * [rules](https://github.com/databucket/databucket-server/wiki/Rules) written in code, e.g. `Rule.property("$.account.status").eq("active")`; the rules of the **API request** tab of the rich filter (see [Filtering](https://github.com/databucket/databucket-server/wiki/Filtering#the-filter-as-an-api-request)) can be passed as they are,
 * parallel tests never reserve the same row.
 
-The clients 2.0.0 use API version 2: Databucket **3.13.0** or newer (the history search and the history for ROBOT accounts need **3.14.0**).
+The clients 2.0.0 use the safe rules (API version 2): Databucket **3.13.0** or newer (the history search and the history for ROBOT accounts need **3.14.0**).
 
 | Language | Package | Requirements | Repository |
 |---|---|---|---|

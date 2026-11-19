@@ -126,7 +126,7 @@ The server tells the agent how to start and how to write rules; the agent picks 
 | `delete_data` | Deletes rows, with their history, selected by ids or rules - **ROBOT or higher** |
 | `search_history` | The changes of the rows matching the rules, filtered by who and when changed them, optionally with the properties of each version (buckets with history) |
 
-Rules are the same as in the API version 2 (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules)): a list of `[left, operator, right]`, e.g. `[["$.account.status", "==", "active"], ["reserved", "==", false]]`. Rules given as SQL text are refused.
+Rules are the same as in the API (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules)): a list of `[left, operator, right]`, e.g. `[["$.account.status", "==", "active"], ["reserved", "==", false]]`. Rules given as SQL text are refused.
 
 When a call fails, the agent gets a message that says what to do instead, e.g. *There is no bucket 'customers' you have access to; see list_buckets*.
 

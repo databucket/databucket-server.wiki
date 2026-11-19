@@ -2,7 +2,7 @@
 
 Rules select data rows: in the data requests of the API (`/get`, `/reserve`, modifying and removing by rules, the data history) and in the tools of the [MCP server](https://github.com/databucket/databucket-server/wiki/AI-agents). A rule uses [base fields, properties](https://github.com/databucket/databucket-server/wiki/Fields) and [operators](https://github.com/databucket/databucket-server/wiki/Operators); rules can be combined into more sophisticated filters.
 
-> Send the header `Databucket-Api-Version: 2` with the data requests (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)). With version 2 the server checks the rules and builds the SQL safely; an invalid rule is refused with **400 Bad Request** and a message saying what is wrong. Without the header the old version 1 answers; it will be removed (see [Version 1](#version-1)).
+> The server checks the rules and builds the SQL safely: values go into the query only as parameters. An invalid rule is refused with **400 Bad Request** and a message saying what is wrong. Rules given as SQL text are refused (see [Rules as SQL text](#rules-as-sql-text)).
 
 ### A rule
 A rule is a three-element array: left side, operator, right side, e.g. `["id", ">", 0]`.
@@ -128,12 +128,13 @@ For a pattern, escape the `$` at the start with a backslash (in JSON written as 
 ### Invalid rules
 When both sides of a rule are constants, the server answers with **400 Bad Request**. This usually happens when a property is missing the `$.` prefix, e.g. `["name", "==", "John"]` instead of `["$.name", "==", "John"]`. Unknown fields, operators and property functions are refused the same way.
 
-### Version 1
-Without the header `Databucket-Api-Version: 2` the old version 1 answers. It reads the same three-element rules, and also accepts formats that version 2 refuses with **400**:
-* a rule given as a string with a native SQL condition, e.g. `"id > 0"`,
-* a side of a rule given as SQL with the `#func:` prefix, e.g. `"#func:NOW() - INTERVAL '1 DAY'"`,
-* the old `conditions` item.
+### Rules as SQL text
+Until 3.17.0 the old API version 1 also accepted SQL from the request. Since 3.17.0 these formats are refused with **400**:
+* a rule given as a string with a native SQL condition, e.g. `"id > 0"` - write `["id", ">", 0]`,
+* a side of a rule given as SQL with the `#func:` prefix, e.g. `"#func:NOW() - INTERVAL '1 DAY'"` - see [Functions](https://github.com/databucket/databucket-server/wiki/Functions).
 
-These formats put SQL from the request into the database query; move your tests to version 2 and the three-element rules.
+The oldest filter format, the `conditions` item, still works: the server translates it like the rules (a `function` without `$.` is refused). Write new filters as rules.
+
+The header `Databucket-Api-Version`, which selected version 2 from 3.13.0 to 3.16.x, is no longer needed and is ignored.
 
 To see more examples, go to the [Rule examples page](https://github.com/databucket/databucket-server/wiki/Rule-examples): test data scenarios on the DEMO dataset (a user to sign in with, a valid or expired card, an adult, over the credit limit, a problem account…) and one rule at a time.

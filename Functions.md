@@ -1,6 +1,6 @@
 ## Functions
 
-The [rules](https://github.com/databucket/databucket-server/wiki/Rules) of API version 2 have no database functions: a rule compares fields, properties and constants with an [operator](https://github.com/databucket/databucket-server/wiki/Operators). What you can use instead:
+The [rules](https://github.com/databucket/databucket-server/wiki/Rules) have no database functions: a rule compares fields, properties and constants with an [operator](https://github.com/databucket/databucket-server/wiki/Operators). What you can use instead:
 * the [property functions](https://github.com/databucket/databucket-server/wiki/Fields#propertys-functions), e.g. `["$.items.length()", ">", 0]` or `["$.phone.isNull()", "==", true]`,
 * `@currentUser` as a value, the name of the user who sends the request (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules#the-current-user)),
 * values computed by your test or script before the request, e.g. a relative date.
@@ -29,5 +29,5 @@ The same works for properties. A property is stored in JSON, without a type; whe
 ```
 A value in any other format, e.g. `2000-11-18` or `2000-11-18T20:00:00Z`, is compared as text. Properties whose value doesn't start with a date (`yyyy-MM-dd`) don't match.
 
-### Version 1
-The old API version 1 (without the header `Databucket-Api-Version: 2`) accepted native SQL functions with the `#func:` prefix, e.g. `["createdAt", "<", "#func:NOW() - INTERVAL '1 DAY'"]`. Version 2 refuses them with **400 Bad Request**; compute the value in the test as shown above.
+### SQL functions (removed)
+Until 3.17.0 the old API version 1 accepted native SQL functions with the `#func:` prefix, e.g. `["createdAt", "<", "#func:NOW() - INTERVAL '1 DAY'"]`. They are refused with **400 Bad Request**; compute the value in the test as shown above.

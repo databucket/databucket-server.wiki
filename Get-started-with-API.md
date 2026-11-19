@@ -55,7 +55,7 @@ Send the token in the `Authorization` header of every request:
 Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
 ```
 
-Also send the header `Databucket-Api-Version: 2` with the data requests: it selects API version 2, which checks the rules and builds the SQL safely (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules)). Without it the old version 1 answers, which will be removed.
+The server checks the rules of the data requests and builds the SQL safely (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules)). The header `Databucket-Api-Version: 2`, needed from 3.13.0 to 3.16.x, is ignored since 3.17.0.
 
 The token is valid for the number of hours set in `jwt.expire.hours` (24 in the example configuration, see [Installation](https://github.com/databucket/databucket-server/wiki/Installation)). There is no refresh token: when the token expires, the API answers **401** and you sign in again. The token is bound to the project you signed in to; to work with another project, sign in with its `projectId`.
 
@@ -99,7 +99,7 @@ In buckets with history (see [Data history](https://github.com/databucket/databu
 | GET | `/api/bucket/{bucketName}/{id}/history/{historyIds}` | | The properties of the row in the given history entries |
 | DELETE | `/api/bucket/{bucketName}/{id}/history/clear` | | Clears the history of a data row |
 | DELETE | `/api/bucket/{bucketName}/history/clear` | `rules` | Clears the history of the data matching the rules |
-| POST | `/api/bucket/{bucketName}/history/get` | `rules`, `historyRules` | Searches the history (since 3.14.0, version 2 only) |
+| POST | `/api/bucket/{bucketName}/history/get` | `rules`, `historyRules` | Searches the history (since 3.14.0) |
 
 The search takes:
 * `rules` - which data rows, by their **current** state, as for `/get`; without them the history of all rows,
@@ -111,7 +111,6 @@ For example, the changes made by `nightly-robot` since 1 November on the rows th
 curl -X POST "http://localhost:8080/api/bucket/users/history/get?limit=50&sort=desc(modifiedAt)" \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
-  -H "Databucket-Api-Version: 2" \
   -d '{"rules": [["$.address.country", "==", "GB"]],
        "historyRules": [["modifiedBy", "==", "nightly-robot"], ["modifiedAt", ">=", "2026-11-01T00:00:00.000Z"]]}'
 ```
@@ -141,14 +140,14 @@ curl -X POST <databucket url>/api/bucket/users \
 Get up to 10 active users, the newest first:
 ```
 curl -X POST "<databucket url>/api/bucket/users/get?limit=10&sort=desc(id)" \
-  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Databucket-Api-Version: 2" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"rules": [["$.active", "==", true]]}'
 ```
 
 Reserve one unreserved active user:
 ```
 curl -X POST "<databucket url>/api/bucket/users/reserve?limit=1" \
-  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Databucket-Api-Version: 2" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"rules": [["reserved", "==", false], ["$.active", "==", true]]}'
 ```
 

@@ -24,7 +24,6 @@ In the ECS JSON log the context of a line is in separate fields:
 | `http.response.status_code` | response status (access log) |
 | `event.duration` | duration of the request in **nanoseconds**, as ECS defines it (access log) |
 | `client.ip` | client address; behind a proxy or ingress taken from the `X-Forwarded-For` header |
-| `databucket.filter.format` | the filter format of a data request: `logic`, `rules`, `rules-raw`, `conditions` |
 | `log.level`, `log.logger`, `message` | level, logger and text of the line |
 | `service.name`, `service.version`, `service.environment`, `service.node.name` | `databucket`, its version, the environment, the host (on Kubernetes the pod name) |
 
