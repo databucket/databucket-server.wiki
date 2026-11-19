@@ -7,7 +7,7 @@ Instead of calling the [API](https://github.com/databucket/databucket-server/wik
 * [rules](https://github.com/databucket/databucket-server/wiki/Rules) written in code, e.g. `Rule.property("$.account.status").eq("active")`; the rules of the **API request** tab of the rich filter (see [Filtering](https://github.com/databucket/databucket-server/wiki/Filtering#the-filter-as-an-api-request)) can be passed as they are,
 * parallel tests never reserve the same row.
 
-The clients 2.0.0 use the safe rules (API version 2): Databucket **3.13.0** or newer (the history search and the history for ROBOT accounts need **3.14.0**).
+The current version is **2.1.0**. The clients 2.x use the safe rules: Databucket **3.13.0** or newer (the history search and the history for ROBOT accounts need **3.14.0**; reserving without counting the free rows, `one()` and `withoutCount()` / `without_count()`, makes a difference from **3.16.3**). They work with 3.17.0, which removed the old API version 1.
 
 | Language | Package | Requirements | Repository |
 |---|---|---|---|
@@ -24,7 +24,7 @@ The README of each repository describes the whole API of the client, with exampl
 <dependency>
   <groupId>pl.databucket</groupId>
   <artifactId>databucket-client</artifactId>
-  <version>2.0.0</version>
+  <version>2.1.0</version>
 </dependency>
 ```
 ```java
