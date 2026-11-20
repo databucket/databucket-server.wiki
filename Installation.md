@@ -129,6 +129,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.17.0 | — | No database changes. Replace the JAR file. API version 1 removed: rules given as SQL text and the `#func:` prefix are refused with 400 (write them as `[left, operator, right]` rules); `conditions` still work, translated like the rules. The header `Databucket-Api-Version` is ignored. |
 | 3.18.0 | — | No manual database changes (the new column of the buckets is added at startup). Replace the JAR file. New: [indexed properties](https://github.com/databucket/databucket-server/wiki/Buckets#indexed-properties) of a bucket. |
 | 3.18.1 | — | No database changes. Replace the JAR file. New: `count=false` for `/get` (a page without counting the matching rows). |
+| 3.19.0 | — | No database changes. Replace the JAR file. New for AI agents: [`generate_data`](https://github.com/databucket/databucket-server/wiki/AI-agents#generating-data) and [`create_bucket`](https://github.com/databucket/databucket-server/wiki/AI-agents#creating-a-bucket). A token stops working at once when its user is disabled or expires, is taken out of the project, or the project is disabled or expires; a role taken away applies at once. Dates in the API: any ISO 8601 accepted. |
 
 A new, empty database doesn't need any scripts.
 
