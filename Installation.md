@@ -10,7 +10,7 @@ Databucket works only with a PostgreSQL server; it relies on PostgreSQL features
 
 **Databucket server JAR file**
 
-Download the latest Databucket server release from the [Releases](https://github.com/databucket/databucket-server/releases/latest) page, or build it yourself as described in the [README.md](https://github.com/databucket/databucket-server/blob/master/README.md). The JAR contains both the server and the web application.
+Download the latest Databucket server release from the [Releases](https://github.com/databucket/databucket-server/releases/latest) page, use the [Docker image](#docker), or build it yourself as described in the [README.md](https://github.com/databucket/databucket-server/blob/master/README.md). The JAR contains both the server and the web application.
 
 ## Configuration
 Before you run Databucket server using the **databucket-server-3.x.x.jar** file, prepare a configuration file and save it as **application-profile_name.yaml** in the directory you run Databucket from, where **profile_name** is the name used in the run command. You can keep several such files with different profile names, e.g. **application-test.yaml** and **application-prd.yaml**, and use one or the other depending on your needs.
@@ -63,6 +63,47 @@ databucket:
 ```
 
 Every property can also be set as an environment variable instead of in the file, e.g. `SPRING_DATASOURCE_PASSWORD` or `JWT_SECRET`. This is handy for passwords and secrets.
+
+## Docker
+Every release is also a Docker image on Docker Hub: [`databucket/databucket-server`](https://hub.docker.com/r/databucket/databucket-server), for `linux/amd64` and `linux/arm64`. Tags: `latest` (the latest release), `3.20.2` (a release), `3.20` (the latest patch of a minor version). The image holds the jar of the release, run with Java 17 as user 1000, on port 8080.
+
+The configuration is given as environment variables - every property of the [configuration file](#configuration) has one (`spring.datasource.url` → `SPRING_DATASOURCE_URL`, `jwt.secret` → `JWT_SECRET`...). A minimal `docker-compose.yaml` with PostgreSQL:
+
+```yaml
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: databucket
+      POSTGRES_USER: databucket
+      POSTGRES_PASSWORD: change-me
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U databucket -d databucket"]
+      interval: 5s
+      retries: 10
+
+  databucket:
+    image: databucket/databucket-server:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/databucket
+      SPRING_DATASOURCE_USERNAME: databucket
+      SPRING_DATASOURCE_PASSWORD: change-me
+      JWT_SECRET: <your own random text of at least 32 characters, e.g. from: openssl rand -base64 48 - required>
+
+volumes:
+  pgdata:
+```
+
+`docker compose up`, open `http://localhost:8080` and sign in as `super` / `super` - change this password right away. To upgrade, pull the new tag and start it on the same database (see [Upgrading](#upgrading)).
+
+The [docker compose of the repository](https://github.com/databucket/databucket-server/tree/master/docker) is a complete setup for trying Databucket on your machine - with single sign-on (Keycloak), a mail catcher and the MCP server - built from the sources; its `JWT_SECRET` is public, so don't use it for a real installation.
 
 ## Running
 Suppose you have the following files in your directory:
