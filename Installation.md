@@ -72,6 +72,15 @@ databucket:
     max-failures: 5
 ```
 
+* **Activity and audit log** (since 3.22.0, on by default) - the changes of the settings, the sign-ins and the bulk operations, kept in the database for `retention-days` (0 = for ever) and removed every night, see [Activity](https://github.com/databucket/databucket-server/wiki/Activity):
+```yaml
+databucket:
+  audit:
+    enabled: true
+    retention-days: 365
+    cleanup-cron: "0 45 2 * * *"
+```
+
 Every property can also be set as an environment variable instead of in the file, e.g. `SPRING_DATASOURCE_PASSWORD` or `JWT_SECRET`. This is handy for passwords and secrets.
 
 ## Docker

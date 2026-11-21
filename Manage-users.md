@@ -22,6 +22,8 @@ Here, you create and modify user accounts, assign their roles and projects, and 
 
 (*) Displayed in the users selection dialog.
 
+Every change of a user (description, role, projects, teams, password) is in the [audit log](https://github.com/databucket/databucket-server/wiki/Audit-log), with who made it.
+
 ### Reset password
 The **Reset Password** action generates a new random password for the user. Type the user name to confirm, then copy the new password and pass it to the user securely. The user has to change it at the next sign-in.
 

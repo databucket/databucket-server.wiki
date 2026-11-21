@@ -9,6 +9,8 @@ Databucket writes its log to the standard output. Locally it is plain text; on a
   * `user.*`, and create / modify / delete of the project settings: `bucket.*`, `class.*`, `columns.*`, `enum.*`, `filter.*`, `group.*`, `svg.*`, `tag.*`, `task.*`, `team.*`, `view.*`.
 * **Errors and the rest** of the application log.
 
+Since 3.22.0 the changes of the settings are also kept in the database, with the values before and after, and shown in the web application: [Settings → Activity](https://github.com/databucket/databucket-server/wiki/Activity) and [Management → Audit log](https://github.com/databucket/databucket-server/wiki/Audit-log). Sign-ins, task runs and bulk data operations of the list above are there too. The log stays the place for everything else (single data operations, requests, errors).
+
 Every line written while serving a request carries the request id. The same id is returned to the client in the `X-Request-Id` header, and server errors of the API name it in their message, so a reported error can be found in the log.
 
 ## Fields

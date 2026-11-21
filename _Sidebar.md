@@ -36,11 +36,13 @@
 * [Views](https://github.com/databucket/databucket-server/wiki/Views)
 * [Tasks](https://github.com/databucket/databucket-server/wiki/Tasks)
 * [Schedules](https://github.com/databucket/databucket-server/wiki/Schedules)
+* [Activity](https://github.com/databucket/databucket-server/wiki/Activity)
 * [Icons](https://github.com/databucket/databucket-server/wiki/Icons)
 
 **Management**
 * [Projects](https://github.com/databucket/databucket-server/wiki/Manage-projects)
 * [Users](https://github.com/databucket/databucket-server/wiki/Manage-users)
+* [Audit log](https://github.com/databucket/databucket-server/wiki/Audit-log)
 
 **API**
 * [Get started](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)

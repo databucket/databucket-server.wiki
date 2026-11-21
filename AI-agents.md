@@ -128,6 +128,7 @@ The server tells the agent how to start and how to write rules; the agent picks 
 | `delete_data` | Deletes rows, with their history, selected by ids or rules - **ROBOT or higher** |
 | `run_task` | Runs a saved [task](https://github.com/databucket/databucket-server/wiki/Tasks) of the bucket (by id or name) on the rows of its filter and the given rules; `preview: true` only counts the rows (since 3.21.0). Tasks removing rows or clearing the history need **ROBOT or higher** |
 | `create_bucket` | Creates a bucket ready to use - data class, enums, columns and a view - from an example row - **ADMIN or higher**, see [Creating a bucket](#creating-a-bucket) |
+| `get_activity` | Who changed the project's settings, newest first, with the values before and after; also sign-ins, task runs and bulk data operations; filters: who, object type, action, period (`@now-1d` or a date) - **ADMIN or higher**, see [Activity](https://github.com/databucket/databucket-server/wiki/Activity) (since 3.22.0) |
 | `search_history` | The changes of the rows matching the rules, filtered by who and when changed them, optionally with the properties of each version (buckets with history) |
 
 Rules are the same as in the API (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules)): a list of `[left, operator, right]`, e.g. `[["$.account.status", "==", "active"], ["reserved", "==", false]]`, also with relative dates such as `["modifiedAt", "<", "@now-1d"]`. Rules given as SQL text are refused.
