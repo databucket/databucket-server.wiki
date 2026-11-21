@@ -131,6 +131,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.18.1 | — | No database changes. Replace the JAR file. New: `count=false` for `/get` (a page without counting the matching rows). |
 | 3.19.0 | — | No database changes. Replace the JAR file. New for AI agents: [`generate_data`](https://github.com/databucket/databucket-server/wiki/AI-agents#generating-data) and [`create_bucket`](https://github.com/databucket/databucket-server/wiki/AI-agents#creating-a-bucket). A token stops working at once when its user is disabled or expires, is taken out of the project, or the project is disabled or expires; a role taken away applies at once. Dates in the API: any ISO 8601 accepted. |
 | 3.20.0 | — | No database changes. Replace the JAR file. New: [data generation](https://github.com/databucket/databucket-server/wiki/Data-generation) in the web application (view feature **Generate**, off in existing views - enable it in Settings → Views) and in the API (`POST /api/bucket/{bucketName}/generate`). |
+| 3.20.1 | — | No database changes. Replace the JAR file. The [DEMO dataset](https://github.com/databucket/databucket-server/wiki/Manage-projects) has the view feature **Generate** in the views of users; projects with DEMO imported earlier keep their views. |
 
 A new, empty database doesn't need any scripts.
 
