@@ -22,4 +22,6 @@ When the task is ready, click **EXECUTE** and wait for the confirmation message.
 
 ![Confirmation message](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/task-execution-confirmation-message.png)
 
+To run a saved task regularly (e.g. every night), add a [schedule](https://github.com/databucket/databucket-server/wiki/Schedules). A test or a script can also run a saved task by its id, see [Running a task](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#running-a-task).
+
 Read more about configuring tasks in [Tasks](https://github.com/databucket/databucket-server/wiki/Tasks).

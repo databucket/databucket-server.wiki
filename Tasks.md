@@ -1,7 +1,7 @@
 # Defining tasks in the project
 ### Required user role: ADMIN
 
-Creating tasks is optional. With tasks, you can easily modify or remove multiple data rows, or clear their history. Use the **Duplicate** action to create a new task from an existing one. Users run tasks from the data view (see [Tasks execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)).
+Creating tasks is optional. With tasks, you can easily modify or remove multiple data rows, or clear their history. Use the **Duplicate** action to create a new task from an existing one. Users run tasks from the data view (see [Tasks execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)). Since 3.21.0 a task can also run by itself on a schedule (see [Schedules](https://github.com/databucket/databucket-server/wiki/Schedules)), and from the API or an AI agent (see [Running a task](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#running-a-task)).
 
 ![Tasks](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/tasks.PNG)
 
@@ -12,7 +12,7 @@ Creating tasks is optional. With tasks, you can easily modify or remove multiple
 * **Filter** - filter definition (the task action is executed on the filtered data)
 * **Show in buckets** - number of buckets for which the task is available
 * **Show by classes** - number of classes for which the task is available
-* **Action** - the action configuration (modify, remove or clear history)
+* **Action** - the action configuration (modify, remove, clear history or reserve)
 * **Modified by** - last modifier
 * **Modified at** - last modification date and time
 
@@ -36,3 +36,6 @@ For the **Modify data** action you can configure:
 The list of properties is filled with the properties defined in the class. You can also add more properties directly in this tab.
 
 ![Task properties](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/task-config-properties.png)
+
+### Tasks used by schedules
+A task used by a [schedule](https://github.com/databucket/databucket-server/wiki/Schedules) can't be removed; remove the schedule first. A change of the task (its action or filter) applies to the next run of the schedule.

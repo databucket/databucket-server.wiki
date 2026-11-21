@@ -117,7 +117,7 @@ The server tells the agent how to start and how to write rules; the agent picks 
 | Tool | What it does |
 |---|---|
 | `list_buckets` | The buckets the user has access to: name, description, class, history, protected data |
-| `describe_bucket` | The fields of the bucket's class (title, property path such as `$.contact.email`, type, values of an enum) and the tags of its rows |
+| `describe_bucket` | The fields of the bucket's class (title, property path such as `$.contact.email`, type, values of an enum), the tags of its rows and its saved tasks |
 | `find_data` | Data matching the rules, one page at a time (up to 100 rows), with sorting; `limit: 0` only counts |
 | `get_data` | Data by ids |
 | `reserve_data` | Reserves free rows matching the rules for the user, so parallel tests and agents never get the same row |
@@ -126,10 +126,11 @@ The server tells the agent how to start and how to write rules; the agent picks 
 | `generate_data` | Generates random rows on the server from a generator per property and inserts them (up to 10 000 per call; all of them or none) - see [Generating data](#generating-data) |
 | `update_data` | Changes rows selected by ids or rules: sets or removes properties, sets the tag, reserves or releases |
 | `delete_data` | Deletes rows, with their history, selected by ids or rules - **ROBOT or higher** |
+| `run_task` | Runs a saved [task](https://github.com/databucket/databucket-server/wiki/Tasks) of the bucket (by id or name) on the rows of its filter and the given rules; `preview: true` only counts the rows (since 3.21.0). Tasks removing rows or clearing the history need **ROBOT or higher** |
 | `create_bucket` | Creates a bucket ready to use - data class, enums, columns and a view - from an example row - **ADMIN or higher**, see [Creating a bucket](#creating-a-bucket) |
 | `search_history` | The changes of the rows matching the rules, filtered by who and when changed them, optionally with the properties of each version (buckets with history) |
 
-Rules are the same as in the API (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules)): a list of `[left, operator, right]`, e.g. `[["$.account.status", "==", "active"], ["reserved", "==", false]]`. Rules given as SQL text are refused.
+Rules are the same as in the API (see [Rules](https://github.com/databucket/databucket-server/wiki/Rules)): a list of `[left, operator, right]`, e.g. `[["$.account.status", "==", "active"], ["reserved", "==", false]]`, also with relative dates such as `["modifiedAt", "<", "@now-1d"]`. Rules given as SQL text are refused.
 
 When a call fails, the agent gets a message that says what to do instead, e.g. *There is no bucket 'customers' you have access to; see list_buckets*.
 

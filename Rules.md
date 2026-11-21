@@ -107,7 +107,7 @@ The `@currentUser` value is replaced with the name of the user who sends the req
 ```
 
 ### Dates
-A constant in the format `yyyy-MM-ddTHH:mm:ss.SSSZ` (with milliseconds and the `Z`, e.g. `2026-11-01T00:00:00.000Z`) is a date and time: a property compared with it is read as a timestamp, e.g. `["$.birthDate", "<", "2000-01-01T00:00:00.000Z"]`. A value in any other format is compared as text. There are no SQL functions in the rules, so a relative date ("one day ago") is computed in the test or the script and sent as such a constant, see [Functions](https://github.com/databucket/databucket-server/wiki/Functions).
+A constant in the format `yyyy-MM-ddTHH:mm:ss.SSSZ` (with milliseconds and the `Z`, e.g. `2026-11-01T00:00:00.000Z`) is a date and time: a property compared with it is read as a timestamp, e.g. `["$.birthDate", "<", "2000-01-01T00:00:00.000Z"]`. A value in any other format is compared as text. A date relative to now is written as `@now-1d`, `@now-2h`, `@now+1w`... (since 3.21.0), e.g. `["modifiedAt", "<", "@now-1d"]`, see [Functions](https://github.com/databucket/databucket-server/wiki/Functions#relative-dates).
 
 ### Text that looks like a field or a property
 Both sides of a rule are read the same way, so a rule can compare two properties, e.g. `["$.price", "<", "$.limit"]`, or a property with a field, e.g. `["$.assignee", "==", "owner"]`. The other way round, a **text constant that starts with `$` or equals a field name** (`id`, `tagId`, `owner`, `reserved`, `properties`, `createdBy`, `createdAt`, `modifiedBy`, `modifiedAt`) is not read as text:

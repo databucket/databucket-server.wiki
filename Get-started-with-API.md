@@ -117,6 +117,30 @@ Since 3.20.0, `POST /api/bucket/{bucketName}/generate` makes up to 10 000 random
 
 The response (201) has the number of inserted rows, the range of `{n}` used and the first 3 rows: `{"inserted": 1000, "firstN": 1, "lastN": 1000, "rows": [...]}`. With `?preview=true` nothing is inserted and the response (200) has the first rows, at most 10 - with a `seed`, the same rows a call without `preview` then inserts. An invalid generator, `count` or `tagId` gives 400 with a message naming the field. The same access as for inserting data (AGENT and up).
 
+### Running a task
+Since 3.21.0 a test or a script can run a [task](https://github.com/databucket/databucket-server/wiki/Tasks) saved in the project settings, so the change lives in one place (the task) instead of in every test:
+```
+POST /api/bucket/{bucketName}/tasks/{taskId}/run
+```
+The task runs on the rows matching **its filter and the rules of the body** together. The body is optional when the task has a filter; a task without a filter needs rules, so it never runs on the whole bucket by mistake:
+```json
+{
+  "rules": [
+    ["modifiedAt", "<", "@now-2h"]
+  ]
+}
+```
+The task id is in the column **Id** of **Settings → Tasks**; the [MCP server](https://github.com/databucket/databucket-server/wiki/AI-agents) lists the tasks of a bucket, with their ids, in `describe_bucket`. The response says what the task did:
+```json
+{"taskId": 3, "task": "trash used", "action": "modify", "preview": false, "count": 12, "message": "Modified 12 data row(s)"}
+```
+* `?preview=true` changes nothing: `count` is the number of rows the task would run on (for *reserve*, the rows it would reserve, and `available` the free rows).
+* *reserve* also returns `available`, the free rows still matching. As in the web application, an ADMIN reserves for the user set in the task, other users for themselves.
+* Tasks removing rows or clearing the history need **ROBOT or higher** (403 otherwise); the others AGENT and up, with access to the bucket.
+* 404 - no such bucket, or the task isn't one of the bucket's tasks (**Show in buckets** / **Show by classes**); 406 - no filter and no rules, the task changes nothing, or the bucket keeps no history; 400 - invalid rules.
+
+To run a task regularly, add a [schedule](https://github.com/databucket/databucket-server/wiki/Schedules) instead of a cron job of your own.
+
 ### Data history
 In buckets with history (see [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)) these endpoints are open to MEMBER and ROBOT accounts (ROBOT since 3.14.0); AGENT accounts (since 3.15.0) can read and search the history, but not clear it:
 

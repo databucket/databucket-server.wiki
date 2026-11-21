@@ -35,6 +35,7 @@
 * [Filters](https://github.com/databucket/databucket-server/wiki/Filters)
 * [Views](https://github.com/databucket/databucket-server/wiki/Views)
 * [Tasks](https://github.com/databucket/databucket-server/wiki/Tasks)
+* [Schedules](https://github.com/databucket/databucket-server/wiki/Schedules)
 * [Icons](https://github.com/databucket/databucket-server/wiki/Icons)
 
 **Management**

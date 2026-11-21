@@ -62,6 +62,16 @@ databucket:
     enabled: true
 ```
 
+* **Task schedules** (since 3.21.0, on by default) - how often the server looks for schedules to run and the limits of a run, see [Schedules](https://github.com/databucket/databucket-server/wiki/Schedules#configuration):
+```yaml
+databucket:
+  task-schedules:
+    enabled: true
+    poll-interval: 60s
+    max-rows: 10000
+    max-failures: 5
+```
+
 Every property can also be set as an environment variable instead of in the file, e.g. `SPRING_DATASOURCE_PASSWORD` or `JWT_SECRET`. This is handy for passwords and secrets.
 
 ## Docker
