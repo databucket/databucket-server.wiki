@@ -75,7 +75,7 @@ databucket:
 Every property can also be set as an environment variable instead of in the file, e.g. `SPRING_DATASOURCE_PASSWORD` or `JWT_SECRET`. This is handy for passwords and secrets.
 
 ## Docker
-Every release is also a Docker image on Docker Hub: [`databucket/databucket-server`](https://hub.docker.com/r/databucket/databucket-server), for `linux/amd64` and `linux/arm64`. Tags: `latest` (the latest release), `3.20.2` (a release), `3.20` (the latest patch of a minor version). The image holds the jar of the release, run with Java 17 as user 1000, on port 8080.
+Every release is also a Docker image on Docker Hub: [`databucket/databucket-server`](https://hub.docker.com/r/databucket/databucket-server), for `linux/amd64` and `linux/arm64`. Tags: `latest` (the latest release), `3.21.0` (a release), `3.21` (the latest patch of a minor version). The image holds the jar of the release, run with Java 17 as user 1000, on port 8080.
 
 The configuration is given as environment variables - every property of the [configuration file](#configuration) has one (`spring.datasource.url` → `SPRING_DATASOURCE_URL`, `jwt.secret` → `JWT_SECRET`...). A minimal `docker-compose.yaml` with PostgreSQL:
 
@@ -184,6 +184,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.20.0 | — | No database changes. Replace the JAR file. New: [data generation](https://github.com/databucket/databucket-server/wiki/Data-generation) in the web application (view feature **Generate**, off in existing views - enable it in Settings → Views) and in the API (`POST /api/bucket/{bucketName}/generate`). |
 | 3.20.1 | — | No database changes. Replace the JAR file. The [DEMO dataset](https://github.com/databucket/databucket-server/wiki/Manage-projects) has the view feature **Generate** in the views of users; projects with DEMO imported earlier keep their views. |
 | 3.20.2 | — | **Set your own `jwt.secret` (`JWT_SECRET`) before upgrading**, at least 32 characters: without it, or with the old built-in value, Databucket doesn't start. The jar no longer has default database (`localhost:5432/databucket`, `databucket_user`) and mail settings: set them if you relied on them. Changing the secret signs out all users. No database changes. |
+| 3.21.0 | — | No manual database changes: the tables of [schedules](https://github.com/databucket/databucket-server/wiki/Schedules) (`task_schedules`, `task_schedule_runs`) are created at startup. Replace the JAR file. Schedules are on by default (`databucket.task-schedules.enabled`); none runs until an admin adds one. |
 
 A new, empty database doesn't need any scripts.
 
