@@ -32,7 +32,7 @@ spring:
     password: userpassword # database user password
 ```
 
-**`jwt.secret`** must be at least **32 characters** long, otherwise signing in fails. Generate a random one, e.g. with `openssl rand -base64 48`. Changing it later signs out all users. When you run several Databucket instances, all of them must use the same secret.
+**`jwt.secret`** is required and must be your own, at least **32 characters** long: since 3.20.2 Databucket doesn't start without it, with a shorter one, or with a published one (the old built-in value, the example above). Whoever knows it can sign in as any user. Generate a random one, e.g. with `openssl rand -base64 48`. Changing it later signs out all users. When you run several Databucket instances, all of them must use the same secret.
 
 **Optional settings**
 
@@ -132,6 +132,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.19.0 | — | No database changes. Replace the JAR file. New for AI agents: [`generate_data`](https://github.com/databucket/databucket-server/wiki/AI-agents#generating-data) and [`create_bucket`](https://github.com/databucket/databucket-server/wiki/AI-agents#creating-a-bucket). A token stops working at once when its user is disabled or expires, is taken out of the project, or the project is disabled or expires; a role taken away applies at once. Dates in the API: any ISO 8601 accepted. |
 | 3.20.0 | — | No database changes. Replace the JAR file. New: [data generation](https://github.com/databucket/databucket-server/wiki/Data-generation) in the web application (view feature **Generate**, off in existing views - enable it in Settings → Views) and in the API (`POST /api/bucket/{bucketName}/generate`). |
 | 3.20.1 | — | No database changes. Replace the JAR file. The [DEMO dataset](https://github.com/databucket/databucket-server/wiki/Manage-projects) has the view feature **Generate** in the views of users; projects with DEMO imported earlier keep their views. |
+| 3.20.2 | — | **Set your own `jwt.secret` (`JWT_SECRET`) before upgrading**, at least 32 characters: without it, or with the old built-in value, Databucket doesn't start. The jar no longer has default database (`localhost:5432/databucket`, `databucket_user`) and mail settings: set them if you relied on them. Changing the secret signs out all users. No database changes. |
 
 A new, empty database doesn't need any scripts.
 
