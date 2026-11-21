@@ -15,7 +15,7 @@ This is the Databucket project view, where you work on the stored data.
 * **Application info** - the application version, useful links and the technology stack.
 
 ## The data table
-The toolbar of the table holds, from the left: the search field, **Refresh**, the **columns** button, **Import / Export** (⇅, a menu with the export and import of CSV files), and the buttons of the other features enabled on the view (task execution, base filter, rich filter, adding data).
+The toolbar of the table holds, from the left: the search field, **Refresh**, the **columns** button, **Import / Export** (⇅, a menu with the export and import of CSV files and the data generation), and the buttons of the other features enabled on the view (task execution, base filter, rich filter, adding data).
 
 **Columns** - the columns button lists the columns of the view; uncheck a column to hide it. Drag a column header to move the column. Databucket remembers the order and visibility of the columns for each bucket and view, also after you sign in again on the same browser. **Reset columns** at the bottom of the columns menu restores the columns as defined in the view.
 

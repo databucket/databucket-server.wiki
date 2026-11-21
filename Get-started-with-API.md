@@ -66,6 +66,7 @@ All data endpoints start with `<databucket url>/api/bucket/{bucketName}`, where 
 |---|---|---|---|
 | POST | `/api/bucket/{bucketName}` | data | Inserts one data row |
 | POST | `/api/bucket/{bucketName}/multi` | array of data | Inserts several data rows, in one transaction: all of them or none |
+| POST | `/api/bucket/{bucketName}/generate` | generators | Generates random data rows on the server and inserts them (see [Generating data](#generating-data)) |
 | GET | `/api/bucket/{bucketName}/{ids}` | | Gets data by ids, e.g. `/12` or `/12,13,14` |
 | POST | `/api/bucket/{bucketName}/get` | `rules`, `columns` | Gets data matching the rules |
 | PUT | `/api/bucket/{bucketName}/{ids}` | changes | Modifies data by ids |
@@ -89,6 +90,32 @@ How to write `rules` is described on the [Rules](https://github.com/databucket/d
 The reserve response says how many rows were reserved (`reserved`), how many unreserved rows still match the rules (`available`, counting all free rows, also in a bucket with protected data; not with `count=false`), and contains the reserved rows (`data`). A user with the ADMIN role can reserve data for another user with `targetOwnerUsername` in the body.
 
 In a bucket with **protected data**, users without the ADMIN role can see and change only the data they reserved.
+
+### Generating data
+Since 3.20.0, `POST /api/bucket/{bucketName}/generate` makes up to 10 000 random rows on the server and inserts them in one transaction - you send a generator for each property instead of the rows. The generators are the same as in the [web application](https://github.com/databucket/databucket-server/wiki/Data-generation) and in the [MCP tool](https://github.com/databucket/databucket-server/wiki/AI-agents#generating-data) `generate_data` (the full list is there).
+
+```json
+{
+  "count": 1000,
+  "locale": "pl",
+  "seed": 42,
+  "fields": {
+    "$.login": "user-{n}",
+    "$.firstName": "#{Name.firstName}",
+    "$.address.city": "#{Address.city}",
+    "$.age": {"number": [18, 90]},
+    "$.balance": {"number": [0, 5000], "decimals": 2},
+    "$.status": {"oneOf": ["active", "blocked"], "weights": [9, 1]},
+    "$.birthDate": {"date": ["1950-01-01", "2005-12-31"]},
+    "$.type": "customer"
+  }
+}
+```
+* `fields` - property path → generator; `count` - 1 to 10 000.
+* `locale` (`en` by default), `seed` (the same rows again), `tagId`, `reserved` - optional.
+* `startN` - the number `{n}` of the first row; by default it continues after the last id of the bucket, so `{n}` stays unique between calls.
+
+The response (201) has the number of inserted rows, the range of `{n}` used and the first 3 rows: `{"inserted": 1000, "firstN": 1, "lastN": 1000, "rows": [...]}`. With `?preview=true` nothing is inserted and the response (200) has the first rows, at most 10 - with a `seed`, the same rows a call without `preview` then inserts. An invalid generator, `count` or `tagId` gives 400 with a message naming the field. The same access as for inserting data (AGENT and up).
 
 ### Data history
 In buckets with history (see [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)) these endpoints are open to MEMBER and ROBOT accounts (ROBOT since 3.14.0); AGENT accounts (since 3.15.0) can read and search the history, but not clear it:

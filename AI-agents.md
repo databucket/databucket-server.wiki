@@ -173,6 +173,8 @@ Paths with dots build nested objects (`$.address.city` → `{"address": {"city":
 * `seed` - the same seed (and fields) gives the same rows again: repeatable test data.
 * `tagId`, `reserved` - as in `insert_data`.
 
+The same generator is in the [web application](https://github.com/databucket/databucket-server/wiki/Data-generation) and in the [API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#generating-data) (since 3.20.0).
+
 The rows are inserted by the agent's user, like rows imported by hand. A mistake in the fields (an unknown expression, a range from 90 to 18...) is reported before anything is written, with the name of the field.
 
 ### Creating a bucket
