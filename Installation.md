@@ -136,6 +136,11 @@ java -Dspring.profiles.active=prd -jar databucket-server-3.7.3.jar
 
 Open `http://localhost:8080` (with your port and context path) in the browser.
 
+### Time zone
+Run Databucket in **UTC**: `java -Duser.timezone=UTC -Dspring.profiles.active=prd -jar databucket-server-<version>.jar`. The dates of the data rows (**Created at**, **Modified at**) are stored without a time zone, in the time zone of the server, and dates in [rules](https://github.com/databucket/databucket-server/wiki/Rules) (e.g. `2026-11-20T10:00:00.000Z` from the rich filter or a client) are read in it too. With a server outside UTC such a rule is shifted by the server's offset (an hour or two in Central Europe); relative dates (`@now-2h`) are not affected.
+
+The [Docker image](#docker) runs in UTC unless the container sets another time zone (e.g. the `TZ` environment variable). Choose the time zone before the first start: changing it later shifts the dates already stored.
+
 ## Database initialization
 The database is initialized during the first Databucket startup. In this process, the application creates the required tables and a default user account with the **SUPER** role. Use this account to create your personal account. After that, disable the default user. Don't delete it: Databucket would create it again with the default password on the next startup.
 
