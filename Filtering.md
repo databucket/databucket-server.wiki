@@ -22,6 +22,18 @@ In the rich filter you can define almost any filter you want. Build its rules fr
 
 You can also load a predefined filter (see [Filters](https://github.com/databucket/databucket-server/wiki/Filters)) and adjust it.
 
+### Relative dates
+Since 3.24.0 a date in a rule can be relative to now instead of a fixed day: click the clock icon next to the date picker and write e.g. `@now-2h`. The rule then means *modified more than 2 hours ago* every time the filter is used, also in a saved filter, a task or a [job](https://github.com/databucket/databucket-server/wiki/Jobs).
+
+| Value | Means |
+|---|---|
+| `@now` | now |
+| `@now-2h` | 2 hours ago |
+| `@now-1d` | 1 day ago |
+| `@now+1w` | in 1 week |
+
+Units: `s` (seconds), `m` (minutes), `h` (hours), `d` (days), `w` (weeks). It works for **Created at**, **Modified at** and the date and datetime properties, with all comparison operators and **Between**. The calendar icon switches back to a fixed date. See [Functions](https://github.com/databucket/databucket-server/wiki/Functions#relative-dates).
+
 ### The filter as an API request
 The last tab of the rich filter, **API request**, shows the filter as a request of the API, ready for an API client (Postman, Bruno) or an automated test: the URL of the bucket, the headers and the body with the rules in the format of [Rules](https://github.com/databucket/databucket-server/wiki/Rules), a rule per line. **JSON** copies the body, **curl** the whole request; replace `$TOKEN` with your token (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)).
 
