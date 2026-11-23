@@ -81,6 +81,7 @@ Saving checks the job the way it will run: the task must be one of the bucket's 
 * A run that would change or remove more than **10 000 rows** fails instead and changes nothing (`databucket.task-schedules.max-rows`). Narrow the rules, or raise the limit.
 * After **5 failed cron runs in a row** the job is disabled (`databucket.task-schedules.max-failures`); the last message says why. A run that works resets the count; failures of **Run** and of the keyword don't count (the caller sees them). Enabling the job again starts the count from zero.
 * A task used by a job can't be removed. Removing a bucket removes its jobs.
+* A [dataset](https://github.com/databucket/databucket-server/wiki/Manage-projects#datasets) of the project includes its jobs (since 3.24.1); they are imported disabled.
 
 ### Configuration
 The defaults, in the configuration file (see [Installation](https://github.com/databucket/databucket-server/wiki/Installation)):

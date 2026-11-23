@@ -23,11 +23,11 @@ To work with Databucket, you first have to create a project. Projects are isolat
 ### Row actions
 * **Edit** - change the project's fields and users
 * **Import / Export dataset** (⇅) - a menu with **Import dataset…**, to fill an empty project with a dataset (see below; greyed out when the project isn't empty), and **Export dataset**, to download the project's content as a dataset file (greyed out for an empty project)
-* **Clear project** - remove all the content of the project: buckets with their data and history, views, columns, filters, classes, enums, tags, groups, teams, tasks and icons. The project and its users stay. The dialog shows what the project holds and asks you to type the project's name to confirm. This can't be undone.
+* **Clear project** - remove all the content of the project: buckets with their data and history, views, columns, filters, classes, enums, tags, groups, teams, tasks, jobs and icons. The project and its users stay. The dialog shows what the project holds and asks you to type the project's name to confirm. This can't be undone.
 * **Delete** - delete the project; only an empty project can be deleted, so clear it first
 
 ## Datasets
-A dataset is the content of a project in one JSON file: the project's structure (classes, enums, tags, groups, buckets, columns, filters, views, tasks, teams, icons) and the data rows of its buckets. Use datasets to start a project with example data, or to keep a project for a training or a demo in a file and recreate it whenever you need it.
+A dataset is the content of a project in one JSON file: the project's structure (classes, enums, tags, groups, buckets, columns, filters, views, tasks, [jobs](https://github.com/databucket/databucket-server/wiki/Jobs), teams, icons) and the data rows of its buckets. Use datasets to start a project with example data, or to keep a project for a training or a demo in a file and recreate it whenever you need it.
 
 An exported dataset holds no users: after the import, assign users to the project and to its teams. A dataset can list its own users (as DEMO does): those that don't exist yet are created with the password and role of the dataset, existing users keep theirs, and all of them get access to the project. A dataset can also hold a history of changes: it is replayed after the data is created, by the users of the dataset, and back-dated to the days before the import.
 
@@ -49,5 +49,7 @@ The import runs in one transaction: when it fails, the project stays empty.
 
 ### Exporting a project
 **Export dataset** downloads the project as `<project name>.json` in the same format. Objects deleted before are not exported, and references to them are removed, so the file can always be imported again. You can put the file into the server's datasets folder, keep it on your disk, or edit it, e.g. to change the description.
+
+Since 3.24.1 a dataset also holds the project's [jobs](https://github.com/databucket/databucket-server/wiki/Jobs) (cron, keyword, rules). They are imported **disabled**: the cron runs a job as the admin who saved it last, so an admin of the new project checks each job and enables it (and becomes the user it runs as). Running a job by its keyword or by **Run** works at once.
 
 A dataset file starts with its format version (`"format": 2` since 3.13.1, which added the users and the history; files of format 1 are read too). A file of a newer format than the running Databucket reads is refused with a message saying so.
