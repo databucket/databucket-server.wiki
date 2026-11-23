@@ -197,6 +197,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.22.0 | — | No manual database changes: the table of the [activity](https://github.com/databucket/databucket-server/wiki/Activity) (`audit_events`) is created at startup. Replace the JAR file. The changes are recorded from now on (on by default, `databucket.audit.enabled`) and kept for 365 days (`databucket.audit.retention-days`). |
 
 | 3.23.0 | `upgrade/3.23.0.sql` | Only for databases used by 3.21.0 or later: drops the NOT NULL constraint of `task_schedules.cron`, so a [job](https://github.com/databucket/databucket-server/wiki/Jobs) can have no cron (the new column `keyword` is added at startup). Replace the JAR file. New: a [job](https://github.com/databucket/databucket-server/wiki/Jobs) (**Settings → Jobs**) can also run by its keyword (`POST /api/task-schedules/run`, MCP `run_jobs`), and **Run** runs the task as the user who clicks, not as the one who saved the job. |
+| 3.23.1 | — | No database changes. Replace the JAR file. Management → Users loads much faster with many users. |
 
 A new, empty database doesn't need any scripts.
 
