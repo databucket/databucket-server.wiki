@@ -139,7 +139,7 @@ The task id is in the column **Id** of **Settings → Tasks**; the [MCP server](
 * Tasks removing rows or clearing the history need **ROBOT or higher** (403 otherwise); the others AGENT and up, with access to the bucket.
 * 404 - no such bucket, or the task isn't one of the bucket's tasks (**Show in buckets** / **Show by classes**); 406 - no filter and no rules, the task changes nothing, or the bucket keeps no history; 400 - invalid rules.
 
-To run a task regularly, add a [schedule](https://github.com/databucket/databucket-server/wiki/Schedules) instead of a cron job of your own.
+To run a task regularly, add a [job](https://github.com/databucket/databucket-server/wiki/Jobs) with a cron instead of a cron job of your own. To run several tasks in one call (e.g. *DEV cleaning* before the tests), give the jobs a keyword and call `POST /api/task-schedules/run` with `{"keyword": "DEV cleaning"}` - see [Jobs](https://github.com/databucket/databucket-server/wiki/Jobs#from-the-api) (since 3.23.0).
 
 ### Data history
 In buckets with history (see [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)) these endpoints are open to MEMBER and ROBOT accounts (ROBOT since 3.14.0); AGENT accounts (since 3.15.0) can read and search the history, but not clear it:

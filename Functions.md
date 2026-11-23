@@ -24,7 +24,7 @@ Since 3.21.0 a rule can compare with the current moment: `@now`, shifted with `+
 | `@now-7d` | 7 days ago |
 | `@now+1w` | in a week |
 
-`@now` is taken when the server reads the rules, from the server's clock. It works like a date constant (below): for the fields `createdAt` and `modifiedAt` and for properties holding a date. Dates in properties are compared as they are written, so a date with `Z` (UTC) matches `@now` exactly when the server runs in UTC, as the [Docker image](https://github.com/databucket/databucket-server/wiki/Installation#docker) does. It is the way to select by age in a [schedule](https://github.com/databucket/databucket-server/wiki/Schedules), e.g. *the reservations older than 2 hours*.
+`@now` is taken when the server reads the rules, from the server's clock. It works like a date constant (below): for the fields `createdAt` and `modifiedAt` and for properties holding a date. Dates in properties are compared as they are written, so a date with `Z` (UTC) matches `@now` exactly when the server runs in UTC, as the [Docker image](https://github.com/databucket/databucket-server/wiki/Installation#docker) does. It is the way to select by age in a [job](https://github.com/databucket/databucket-server/wiki/Jobs), e.g. *the reservations older than 2 hours*.
 
 ### Date constants
 Before 3.21.0, or for a date that isn't relative to now, compute the date in your test and send it as a constant in the format `yyyy-MM-ddTHH:mm:ss.SSSZ`, e.g. to select data created at least one day ago:

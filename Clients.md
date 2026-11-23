@@ -107,5 +107,14 @@ if (!user) throw new Error('No free active user');
 await users.release(user.id);
 ```
 
+### Running jobs
+Since the clients 2.3.0 (Databucket 3.23.0) a test run can start the [jobs](https://github.com/databucket/databucket-server/wiki/Jobs) of a keyword, e.g. to clean the test data before the tests (ROBOT or higher):
+
+| Java | Python | JavaScript |
+|---|---|---|
+| `databucket.runJobs("DEV cleaning")` / `previewJobs(...)` | `databucket.run_jobs("DEV cleaning", preview=False)` | `await databucket.runJobs('DEV cleaning', { preview: false })` |
+
+The jobs run one after another as the signed-in user; the result lists each job with its status and rows, and a failed job doesn't stop the others.
+
 ### The user of the tests
 Create a dedicated user for the tests, e.g. with the **ROBOT** role (see [Roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions)), and keep its password or client secret in the secrets of your CI, not in the code. AI agents use the [MCP server](https://github.com/databucket/databucket-server/wiki/AI-agents) instead of a client.

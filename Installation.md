@@ -62,7 +62,7 @@ databucket:
     enabled: true
 ```
 
-* **Task schedules** (since 3.21.0, on by default) - how often the server looks for schedules to run and the limits of a run, see [Schedules](https://github.com/databucket/databucket-server/wiki/Schedules#configuration):
+* **Jobs** (since 3.21.0, on by default) - how often the server looks for jobs to run by cron and the limits of a run, see [Jobs](https://github.com/databucket/databucket-server/wiki/Jobs#configuration):
 ```yaml
 databucket:
   task-schedules:
@@ -193,8 +193,10 @@ Each script runs in one transaction and can be run more than once.
 | 3.20.0 | — | No database changes. Replace the JAR file. New: [data generation](https://github.com/databucket/databucket-server/wiki/Data-generation) in the web application (view feature **Generate**, off in existing views - enable it in Settings → Views) and in the API (`POST /api/bucket/{bucketName}/generate`). |
 | 3.20.1 | — | No database changes. Replace the JAR file. The [DEMO dataset](https://github.com/databucket/databucket-server/wiki/Manage-projects) has the view feature **Generate** in the views of users; projects with DEMO imported earlier keep their views. |
 | 3.20.2 | — | **Set your own `jwt.secret` (`JWT_SECRET`) before upgrading**, at least 32 characters: without it, or with the old built-in value, Databucket doesn't start. The jar no longer has default database (`localhost:5432/databucket`, `databucket_user`) and mail settings: set them if you relied on them. Changing the secret signs out all users. No database changes. |
-| 3.21.0 | — | No manual database changes: the tables of [schedules](https://github.com/databucket/databucket-server/wiki/Schedules) (`task_schedules`, `task_schedule_runs`) are created at startup. Replace the JAR file. Schedules are on by default (`databucket.task-schedules.enabled`); none runs until an admin adds one. |
+| 3.21.0 | — | No manual database changes: the tables of the [jobs](https://github.com/databucket/databucket-server/wiki/Jobs) (`task_schedules`, `task_schedule_runs`) are created at startup. Replace the JAR file. Jobs run by cron by default (`databucket.task-schedules.enabled`); none runs until an admin adds one. |
 | 3.22.0 | — | No manual database changes: the table of the [activity](https://github.com/databucket/databucket-server/wiki/Activity) (`audit_events`) is created at startup. Replace the JAR file. The changes are recorded from now on (on by default, `databucket.audit.enabled`) and kept for 365 days (`databucket.audit.retention-days`). |
+
+| 3.23.0 | `upgrade/3.23.0.sql` | Only for databases used by 3.21.0 or later: drops the NOT NULL constraint of `task_schedules.cron`, so a [job](https://github.com/databucket/databucket-server/wiki/Jobs) can have no cron (the new column `keyword` is added at startup). Replace the JAR file. New: a [job](https://github.com/databucket/databucket-server/wiki/Jobs) (**Settings → Jobs**) can also run by its keyword (`POST /api/task-schedules/run`, MCP `run_jobs`), and **Run** runs the task as the user who clicks, not as the one who saved the job. |
 
 A new, empty database doesn't need any scripts.
 
