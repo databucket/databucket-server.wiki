@@ -18,7 +18,7 @@ Add jobs in **Settings → Jobs**.
 * **Description** - explanatory description
 * **Task** - the task to run: its action (modify, remove, clear history or reserve) and its filter
 * **Bucket** - the bucket the task runs on; the task must be available in it (**Show in buckets** or **Show by classes** of the task)
-* **Rules** - optional rules narrowing the filter of the task, in the format of the [API rules](https://github.com/databucket/databucket-server/wiki/Rules), e.g. `[["modifiedAt", "<", "@now-2h"]]`
+* **Rules** - optional rules narrowing the filter of the task, in the format of the [API rules](https://github.com/databucket/databucket-server/wiki/Rules), e.g. `[["modifiedAt", "<", "@now-2h"]]`. The table shows the number of conditions (the rules are in the tooltip); editing a job, the button opens the **Job rules** window with the rules one per line, checked when you click **OK**
 * **Cron** - when the job runs by itself (see below); empty = never by itself
 * **Keyword** - the keyword of the job, e.g. `DEV cleaning` (see below); empty = none. The field suggests the keywords already used.
 * **Time zone** - the time zone of the cron, e.g. `Europe/Warsaw` or `UTC`; a new job gets the time zone of your browser
