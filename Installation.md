@@ -206,6 +206,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.24.0 | — | No database changes. Replace the JAR file. New: [relative dates](https://github.com/databucket/databucket-server/wiki/Filtering#relative-dates) (`@now-2h`) in the rich filter. |
 | 3.24.1 | — | No database changes. Replace the JAR file. New: [datasets](https://github.com/databucket/databucket-server/wiki/Manage-projects#datasets) hold the jobs (imported disabled). |
 | 3.24.2 | — | No database changes. Replace the JAR file. [Jobs](https://github.com/databucket/databucket-server/wiki/Jobs): the rules are edited in a window, the table shows their number; [Activity](https://github.com/databucket/databucket-server/wiki/Activity) layout fixes. |
+| 3.25.0 | — | The column `properties` of `task_schedules` is added on startup, no script. Replace the JAR file. [Jobs](https://github.com/databucket/databucket-server/wiki/Jobs): the Job rules window with the rule builder, own properties and a JSON editor; [Activity](https://github.com/databucket/databucket-server/wiki/Activity) and [Audit log](https://github.com/databucket/databucket-server/wiki/Audit-log): the filters in the table header. |
 
 A new, empty database doesn't need any scripts.
 
