@@ -208,6 +208,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.24.2 | — | No database changes. Replace the JAR file. [Jobs](https://github.com/databucket/databucket-server/wiki/Jobs): the rules are edited in a window, the table shows their number; [Activity](https://github.com/databucket/databucket-server/wiki/Activity) layout fixes. |
 | 3.25.0 | — | The column `properties` of `task_schedules` is added on startup, no script. Replace the JAR file. [Jobs](https://github.com/databucket/databucket-server/wiki/Jobs): the Job rules window with the rule builder, own properties and a JSON editor; [Activity](https://github.com/databucket/databucket-server/wiki/Activity) and [Audit log](https://github.com/databucket/databucket-server/wiki/Audit-log): the filters in the table header. |
 | 3.26.0 | — | No database changes. Replace the JAR file. Data rows are changed with PATCH ([Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)); PUT still works (deprecated), so scripts need no change. |
+| 3.26.1 | — | No database changes. Replace the JAR file. The data table counts the rows again after a row added or deleted in it; the web application no longer sends the ignored header `Databucket-Api-Version`. |
 
 A new, empty database doesn't need any scripts.
 
