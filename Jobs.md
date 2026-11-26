@@ -20,7 +20,7 @@ Add jobs in **Settings → Jobs**.
 * **Description** - explanatory description
 * **Task** - the task to run: its action (modify, remove, clear history or reserve) and its filter
 * **Bucket** - the bucket the task runs on; the task must be available in it (**Show in buckets** or **Show by classes** of the task)
-* **Rules** - optional rules narrowing the filter of the task, in the format of the [API rules](https://github.com/databucket/databucket-server/wiki/Rules), e.g. `[["modifiedAt", "<", "@now-2h"]]`. The table shows the number of conditions (the rules are in the tooltip); editing a job, the button opens the **Job rules** window with the rules one per line, checked when you click **OK**
+* **Rules** - optional rules narrowing the filter of the task, in the format of the [API rules](https://github.com/databucket/databucket-server/wiki/Rules), e.g. `[["modifiedAt", "<", "@now-2h"]]`. The table shows the number of conditions (the rules are in the tooltip); editing a job, the button opens the **Job rules** window (below)
 * **Cron** - when the job runs by itself (see below); empty = never by itself
 * **Keyword** - the keyword of the job, e.g. `DEV cleaning` (see below); empty = none. The field suggests the keywords already used.
 * **Time zone** - the time zone of the cron, e.g. `Europe/Warsaw` or `UTC`; a new job gets the time zone of your browser
@@ -31,6 +31,15 @@ Add jobs in **Settings → Jobs**.
 * **Modified by**, **Modified at**
 
 (*) Shown in the history and in the logs.
+
+The **Job rules** window has three tabs:
+* **Rules** - the rules in the rule builder, as in a filter: the properties of the class of the job's bucket and the fields of the data (id, tag, owner, dates...)
+* **Properties** - the properties of the class, plus your own ones for this job (a property the class doesn't define, another title or type); the job keeps only its own ones
+* **JSON** - the rules as text, in the format of the API rules
+
+**Apply** checks the rules and keeps them in the edited row (saved with the row). Rules the builder can't show, e.g. with the operators `similar` or `~`, open in the **JSON** tab. The buttons in the title make the window larger or smaller.
+
+![Job rules](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/job-rules.png)
 
 A job with neither a cron nor a keyword runs only by **Run**.
 

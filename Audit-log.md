@@ -2,7 +2,7 @@
 ### Required user role: SUPER
 
 Since 3.22.0 **Management → Audit log** shows the changes of the whole Databucket: of all projects and their settings, of the projects themselves and of the user accounts, plus the sign-ins and the other operations. It is the same list as [Settings → Activity](https://github.com/databucket/databucket-server/wiki/Activity) of a project (read there what each column and operation means), with:
-* the column and the filter **Project**; *(outside projects)* = the changes of user accounts (description, roles, projects, teams, password) and the sign-ins without a project,
+* the column and the filter **Project** (in the table header, like the other filters); *(outside projects)* = the changes of user accounts (description, roles, projects, teams, password) and the sign-ins without a project,
 * all users and all projects.
 
 ![Audit log](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/management/audit-log.png)

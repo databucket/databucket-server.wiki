@@ -14,7 +14,7 @@ Since 3.22.0 **Settings → Activity** shows who changed what in the project, an
 * **Name** - the name of the object
 * **Changed** - the properties that changed, or the details of an operation
 
-The newest changes are on top. Filter by **Who**, **Object**, **Action** and the period (**From**, **To**). Click a row to see its changes, property by property:
+The newest changes are on top. The filter button (top right) shows the filters in the table header: **Who**, **Action**, **Object**, and the period under **When** (From, To, or Last hour / 24 hours / 7 days / 30 days); the button is colored while something is filtered, turning it off clears the filters. Click a row to see its changes, property by property:
 
 | Property | Before | After |
 |---|---|---|
