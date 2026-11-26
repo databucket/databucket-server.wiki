@@ -3,6 +3,8 @@
 
 Since 3.22.0 **Settings → Activity** shows who changed what in the project, and when: every bucket, class, view, task, job, team... created, changed or deleted, with the values before and after. It also shows the sign-ins to the project, the task runs and the bulk operations on data. The whole Databucket (all projects and the users) is in [Management → Audit log](https://github.com/databucket/databucket-server/wiki/Audit-log).
 
+![Activity](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/activity.png)
+
 ### The table
 * **When**
 * **Who** - the user; the tooltip shows the role

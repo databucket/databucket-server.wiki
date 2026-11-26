@@ -13,6 +13,8 @@ For example:
 
 Add jobs in **Settings → Jobs**.
 
+![Jobs](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/jobs.png)
+
 ### Job fields
 * **Name** - job name (*)
 * **Description** - explanatory description
