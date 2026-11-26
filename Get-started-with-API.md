@@ -69,13 +69,15 @@ All data endpoints start with `<databucket url>/api/bucket/{bucketName}`, where 
 | POST | `/api/bucket/{bucketName}/generate` | generators | Generates random data rows on the server and inserts them (see [Generating data](#generating-data)) |
 | GET | `/api/bucket/{bucketName}/{ids}` | | Gets data by ids, e.g. `/12` or `/12,13,14` |
 | POST | `/api/bucket/{bucketName}/get` | `rules`, `columns` | Gets data matching the rules |
-| PUT | `/api/bucket/{bucketName}/{ids}` | changes | Modifies data by ids |
-| PUT | `/api/bucket/{bucketName}` | changes and `rules` | Modifies data matching the rules |
+| PATCH | `/api/bucket/{bucketName}/{ids}` | changes | Modifies data by ids |
+| PATCH | `/api/bucket/{bucketName}` | changes and `rules` | Modifies data matching the rules |
 | POST | `/api/bucket/{bucketName}/reserve` | `rules` | Reserves data matching the rules |
 | DELETE | `/api/bucket/{bucketName}/{ids}` | | Deletes data by ids |
 | DELETE | `/api/bucket/{bucketName}` | `rules` | Deletes data matching the rules |
 
 The data body has these optional items: `tagId`, `reserved` and `properties` (any JSON object). When modifying data, `properties` replaces all the properties, and `reserved: true` changes only the rows that are not reserved yet (a row reserved by someone has to be released first). To change only some of them, use `propertiesToSet` (an object of JSON paths and values, e.g. `{"$.address.city": "Paris"}`) and `propertiesToRemove` (a list of JSON paths, e.g. `["$.phone"]`) instead.
+
+Data is modified with **PATCH**. **PUT** on the same paths does the same and still works for older clients and scripts, but it is deprecated: use PATCH.
 
 Modifying and deleting by rules require at least one rule, so that you don't change the whole bucket by accident.
 
