@@ -229,6 +229,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.26.1 | — | No database changes. Replace the JAR file. The data table counts the rows again after a row added or deleted in it; the web application no longer sends the ignored header `Databucket-Api-Version`. |
 | 3.26.2 | — | No database changes. Replace the JAR file. Tables keep a row being added or edited when the validation refuses it or a list of the page arrives meanwhile. |
 | 3.26.3 | — | No database changes. Replace the JAR file. A new database gets the password of `super` from `databucket.super-password` (`DATABUCKET_SUPER_PASSWORD`) or a random one from the startup log instead of `super` ([Database initialization](#database-initialization)). A user who has to change the password gets a token that works only for the change: API scripts signing in as such a user (e.g. a ROBOT whose password was reset) get **403** until the password is changed. Security updates of the frontend libraries. |
+| 3.26.4 | — | No database changes. Replace the JAR file. The single sign-on registration window shows the email text above the user name and keeps Back at the bottom; changes made without a signed-in user (sign-up, registration, forgotten password) are recorded as `system` instead of `anonymousUser`; the Info dialog lists what Databucket is built with. |
 
 A new, empty database doesn't need any scripts.
 
