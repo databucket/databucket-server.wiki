@@ -46,7 +46,7 @@ Response:
 * When the user is assigned to **one project**, you can omit `projectId`; the user is signed in to that project.
 * When the user is assigned to **several projects** and `projectId` is omitted, the response contains no token, only the list of the user's `projects`. Sign in again with one of their ids.
 * Wrong user name or password, or a disabled user: **401**. Expired user, disabled or expired project, or a project the user is not assigned to: **403**. The reason is in the `message` field.
-* When the user has to change the password, the response contains `"changePassword": true` instead of a project. Sign in to the web application once and change the password.
+* When the user has to change the password, the response contains `"changePassword": true` instead of a project. Sign in to the web application once and change the password. The token of such a response works only for the password change (`POST /api/users/password/change` with `username`, `password` and `newPassword`) and only for 15 minutes; any other request with it gets **403**.
 
 ### Call the API
 Send the token in the `Authorization` header of every request:

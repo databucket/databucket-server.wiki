@@ -36,6 +36,12 @@ spring:
 
 **Optional settings**
 
+* **Password of the user `super`** (since 3.26.3) - the password of the default SUPER account that Databucket creates on the first start, on an empty database (see [Database initialization](#database-initialization)). Without it, Databucket generates a random password and writes it once to the startup log. Set it before the first start; later it does nothing, the account already exists.
+```yaml
+databucket:
+  super-password: <your own password>   # or the environment variable DATABUCKET_SUPER_PASSWORD
+```
+
 * **Emails** (registration confirmation, account activation, forgot password links, temporary passwords and requests for access to buckets from [Overview](https://github.com/databucket/databucket-server/wiki/Overview)) are sent through the SMTP server configured in `spring.mail`:
 ```yaml
 spring:
@@ -115,12 +121,13 @@ services:
       SPRING_DATASOURCE_USERNAME: databucket
       SPRING_DATASOURCE_PASSWORD: change-me
       JWT_SECRET: <your own random text of at least 32 characters, e.g. from: openssl rand -base64 48 - required>
+      DATABUCKET_SUPER_PASSWORD: <the password of the user super, optional - random and in the log without it>
 
 volumes:
   pgdata:
 ```
 
-`docker compose up`, open `http://localhost:8080` and sign in as `super` / `super` - change this password right away. To upgrade, pull the new tag and start it on the same database (see [Upgrading](#upgrading)).
+`docker compose up`, open `http://localhost:8080` and sign in as `super` with the password from `DATABUCKET_SUPER_PASSWORD`, or without it with the password from the log (`docker compose logs databucket`) - Databucket then asks you to change it. To upgrade, pull the new tag and start it on the same database (see [Upgrading](#upgrading)).
 
 The [docker compose of the repository](https://github.com/databucket/databucket-server/tree/master/docker) is a complete setup for trying Databucket on your machine - with single sign-on (Keycloak), a mail catcher and the MCP server - built from the sources; its `JWT_SECRET` is public, so don't use it for a real installation.
 
@@ -142,11 +149,22 @@ Run Databucket in **UTC**: `java -Duser.timezone=UTC -Dspring.profiles.active=pr
 The [Docker image](#docker) runs in UTC unless the container sets another time zone (e.g. the `TZ` environment variable). Choose the time zone before the first start: changing it later shifts the dates already stored.
 
 ## Database initialization
-The database is initialized during the first Databucket startup. In this process, the application creates the required tables and a default user account with the **SUPER** role. Use this account to create your personal account. After that, disable the default user. Don't delete it: Databucket would create it again with the default password on the next startup.
+The database is initialized during the first Databucket startup. In this process, the application creates the required tables and a default user account **super** with the **SUPER** role. Use this account to create your personal account. After that, disable the default user. Don't delete it: Databucket would create it again on the next startup.
 
-Default user credentials:
-- User name: **super**
-- User password: **super**
+The password of `super` (since 3.26.3; before, it was always `super`):
+- **Set in the configuration** - `databucket.super-password` (environment variable `DATABUCKET_SUPER_PASSWORD`): `super` signs in with it, no change asked.
+- **Not set** - Databucket generates a random password and writes it once to the startup log:
+```
+********************************************************************************
+  Created the user 'super' with the password: 7kQm...
+  Sign in and change it now (or set databucket.super-password before the first start).
+********************************************************************************
+```
+  Sign in with it and change it right away: Databucket asks for a new password at the first sign-in.
+
+Until the password is changed, the sign-in gives a token that works only for the password change (15 minutes); the API refuses every other request with it (**403**).
+
+Installations created before 3.26.3 keep their `super` account as it is: if its password is still `super`, change it.
 
 ## Upgrading
 1. Back up the database.
@@ -210,6 +228,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.26.0 | — | No database changes. Replace the JAR file. Data rows are changed with PATCH ([Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API)); PUT still works (deprecated), so scripts need no change. |
 | 3.26.1 | — | No database changes. Replace the JAR file. The data table counts the rows again after a row added or deleted in it; the web application no longer sends the ignored header `Databucket-Api-Version`. |
 | 3.26.2 | — | No database changes. Replace the JAR file. Tables keep a row being added or edited when the validation refuses it or a list of the page arrives meanwhile. |
+| 3.26.3 | — | No database changes. Replace the JAR file. A new database gets the password of `super` from `databucket.super-password` (`DATABUCKET_SUPER_PASSWORD`) or a random one from the startup log instead of `super` ([Database initialization](#database-initialization)). A user who has to change the password gets a token that works only for the change: API scripts signing in as such a user (e.g. a ROBOT whose password was reset) get **403** until the password is changed. Security updates of the frontend libraries. |
 
 A new, empty database doesn't need any scripts.
 
