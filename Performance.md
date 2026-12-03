@@ -54,7 +54,7 @@ Description: [capacity](https://github.com/databucket/databucket-performance-tes
 
 ### For your load test
 * **Index the properties your rules search by** - up to 5 per bucket, in the settings of the bucket (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets#indexed-properties)). On a big bucket this makes the biggest difference.
-* **Don't count when you don't need the number**: `count=false` for `/reserve` and for `/get` (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#data-endpoints)). The [clients](https://github.com/databucket/databucket-server/wiki/Clients) don't count when they reserve one record or read a list.
+* **Don't count when you don't need the number**: since 3.27.0 `/reserve` and `/get` count only with `count=true` (before: `count=false` to skip counting) (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#data-endpoints)). The [clients](https://github.com/databucket/databucket-server/wiki/Clients) don't count when they reserve one record or read a list.
 * **Keep `sort=id`** (the default) unless the test needs randomly chosen records.
 * **Without pauses, about 50 parallel users** per Databucket server like this one is the most that pays off; with realistic pauses, hundreds.
 * Databucket handles at most 30 requests at the same time by default (the setting `databucket.max-concurrent-requests`, or the environment variable `DATABUCKET_MAX_CONCURRENT_REQUESTS`; it is also the number of database connections); a bigger server may take more. Not measured.
