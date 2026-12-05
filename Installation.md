@@ -148,6 +148,59 @@ Run Databucket in **UTC**: `java -Duser.timezone=UTC -Dspring.profiles.active=pr
 
 The [Docker image](#docker) runs in UTC unless the container sets another time zone (e.g. the `TZ` environment variable). Choose the time zone before the first start: changing it later shifts the dates already stored.
 
+### Additional JDBC drivers
+Databucket contains the PostgreSQL driver. Another JDBC driver - e.g. the [AWS Advanced JDBC Wrapper](https://github.com/awslabs/aws-advanced-jdbc-wrapper) for AWS RDS with IAM authentication - is added as jars in a directory given in `LOADER_PATH` (since 3.28.0; before, `java -jar` ignored jars outside the Databucket jar):
+```
+LOADER_PATH=/opt/databucket/drivers java -Dspring.profiles.active=prd -jar databucket-server-<version>.jar
+```
+`LOADER_PATH` accepts several directories or jars separated by commas. The [Docker image](#docker) already sets `LOADER_PATH=/app/drivers` (empty), so mount the jars there or copy them in your own image.
+
+Put only what the driver needs and **no libraries Databucket already has**: the jars of `LOADER_PATH` come first, so e.g. another `postgresql` or `slf4j-api` would replace Databucket's own (`slf4j-api` 1.7 turns off part of the logging).
+
+**Example: AWS RDS with IAM authentication.** A `pom.xml` listing the jars - the wrapper and, for the `iam` plugin, the AWS SDK (`sts`: IAM roles for service accounts on EKS):
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>local</groupId>
+    <artifactId>databucket-drivers</artifactId>
+    <version>1</version>
+    <dependencies>
+        <dependency>
+            <groupId>software.amazon.jdbc</groupId>
+            <artifactId>aws-advanced-jdbc-wrapper</artifactId>
+            <version>4.7.0</version>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>rds</artifactId>
+            <version>2.59.1</version>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>sts</artifactId>
+            <version>2.59.1</version>
+        </dependency>
+    </dependencies>
+</project>
+```
+and a `Dockerfile` next to it:
+```dockerfile
+FROM maven:3.9-eclipse-temurin-17 AS drivers
+COPY pom.xml .
+# slf4j-api: Databucket has its own (2.x)
+RUN mvn -q dependency:copy-dependencies -DoutputDirectory=/drivers -DexcludeArtifactIds=slf4j-api
+
+FROM databucket/databucket-server:<version>
+COPY --from=drivers /drivers/ /app/drivers/
+```
+Configuration of the container:
+```
+SPRING_DATASOURCE_DRIVER_CLASS_NAME: software.amazon.jdbc.Driver
+SPRING_DATASOURCE_URL: jdbc:aws-wrapper:postgresql://<rds-endpoint>:5432/<database>?wrapperPlugins=iam
+SPRING_DATASOURCE_USERNAME: <database user with the rds_iam role>
+```
+No password: the wrapper uses a short-lived IAM token (created and cached by it) from the AWS credentials of the pod (IAM role for the service account or EKS Pod Identity, or `AWS_*` environment variables). The region comes from the endpoint, or set `iamRegion=<region>` in the URL.
+
 ## Database initialization
 The database is initialized during the first Databucket startup. In this process, the application creates the required tables and a default user account **super** with the **SUPER** role. Use this account to create your personal account. After that, disable the default user. Don't delete it: Databucket would create it again on the next startup.
 
@@ -229,6 +282,7 @@ Each script runs in one transaction and can be run more than once.
 | 3.26.1 | — | No database changes. Replace the JAR file. The data table counts the rows again after a row added or deleted in it; the web application no longer sends the ignored header `Databucket-Api-Version`. |
 | 3.26.2 | — | No database changes. Replace the JAR file. Tables keep a row being added or edited when the validation refuses it or a list of the page arrives meanwhile. |
 | 3.26.3 | — | No database changes. Replace the JAR file. A new database gets the password of `super` from `databucket.super-password` (`DATABUCKET_SUPER_PASSWORD`) or a random one from the startup log instead of `super` ([Database initialization](#database-initialization)). A user who has to change the password gets a token that works only for the change: API scripts signing in as such a user (e.g. a ROBOT whose password was reset) get **403** until the password is changed. Security updates of the frontend libraries. |
+| 3.28.0 | — | No database changes. Replace the JAR file. Extra JDBC drivers (e.g. the AWS Advanced JDBC Wrapper for RDS with IAM) are loaded from `LOADER_PATH` - see [Additional JDBC drivers](#additional-jdbc-drivers); the Docker image reads `/app/drivers`. The jar starts with `PropertiesLauncher`: without `LOADER_PATH` it loads the same as before. |
 | 3.27.2 | — | No database changes. Replace the JAR file. The web application works again under a context path other than `/` (`server.servlet.context-path`, e.g. `/test`); before, the page stayed blank (since 3.6.0). |
 | 3.27.1 | — | No database changes. Replace the JAR file. Starts also when your own configuration replaces the default `application.yaml` (no more "beans … form a cycle" error); to override only some settings prefer `spring.config.additional-location`. DOMPurify 3.4.18. |
 | 3.27.0 | — | No database changes. Replace the JAR file. **API change**: `/get` and `/reserve` no longer count the matching rows by default - add `count=true` where you read `total`, `totalPages` or `available` (`limit=0` still counts). The web application and the MCP tools are not affected; clients 2.4.1 send the option explicitly. |
