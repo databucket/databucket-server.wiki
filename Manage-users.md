@@ -1,7 +1,7 @@
 # User management
 ### Required user role: SUPER
 
-Here, you create and modify user accounts, assign their roles and projects, and reset their passwords. You can't change a user name, and you can't delete a user: disable the account instead.
+Here, you create and modify user accounts, assign their roles and projects, reset their passwords and delete accounts. You can't change a user name.
 
 ![Users](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/management/users.PNG)
 
@@ -28,6 +28,19 @@ Every change of a user (description, role, projects, teams, password) is in the 
 The **Reset Password** action generates a new random password for the user. Type the user name to confirm, then copy the new password and pass it to the user securely. The user has to change it at the next sign-in.
 
 Users with an email address can also reset their password themselves with the **Forgot your password?** link on the login page.
+
+### Delete a user
+Since 3.29.0 the **Delete** action deletes a user account. Type the user name to confirm. Databucket keeps the user names in `created_by`, `modified_by` and `reserved_by` of the data, in the [data history](https://github.com/databucket/databucket-server/wiki/Data-history) and in the [audit log](https://github.com/databucket/databucket-server/wiki/Audit-log), so a deleted account is not removed from the database:
+* it can't sign in any more, and the tokens it already has stop working,
+* it disappears from the users lists and loses its projects, teams and the assignments to buckets, views and groups,
+* its email is cleared, so the address can be used for a new account,
+* its name stays taken: the history and the audit log still point to the right person.
+
+You can't delete your own account, nor a user that [jobs](https://github.com/databucket/databucket-server/wiki/Jobs) run as: the message lists the jobs; save them as another user or delete them first. Rows reserved by the deleted user stay reserved; an admin can release them.
+
+API: `DELETE /api/manage/users/{id}` (SUPER).
+
+To block an account for a while instead, disable it (**Enabled**) or set an **Expiration date**.
 
 ### Users who sign up themselves
 When self-registration is used, the new account gets the **MEMBER** role and stays disabled until the user confirms their email address with the link sent to them. A SUPER user still has to assign the user to projects.
