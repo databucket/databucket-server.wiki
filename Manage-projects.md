@@ -47,6 +47,10 @@ View - all -: refers to a missing columns 999
 ```
 The import runs in one transaction: when it fails, the project stays empty.
 
+The import runs on the server in the background and the dialog waits for its result: a large dataset (e.g. DEMO with its history) can take a minute, also behind a proxy that would stop waiting for an answer. Only one import into a project runs at a time.
+
+Over the API (SUPER), `POST /api/manage/projects/{id}/datasets/{datasetId}` (a built-in or server dataset) and `POST /api/manage/projects/{id}/dataset` (a file as the JSON body) answer when the import is done. With `?background=true` they answer `202` at once with the import's `id`; `GET /api/manage/projects/{id}/dataset-imports/{importId}` gives its `state`: `RUNNING`, `DONE` (with `rows`) or `FAILED` (with `message`).
+
 ### Exporting a project
 **Export dataset** downloads the project as `<project name>.json` in the same format. Objects deleted before are not exported, and references to them are removed, so the file can always be imported again. You can put the file into the server's datasets folder, keep it on your disk, or edit it, e.g. to change the description.
 
