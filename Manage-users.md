@@ -42,6 +42,15 @@ API: `DELETE /api/manage/users/{id}` (SUPER).
 
 To block an account for a while instead, disable it (**Enabled**) or set an **Expiration date**.
 
+### Restore a deleted user
+Since 3.29.3 a deleted user can be brought back, e.g. after a deletion by mistake or when a person returns. Add a user with the name of the deleted one (**+**, fill in the row, **Save**): Databucket asks whether to restore that user. **Restore** brings back the same account with the values you entered (email, description, role, projects, enabled, expiration), so the data history, the audit log and `created_by`, `modified_by` and `reserved_by` point to it again. **Cancel** keeps the row open to choose another name.
+* The password is not restored: set a new one with **Reset password**, as for a new user.
+* Tokens issued before the deletion stay invalid: the user signs in again.
+* Teams and the assignments to buckets, views and groups are not restored; assign them again.
+* The email must not be used by another account.
+
+The audit log records it as **RESTORE**. API: `POST /api/manage/users?restore=true` with the same body as creating a user (SUPER); without the parameter the name of a deleted user is refused with `406` and `"deletedUser": true`.
+
 ### Users who sign up themselves
 When self-registration is used, the new account gets the **MEMBER** role and stays disabled until the user confirms their email address with the link sent to them. A SUPER user still has to assign the user to projects.
 
