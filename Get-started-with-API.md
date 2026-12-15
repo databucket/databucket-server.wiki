@@ -77,6 +77,8 @@ All data endpoints start with `<databucket url>/api/bucket/{bucketName}`, where 
 
 The data body has these optional items: `tagId`, `reserved` and `properties` (any JSON object). When modifying data, `properties` replaces all the properties, and `reserved: true` changes only the rows that are not reserved yet (a row reserved by someone has to be released first). To change only some of them, use `propertiesToSet` (an object of JSON paths and values, e.g. `{"$.address.city": "Paris"}`) and `propertiesToRemove` (a list of JSON paths, e.g. `["$.phone"]`) instead.
 
+With `"skipReservedByOthers": true` (since 3.30.2) modifying leaves the rows reserved by someone else unchanged: only free rows and rows reserved by you are changed. The number in the response tells how many were modified.
+
 Data is modified with **PATCH**. **PUT** on the same paths does the same and still works for older clients and scripts, but it is deprecated: use PATCH.
 
 Modifying and deleting by rules require at least one rule, so that you don't change the whole bucket by accident.

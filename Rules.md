@@ -96,6 +96,9 @@ The above rules are interpreted as:
 not ($.status == "blocked" or $.status == "deleted")
 ```
 
+### Ignoring case
+`like` and `!like` distinguish upper and lower case. `ilike` and `!ilike` (since 3.30.2) take the same patterns and ignore it: `["$.name", "ilike", "john%"]` finds *John* and *JOHN* too.
+
 ### The current user
 The `@currentUser` value is replaced with the name of the user who sends the request. For example, the following rule selects data reserved by the current user:
 ```json

@@ -22,6 +22,8 @@ In the rich filter you can define almost any filter you want. Build its rules fr
 
 You can also load a predefined filter (see [Filters](https://github.com/databucket/databucket-server/wiki/Filters)) and adjust it.
 
+Your own rich filter replaces the filter of the view. **Reset to view's filter** (since 3.30.2) forgets it and brings back the filter of the view.
+
 ### Relative dates
 Since 3.24.0 a date in a rule can be relative to now instead of a fixed day: click the clock icon next to the date picker and write e.g. `@now-2h`. The rule then means *modified more than 2 hours ago* every time the filter is used, also in a saved filter, a task or a [job](https://github.com/databucket/databucket-server/wiki/Jobs).
 
