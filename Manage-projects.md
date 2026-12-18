@@ -12,7 +12,7 @@ To work with Databucket, you first have to create a project. Projects are isolat
 * **Description** - explanatory description
 * **Public** - new users can ask for access to the project while registering (the sign-up, or [SSO self-registration](https://github.com/databucket/databucket-server/wiki/Single-sign-on#self-registration)); the name and description of a public project are shown on the registration form to anyone. The SUPER users get the request by email.
 * **Expiration date** - end date of the project's activity; after it users can't sign in to the project
-* **Users** - number of users assigned to the project; edit the row to select the users
+* **Users** - the users assigned to the project: the **Users** tab
 * **Created at** - creation date and time
 * **Created by** - creator name
 * **Modified at** - last modification date and time (*)
@@ -20,7 +20,8 @@ To work with Databucket, you first have to create a project. Projects are isolat
 
 (*) Displayed in the projects selection list.
 
-### Row actions
+### Actions
+The actions of the chosen project are next to its name, and in the menu of the right mouse button on the list (see [Settings and Management pages](https://github.com/databucket/databucket-server/wiki/Navigation#settings-and-management-pages)):
 * **Edit** - change the project's fields and users
 * **Import / Export dataset** (⇅) - a menu with **Import dataset…**, to fill an empty project with a dataset (see below; greyed out when the project isn't empty), and **Export dataset**, to download the project's content as a dataset file (greyed out for an empty project)
 * **Clear project** - remove all the content of the project: buckets with their data and history, views, columns, filters, classes, enums, tags, groups, teams, tasks, jobs and icons. The project and its users stay. The dialog shows what the project holds and asks you to type the project's name to confirm. This can't be undone.

@@ -1,7 +1,7 @@
 # Defining tasks in the project
 ### Required user role: ADMIN
 
-Creating tasks is optional. With tasks, you can easily modify or remove multiple data rows, or clear their history. Use the **Duplicate** action to create a new task from an existing one. Users run tasks from the data view (see [Tasks execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)). Since 3.21.0 a task can also run by itself on a schedule or with other tasks by a keyword (see [Jobs](https://github.com/databucket/databucket-server/wiki/Jobs)), and from the API or an AI agent (see [Running a task](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#running-a-task)).
+Creating tasks is optional. With tasks, you can easily modify or remove multiple data rows, or clear their history. Use **Duplicate** (over the list, next to **Add**) to create a new task from the chosen one. Users run tasks from the data view (see [Tasks execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)). Since 3.21.0 a task can also run by itself on a schedule or with other tasks by a keyword (see [Jobs](https://github.com/databucket/databucket-server/wiki/Jobs)), and from the API or an AI agent (see [Running a task](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#running-a-task)).
 
 ![Tasks](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/tasks.PNG)
 
@@ -10,9 +10,9 @@ Creating tasks is optional. With tasks, you can easily modify or remove multiple
 * **Description** - explanatory description
 * **Class support** - class name (links properties in the task action definition)
 * **Filter** - filter definition (the task action is executed on the filtered data)
-* **Show in buckets** - number of buckets for which the task is available
-* **Show by classes** - number of classes for which the task is available
-* **Action** - the action configuration (modify, remove, clear history or reserve)
+* **Buckets** - the buckets in which the task is available (a tab)
+* **Classes** - the classes in whose buckets the task is available (a tab)
+* **Action** - the action configuration (modify, remove, clear history or reserve), a tab
 * **Modified by** - last modifier
 * **Modified at** - last modification date and time
 
@@ -20,9 +20,9 @@ Creating tasks is optional. With tasks, you can easily modify or remove multiple
 
 ### Action - configuration
 
-There are two tabs in the **Action** dialog:
-* **Action** - remove data, modify data or clear history
-* **Properties** - properties predefined in the class (selected in the **Class support** column) or added here
+The action is set in two tabs of the task:
+* **Action** - remove data, modify data, clear history or reserve
+* **Properties** - properties predefined in the class (selected in **Class support**) or added here
 
 The **Remove data** and **Clear history** actions don't need any additional configuration. **Clear history** removes the history of changes of the filtered data.
 
@@ -33,7 +33,7 @@ For the **Modify data** action you can configure:
 
 ![Task action](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/task-config-action.png)
 
-The list of properties is filled with the properties defined in the class. You can also add more properties directly in this tab.
+The list of properties is filled with the properties defined in the class. You can also add more properties directly in the **Properties** tab.
 
 ![Task properties](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/task-config-properties.png)
 

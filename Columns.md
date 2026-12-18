@@ -1,7 +1,7 @@
 # Defining columns in the project
 ### Required user role: ADMIN
 
-Definitions of columns are required to create views. Use the **Duplicate** action to create a new definition from an existing one.
+Definitions of columns are required to create views. Use **Duplicate** (over the list, next to **Add**) to create a new definition from the chosen one.
 
 ![Columns](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/columns.PNG)
 

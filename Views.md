@@ -1,7 +1,7 @@
 # Defining views in the project
 ### Required user role: ADMIN
 
-You need to define views to see bucket data. Use the **Duplicate** action to create a new view from an existing one.
+You need to define views to see bucket data. Use **Duplicate** (over the list, next to **Add**) to create a new view from the chosen one.
 
 ![Views](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/views.PNG)
 

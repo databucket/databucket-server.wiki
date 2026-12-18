@@ -10,7 +10,7 @@ Custom icons can be used for:
 ### Adding icons
 1. Open **Settings → Icons**.
 2. Click **Load from file** and select one or more SVG files.
-3. Each file becomes an icon named after the file (without `.svg`). You can rename it later by editing the row.
+3. Each file becomes an icon named after the file (without `.svg`). You can rename it later: **Edit** the icon and change its name.
 
 When some files can't be added, a message lists them with the reason, e.g. `logo.svg: It isn't an SVG file`.
 

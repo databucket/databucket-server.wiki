@@ -13,7 +13,7 @@ Here, you create and modify user accounts, assign their roles and projects, rese
 * **Email** - [unique] email address, used for the password reset and for [Single sign-on](https://github.com/databucket/databucket-server/wiki/Single-sign-on); emails are compared case-insensitively
 * **Description** - explanatory description
 * **Role** - the user's role, one of SUPER, ADMIN, MEMBER, ROBOT, AGENT; a higher role includes the lower ones, see [User roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions) (*)
-* **Projects** - number of projects the user is assigned to; edit the row to select the projects
+* **Projects** - the projects the user is assigned to: the **Projects** tab
 * **Expiration date** - end date of the user's access; after it the user can't sign in
 * **Created at** - creation date and time
 * **Created by** - creator name
@@ -25,7 +25,7 @@ Here, you create and modify user accounts, assign their roles and projects, rese
 Every change of a user (description, role, projects, teams, password) is in the [audit log](https://github.com/databucket/databucket-server/wiki/Audit-log), with who made it.
 
 ### Reset password
-The **Reset Password** action generates a new random password for the user. Type the user name to confirm, then copy the new password and pass it to the user securely. The user has to change it at the next sign-in.
+The **Reset password** action of the chosen user generates a new random password. Type the user name to confirm, then copy the new password and pass it to the user securely. With **Force password change at next sign-in** (a choice since 4.0.0; on by default, off for ROBOT and AGENT users, who use only the API) the user has to set an own password at the next sign-in.
 
 Users with an email address can also reset their password themselves with the **Forgot your password?** link on the login page.
 
@@ -43,7 +43,7 @@ API: `DELETE /api/manage/users/{id}` (SUPER).
 To block an account for a while instead, disable it (**Enabled**) or set an **Expiration date**.
 
 ### Restore a deleted user
-Since 3.29.3 a deleted user can be brought back, e.g. after a deletion by mistake or when a person returns. Add a user with the name of the deleted one (**+**, fill in the row, **Save**): Databucket asks whether to restore that user. **Restore** brings back the same account with the values you entered (email, description, role, projects, enabled, expiration), so the data history, the audit log and `created_by`, `modified_by` and `reserved_by` point to it again. **Cancel** keeps the row open to choose another name.
+Since 3.29.3 a deleted user can be brought back, e.g. after a deletion by mistake or when a person returns. Add a user with the name of the deleted one (**Add**, fill in the details, **Save**): Databucket asks whether to restore that user. **Restore** brings back the same account with the values you entered (email, description, role, projects, enabled, expiration), so the data history, the audit log and `created_by`, `modified_by` and `reserved_by` point to it again. **Cancel** keeps the new user open to choose another name.
 * The password is not restored: set a new one with **Reset password**, as for a new user.
 * Tokens issued before the deletion stay invalid: the user signs in again.
 * Teams and the assignments to buckets, views and groups are not restored; assign them again.

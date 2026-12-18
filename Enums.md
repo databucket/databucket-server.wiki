@@ -25,10 +25,10 @@ An enum can't be removed while it is used by other items (columns, filters or ta
 * **Icon** - icon that the user sees: a built-in icon or a custom SVG icon (see [Icons](https://github.com/databucket/databucket-server/wiki/Icons))
 
 ### Order of the items
-The items are shown in their own order - also in the list for choosing a value when editing data. The items window (**Define items**) shows all the items in one list; to change the order:
+The items are shown in their own order - also in the list for choosing a value when editing data. The **Items** tab of the enum shows all the items in one list; to change the order, **Edit** the enum and:
 * drag an item onto another row - a line shows where it lands
 * **Sort items** (the button with two chevrons in the toolbar) - sorts all the items by **Value** or **Text**, **A → Z** or **Z → A**, in natural order (`item2` before `item10`, upper and lower case equal)
 
-The new order is saved when you save the enum (✓ in its row). Clicking a column header doesn't sort the items.
+The new order is saved with the enum (**Save**). Clicking a column header doesn't sort the items.
 
 Rows are dragged the same way in the other lists with an order of their own: columns, class properties, properties of filters and tasks, task actions. (Up to 3.16.0 there were also Move up / Move down arrows; Sort items and dragging since 3.16.0.)

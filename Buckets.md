@@ -35,9 +35,9 @@ In a bucket with many rows (hundreds of thousands and more) a rule on a property
 A bucket can have **at most 5** indexed properties. Index the properties that tests and robots search by most often.
 
 ### Setting the indexes
-In **Settings → Buckets**, edit the bucket and click the number in the **Indexed properties** column. The dialog has two tabs:
+In **Settings → Buckets**, choose the bucket, open its **Indexes** tab and click **Edit**. The tab has two parts:
 * **Indexes** - the indexed properties. Add a row and choose the property by its name; its path and type are set from the property.
-* **Properties** - the properties to choose from: those of the class of the bucket and your own ones (title, path, type). Add a property here when the bucket has no class or the class doesn't describe it.
+* **Properties to choose from** - those of the class of the bucket and your own ones (title, path, type). Add a property here when the bucket has no class or the class doesn't describe it.
 
 Saving the bucket builds the new indexes and removes the dropped ones. On a big bucket this takes a while (about 2 s for 3 indexes on 1 million rows); a progress bar is shown until it's done. The indexes are built without locking the data, so tests can keep working with the bucket meanwhile.
 
@@ -53,7 +53,7 @@ The value in the rule has to be of the same kind as the index: a number for a `n
 
 An index on a Boolean property doesn't help: rules compare it with `true`/`false`, not with a text, and two values split the rows into two big halves anyway.
 
-If the type of a property is changed later, its index is highlighted in the dialog with a warning. Edit the row and save it to set the type from the property again.
+If the type of a property is changed later, its index is highlighted in the **Indexes** tab with a warning. Edit the index and save the bucket to set the type from the property again.
 
 ### `like` and the index
 A `text` index helps `like` only when the pattern has a **fixed beginning**:

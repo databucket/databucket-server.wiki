@@ -9,7 +9,7 @@ User accounts, their roles and their projects are managed by a SUPER user on the
 * **State** - icon showing whether the user is active, disabled or expired
 * **Name** - user name
 * **Roles** - user roles (read-only, see [User roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions))
-* **Teams** - number of teams the user is assigned to; edit the row to select the teams
+* **Teams** - the teams the user is assigned to: the **Teams** tab
 * **Created by** - creator name
 * **Created at** - creation date and time
 * **Modified by** - last modifier

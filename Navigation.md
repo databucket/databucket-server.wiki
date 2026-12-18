@@ -31,7 +31,7 @@ The toolbar of the table holds, from the left: the search field, **Refresh**, th
 
 **Remembered state** - the table keeps its search text, sort, column filters, page and rich filter for each bucket while you work: when you switch buckets, open the settings and come back, or reload the page. It is cleared when you close the browser tab, sign out or select another view. The number of rows per page is kept permanently for each bucket.
 
-The tables in the project settings and in management remember their search, sort, filters and page in the same way, and their number of rows per page.
+The pages of the project settings and of management remember the chosen item, its tab and the search of the list until you close the browser tab.
 
 ### Selected rows
 Select rows with the checkboxes in the first column (the checkbox in the header selects the whole page); the checkboxes are shown when the view has the feature **Selection** (see [Views](https://github.com/databucket/databucket-server/wiki/Views)). The toolbar then shows how many rows are selected and the actions on them:
@@ -41,3 +41,12 @@ Select rows with the checkboxes in the first column (the checkbox in the header 
 * **Delete** - deletes the selected rows after a confirmation (with the **Removal** feature).
 
 The selection is of the current page. To change all rows matching some rules, use a task (see [Task execution](https://github.com/databucket/databucket-server/wiki/Tasks-execution)).
+
+## Settings and Management pages
+Since 4.0.0 every page of **Settings** (except **Activity**) and **Management → Projects** and **Users** has the same layout: the list of the names on the left and the chosen item on the right, in tabs.
+
+* **Details** - the fields of the item. The other tabs hold its lists (e.g. the **Items** of an enum, the **Properties** of a class) and what is linked to it (e.g. the **Users** of a team, the **Buckets** of a group), with their number in the tab.
+* **Add** (**+** over the list) starts a new item; **Duplicate** next to it (columns, filters, tasks, views) starts a copy of the chosen one. **Refresh** reads the list again.
+* **Edit**, **Delete** and the other actions of the chosen item are next to its name; right-click a name in the list for the same actions in a menu.
+* An item is edited as a whole: **Edit** makes all its tabs editable, and one **Save** saves the changes of every tab (**Cancel** drops them). While a row of a list in a tab is being edited, **Save** is off: save or cancel the row first. Leaving unsaved changes, for another item or page, asks first.
+* The question mark next to the title of the page says what its items are for.
