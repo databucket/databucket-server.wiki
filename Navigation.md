@@ -19,7 +19,11 @@ The toolbar of the table holds, from the left: the search field, **Refresh**, th
 
 **Columns** - the columns button lists the columns of the view; uncheck a column to hide it. Drag a column header to move the column. Databucket remembers the order and visibility of the columns for each bucket and view, also after you sign in again on the same browser. **Reset columns** at the bottom of the columns menu restores the columns as defined in the view.
 
-**Row actions** - the icons at the start of each row, after its checkbox: details, history (in buckets that collect history), duplicate, edit and delete, as enabled on the view. With the view feature **Compact row actions** they are under one button (⋮).
+**Row actions** - click a row, and its actions show in the toolbar next to the view selector; right-click a row for the same actions in a menu: **Data details**, **Data history** (in buckets that collect history), **Duplicate data**, **Reserve** / **Release** and **Delete**, as enabled on the view.
+
+**Editing** - with the view feature **Modifying**, double-click a cell (or press Enter) and change its value in place. The changes stay in the browser until **Save** (or Ctrl+S); leaving them for another bucket, view or page asks first. A row reserved by another user is locked: its lock icon or a double click asks **Edit anyway?** before it can be changed.
+
+**Bucket info** - the info button of the toolbar shows the bucket, its tags with their ids and the properties of its class.
 
 **Copying a value** - double-click a cell to select its whole value, then copy it (Ctrl+C).
 
