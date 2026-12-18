@@ -8,7 +8,7 @@ Definitions of columns are required to create views. Use **Duplicate** (over the
 ### Columns fields: 
 * **Name** - columns name (*)
 * **Description** - explanatory description (*)
-* **Class support** - class name (links columns in the view definition with the same class name)
+* **Class** - class name (links columns in the view definition with the same class name)
 * **Columns** - number of defined column items
 * **Created by** - creator name
 * **Created at** - creation date and time

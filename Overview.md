@@ -11,14 +11,14 @@
 * **Last change** - when a row of the bucket was last created or changed.
 * **Data history** - for a bucket that collects history: the number of history entries (each version of a row is an entry), the size on disk and the history limit, e.g. *500 entries · 416 kB · keep 10*; **off** when the bucket collects no history. ⚠ marks a large history: over 500 MB, or over 5 times the size of the data.
 
-Users with the **ADMIN** role can **clear the whole history** of a bucket (the icon at the end of the row). The data stay; the space is freed at once. To keep the history small for good, set the history limit of the bucket (**Limit data history**, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets) and [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)).
+Users with the **ADMIN** role can **clear the whole history** of a bucket (the icon at the end of the row). The data stay; the space is freed at once. To keep the history small for good, set the history limit of the bucket (**History limit**, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets) and [Data history](https://github.com/databucket/databucket-server/wiki/Data-history)).
 
 ### Buckets without access
-Buckets with **Visible in Overview** (on by default, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)) are listed also for users without access to their data: the name (greyed, with a lock), the description, **Rows** and **Reserved**. **Ask for access** emails the admins of the project: who asks and for which bucket. Nothing is granted automatically and the request is not stored; each click sends the email again.
+Buckets with **In Overview** (on by default, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)) are listed also for users without access to their data: the name (greyed, with a lock), the description, **Rows** and **Reserved**. **Ask for access** emails the admins of the project: who asks and for which bucket. Nothing is granted automatically and the request is not stored; each click sends the email again.
 
 The button is shown only when the email can reach someone: email is configured (see [Installation](https://github.com/databucket/databucket-server/wiki/Installation)) and at least one enabled admin of the project, other than you, has an email address. Otherwise ask the admins directly.
 
-A bucket with **Visible in Overview** turned off is not listed for users without access. Users with access always see their buckets.
+A bucket with **In Overview** turned off is not listed for users without access. Users with access always see their buckets.
 
 ### Giving access
 An admin who got the email gives the access in **Settings**, as for anyone else. Access to the data needs both the bucket and a view of it, by user, role or team:

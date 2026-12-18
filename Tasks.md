@@ -8,7 +8,7 @@ Creating tasks is optional. With tasks, you can easily modify or remove multiple
 ### Task fields: 
 * **Name** - task name (*)
 * **Description** - explanatory description
-* **Class support** - class name (links properties in the task action definition)
+* **Class** - class name (links properties in the task action definition)
 * **Filter** - filter definition (the task action is executed on the filtered data)
 * **Buckets** - the buckets in which the task is available (a tab)
 * **Classes** - the classes in whose buckets the task is available (a tab)
@@ -22,7 +22,7 @@ Creating tasks is optional. With tasks, you can easily modify or remove multiple
 
 The action is set in two tabs of the task:
 * **Action** - remove data, modify data, clear history or reserve
-* **Properties** - properties predefined in the class (selected in **Class support**) or added here
+* **Properties** - properties predefined in the class (selected in **Class**) or added here
 
 The **Remove data** and **Clear history** actions don't need any additional configuration. **Clear history** removes the history of changes of the filtered data.
 

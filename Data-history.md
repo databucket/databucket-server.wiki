@@ -2,11 +2,11 @@
 ### Required user role: MEMBER
 The **History** feature must be enabled on the view.
 
-To collect data changes, enable the **Collect data history** option on the bucket in the project settings (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)). The history action of the rows shows only in buckets with this option.
+To collect data changes, check **History** in the details of the bucket in the project settings (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)). The history action of the rows (**Data history** in the toolbar after a click on a row, or in the menu of the right mouse button) shows only in buckets with this option.
 
 ![Data history icon](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/show-data-history-dialog.png)
 
-The data history contains every change of a data row. In buckets with **Protect orphaned data** (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)), a user below **ADMIN** sees the history only of the data rows reserved by them, as the data itself.
+The data history contains every change of a data row. In buckets with **Protected** (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)), a user below **ADMIN** sees the history only of the data rows reserved by them, as the data itself.
 
 ![Data history dialog](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/data-history-dialog.png)
 
@@ -20,7 +20,7 @@ The **Clear data history** button removes the history of the data row. To clear 
 The history can be read, searched and cleared through the API, also by **ROBOT** accounts (since 3.14.0) and read and searched by **AGENT** accounts (since 3.15.0), e.g. by automated tests or [AI agents](https://github.com/databucket/databucket-server/wiki/AI-agents) (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#data-history)). The rules about protected data are the same as in the web application.
 
 ### History limit
-Every change of a row adds a history entry with its properties, so the history of busy buckets grows. Set **Limit data history** on the bucket (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)) to keep only the latest entries of each data row: every night the older entries are removed, the entry of the creation of the row always stays. With several instances of Databucket, one of them cleans a bucket at a time.
+Every change of a row adds a history entry with its properties, so the history of busy buckets grows. Set **History limit** on the bucket (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)) to keep only the latest entries of each data row: every night the older entries are removed, the entry of the creation of the row always stays. With several instances of Databucket, one of them cleans a bucket at a time.
 
 The time of the cleanup is set in the configuration file (cron expression, default 2:30 every night):
 ```yaml

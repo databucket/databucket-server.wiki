@@ -8,7 +8,7 @@ Creating filters is optional. Filters are used in views and tasks, and users can
 ### Filter fields: 
 * **Name** - filter name (*)
 * **Description** - explanatory description (*)
-* **Class support** - class name (links the filter in the view or task definition with the same class name)
+* **Class** - class name (links the filter in the view or task definition with the same class name)
 * **Rules** - filter rules
 * **Created by** - creator name
 * **Created at** - creation date and time

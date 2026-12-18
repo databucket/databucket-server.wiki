@@ -4,7 +4,7 @@ The **Reservation** feature must be enabled on the view.
 
 Reserving a data row marks it as yours (you become its **owner**), so that other users and automated tests don't use it at the same time.
 
-Reservation is most useful in buckets with the **Protect orphaned data** option enabled (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)). In such buckets, **MEMBER** users see only the data reserved by them, while users with the **ADMIN** role still see all data. To take another data row, a **MEMBER** reserves it.
+Reservation is most useful in buckets with the **Protected** option enabled (see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)). In such buckets, **MEMBER** users see only the data reserved by them, while users with the **ADMIN** role still see all data. To take another data row, a **MEMBER** reserves it.
 
 ### Reserving free rows
 Open the task execution dialog (the **Task execution** button in the table toolbar) and choose the action **Reserve data**. When the view has reservation but not tasks, the dialog is called **Reservation** and has only this action.
