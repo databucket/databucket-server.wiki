@@ -7,6 +7,40 @@ This wiki is intended for people who use or administer Databucket. It explains e
 
 To install Databucket, start with [Installation](https://github.com/databucket/databucket-server/wiki/Installation). To connect your tests, see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API) and the [clients](https://github.com/databucket/databucket-server/wiki/Clients) for Java, Python and JavaScript.
 
+## See it in action
+
+**Build filters visually**  
+Combine rules on any field, also deep inside nested JSON. Databucket shows the resulting query and how many records match before you apply it. See [Rules](https://github.com/databucket/databucket-server/wiki/Rules).
+
+<picture>
+  <source srcset="https://raw.githubusercontent.com/databucket/databucket-server-wiki-resources/master/resources/animations/rules-dark.webp" media="(prefers-color-scheme: dark)">
+  <img src="https://raw.githubusercontent.com/databucket/databucket-server-wiki-resources/master/resources/animations/rules-light.webp" alt="Animation: two rules are added in the rich filter, then the API request tab shows them as a request" width="800">
+</picture>
+
+**Everything about a record**  
+Open a record to read and edit its JSON, filter it with a JSON path and save a changed value. See [Data details](https://github.com/databucket/databucket-server/wiki/Data-details).
+
+<picture>
+  <source srcset="https://raw.githubusercontent.com/databucket/databucket-server-wiki-resources/master/resources/animations/details-filter-dark.webp" media="(prefers-color-scheme: dark)">
+  <img src="https://raw.githubusercontent.com/databucket/databucket-server-wiki-resources/master/resources/animations/details-filter-light.webp" alt="Animation: a record opened in Data details, filtered by a JSON path, a value changed and saved" width="800">
+</picture>
+
+**See exactly what changed**  
+Compare any two versions of a record side by side. See [Data history](https://github.com/databucket/databucket-server/wiki/Data-history).
+
+<picture>
+  <source srcset="https://raw.githubusercontent.com/databucket/databucket-server-wiki-resources/master/resources/animations/history-dark.webp" media="(prefers-color-scheme: dark)">
+  <img src="https://raw.githubusercontent.com/databucket/databucket-server-wiki-resources/master/resources/animations/history-light.webp" alt="Animation: Data history of a row, two versions compared, a folded part unfolded" width="800">
+</picture>
+
+**Reserve data in a few clicks**  
+Select rows in the table and reserve them with one click. Reserved records belong to one user or test until they are released, the same as through the API. See [Data reservation](https://github.com/databucket/databucket-server/wiki/Data-reservation).
+
+<picture>
+  <source srcset="https://raw.githubusercontent.com/databucket/databucket-server-wiki-resources/master/resources/animations/reserve-rows-dark.webp" media="(prefers-color-scheme: dark)">
+  <img src="https://raw.githubusercontent.com/databucket/databucket-server-wiki-resources/master/resources/animations/reserve-rows-light.webp" alt="Animation: three rows selected in the table and reserved with one click" width="800">
+</picture>
+
 ## Key features
 **Multi-tenant client-server architecture**
 - Easy integration through a REST API (with Swagger documentation).
