@@ -8,11 +8,14 @@ Custom icons can be used for:
 * **enum items** (the **Icon** field, see [Enums](https://github.com/databucket/databucket-server/wiki/Enums)).
 
 ### Adding icons
-1. Open **Settings → Icons**.
-2. Click **Load from file** and select one or more SVG files.
-3. Each file becomes an icon named after the file (without `.svg`). You can rename it later: **Edit** the icon and change its name.
+1. Open **Settings → Icons** and click **Add**.
+2. In **Load**, choose where the picture comes from:
+   * **Material** - one of the built-in Material icons, with a search,
+   * **Shape** - a shape of the library (outlined or filled),
+   * **File** - an SVG file.
+3. Optionally add texts above, in the center of or below the picture (font, size, cut out), give the icon a name and **Save**.
 
-When some files can't be added, a message lists them with the reason, e.g. `logo.svg: It isn't an SVG file`.
+A file that can't be used is refused with the reason, e.g. `It isn't an SVG file`.
 
 **Any size.** An icon can have any size or `viewBox` (e.g. 16×16, 24×24, 512×512): it is scaled to the size of the place it is shown in. SVG files exported from Inkscape or Illustrator and icons from icon sets (Material, Font Awesome, Bootstrap, Lucide…) can be used as they are.
 

@@ -1,7 +1,7 @@
 # Defining groups in the project
 ### Required user role: ADMIN
 
-Creating groups is optional. Groups help organize buckets in the Databucket web application.
+Creating groups is optional. Groups help organize buckets in the Databucket web application. Use **Duplicate** (over the list, next to **Add**) to create a copy of the chosen group: the same short name and buckets, the name followed by `copy`.
 
 When at least one group is defined, buckets that the user can see but that aren't in any of the user's groups are shown in an automatic group **Orphaned** (short name **ORP**). It isn't defined in the settings and disappears when every bucket belongs to a group.
 

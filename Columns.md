@@ -18,10 +18,9 @@ Definitions of columns are required to create views. Use **Duplicate** (over the
 (*) Displayed in the columns selection window.
 
 ### Column item fields: 
-* **Enabled** - data for the column is loaded (checked) or not (unchecked)
 * **Title** - column title (taken from the property title)
-* **Hidden** - data for the column is loaded but not visible
-* **Width** - column width as a percentage of the whole table width (it may not work precisely, but e.g. 1% gives the minimum possible width for the column)
+* **Hidden** - the column is hidden at first; users can show it in the menu **Columns** of the table
+* **Width** - the width the column starts with, in pixels (e.g. `120`); empty: as wide as its content. A width a user sets by dragging takes precedence.
 * **Editable** - when the data in the column can be edited (Always, Never, On add, On update)
 * **Sorting** - if checked, sorting by the column is enabled
 * **Filtering** - if checked, filtering by the column is enabled
