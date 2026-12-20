@@ -1,7 +1,7 @@
 # Defining buckets in the project
 ### Required user role: ADMIN
 
-A bucket is the primary item in Databucket. It stores data and the history of its changes. Use **Duplicate** (over the list, next to **Add**) to create a new bucket with the settings of the chosen one (class, groups, access, history, indexes, icon) but without its data; it is named `<name>-copy`.
+A bucket is the primary item in Databucket. It stores data and the history of its changes. Use **Duplicate** (over the list, next to **Add**) to create a new bucket with the settings of the chosen one (class, groups, access, history, indexes, icon) but without its data; it is named `<name>-copy`. **Open data** (next to the name of the chosen bucket) opens its table in the data.
 
 ![Buckets](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/settings/buckets.PNG)
 
