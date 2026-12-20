@@ -12,7 +12,7 @@ The roles form a hierarchy, **SUPER > ADMIN > MEMBER > ROBOT > AGENT**: each rol
 | **AGENT** | For AI agents (since 3.15.0): the API and the [MCP server](https://github.com/databucket/databucket-server/wiki/AI-agents): reading, creating, modifying and reserving data, reading and searching the data history; sign-in with a client token from the SSO provider. **No deleting data, no clearing the history**, no web application. | - |
 | **ROBOT** | For tests and other automation: also deleting data and clearing the data history through the API and MCP; Swagger. No web application. | AGENT |
 | **MEMBER** | The project data in the web application, incl. the data history | ROBOT, AGENT |
-| **ADMIN** | The project settings: creating project artifacts, assigning users to teams, custom permissions; protected data; the activity of the project (who changed what) | MEMBER, ROBOT, AGENT |
+| **ADMIN** | The project settings: creating project artifacts, assigning users to teams, custom permissions, [API tokens](https://github.com/databucket/databucket-server/wiki/Users#api-tokens) of the users (since 4.3.0); protected data; the activity of the project (who changed what) | MEMBER, ROBOT, AGENT |
 | **SUPER** | The management site: creating projects and user accounts, assigning users to projects; the audit log of everything | ADMIN, MEMBER, ROBOT, AGENT |
 
 Access to buckets, groups and views still depends on the custom permissions below, also for ADMIN and SUPER users.

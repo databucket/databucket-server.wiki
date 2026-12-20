@@ -31,7 +31,11 @@ Create a dedicated user for the agent (see [Manage users](https://github.com/dat
 See [Roles & permissions](https://github.com/databucket/databucket-server/wiki/User-roles-&-permissions). Like ROBOT, an AGENT user can't use the web application.
 
 ### Get a token
-The agent sends the same token as any API client, in the header `Authorization: Bearer <token>`. Sign in with the agent's user and the project (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#sign-in)):
+The agent sends a token in the header `Authorization: Bearer <token>`, like any API client.
+
+**An API token** (since 4.3.0, recommended): an admin of the project creates it in **Settings → Users →** *the agent's user* **→ API tokens**, valid for up to a year, and copies it (it is shown only once) - see [API tokens](https://github.com/databucket/databucket-server/wiki/Users#api-tokens). The agent works with it until it expires or is revoked, without signing in again every day.
+
+**A sign-in token**: sign in with the agent's user and the project (see [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API#sign-in)):
 
 ```bash
 curl -s -H "Content-Type: application/json" \
@@ -41,7 +45,7 @@ curl -s -H "Content-Type: application/json" \
 
 Copy the `token` from the response. With single sign-on and the password sign-in switched off, get the token with a client token from the provider instead (see [Single sign-on → Robots](https://github.com/databucket/databucket-server/wiki/Single-sign-on#robots)).
 
-The token is valid for `jwt.expire.hours` (24 in the example configuration) and is bound to one project. When it expires, the agent's calls are refused (**401**): get a new token and update the client configuration. To work with another project, sign in with its `projectId`.
+A sign-in token is valid for `jwt.expire.hours` (24 in the example configuration). When it expires, the agent's calls are refused (**401**): get a new token and update the client configuration - or use an API token instead. Both kinds are bound to one project; to work with another project, use a token of that project.
 
 Keep the token out of files you commit: the examples below read it from the environment variable `DATABUCKET_TOKEN`.
 

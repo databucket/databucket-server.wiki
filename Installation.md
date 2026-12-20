@@ -78,6 +78,13 @@ databucket:
     max-failures: 5
 ```
 
+* **API tokens** (since 4.3.0) - the longest validity of a new [API token](https://github.com/databucket/databucket-server/wiki/Users#api-tokens) in days:
+```yaml
+databucket:
+  api-tokens:
+    max-days: 365
+```
+
 * **Activity and audit log** (since 3.22.0, on by default) - the changes of the settings, the sign-ins and the bulk operations, kept in the database for `retention-days` (0 = for ever) and removed every night, see [Activity](https://github.com/databucket/databucket-server/wiki/Activity):
 ```yaml
 databucket:
@@ -286,6 +293,7 @@ Each script runs in one transaction and can be run more than once.
 | 4.0.0 | — | No database changes. Replace the JAR file and reload open browser tabs. The new look: one kind of table everywhere (the classic bucket table and the view feature **Compact row actions** are gone; views that had it keep working), the pages of Settings and Management → Projects / Users as a list with the chosen item in tabs and one **Save**, **Reset password** with an optional forced change. No API changes. |
 | 4.1.0 | — | No database changes. Replace the JAR file. Property paths of classes, columns, filters, tasks and jobs are checked: a path like `$.a.b` (names of letters, digits, `_`, `-`, `( )` and spaces), anything else is refused with 400 - fix such paths before saving these items again. The column setting **Enabled** is gone: columns that were disabled are shown now (set **Hidden** or remove them). New: **Duplicate** of buckets and groups, **Reserve data** in saved tasks, Material icons and shapes in **Icons**. |
 | 4.2.0 | — | No database changes. Replace the JAR file and reload open browser tabs. New navigation: Settings and Management in the frame of the data with the areas **Data / Settings / Management** as icons in the bar (the close button X and the links at the bottom of the data panel are gone, **Info** is under **Swagger**), items of Settings / Management, the active bucket and an open row in the address (links to rows keep working, they open the table with the details of the row), **Open data** in Settings > Buckets / Views, **Edit view** in the menu of the views, search with **Ctrl+K**. No API changes. |
+| 4.3.0 | — | No database changes to run: the new table `api_tokens` is created at startup. Replace the JAR file and reload open browser tabs. New: [API tokens](https://github.com/databucket/databucket-server/wiki/Users#api-tokens) for AI agents and robots (Settings > Users > API tokens, ADMIN); optional setting `databucket.api-tokens.max-days` (365). API: `/api/users/{userId}/api-tokens`, header `Databucket-Token-Expires` in answers to requests with an API token. The panels of the details are shown one under the other in a narrow window. |
 | 3.30.2 | — | No database changes. Replace the JAR file. The search of a bucket ignores case and finds ids and tags too ([Searching](https://github.com/databucket/databucket-server/wiki/Searching)), new operators `ilike` / `!ilike`, **Reset to view's filter**, optional `skipReservedByOthers` when modifying data, fixes of Settings, Management and Tasks. |
 | 3.30.1 | — | No database changes. Replace the JAR file. The server uses Jackson 3; the JSON of the API stays the same. Properties `spring.jackson2.*` set by hand in 3.30.0 are `spring.jackson.*` again. |
 | 3.30.0 | — | No database changes. Replace the JAR file; Java 17 as before. The server runs on Spring Boot 4.2 (Spring Framework 7, Spring Security 7, Hibernate 7, Tomcat 11) and Spring AI 2.1: security fixes the 3.5 line could not get. The configuration keys keep working; `server.forward-headers-strategy` is deprecated (new name `server.request.header.forwarded.strategy`, the old one works until Spring Boot 4.4). MCP: clearer error messages for agents. |

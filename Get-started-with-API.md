@@ -59,6 +59,8 @@ The server checks the rules of the data requests and builds the SQL safely (see 
 
 The token is valid for the number of hours set in `jwt.expire.hours` (24 in the example configuration, see [Installation](https://github.com/databucket/databucket-server/wiki/Installation)). There is no refresh token: when the token expires, the API answers **401** and you sign in again. The token is bound to the project you signed in to; to work with another project, sign in with its `projectId`.
 
+**API tokens** (since 4.3.0): for a robot or an AI agent that runs for weeks, an admin of the project can create a token valid for up to a year in **Settings → Users → API tokens** (see [API tokens](https://github.com/databucket/databucket-server/wiki/Users#api-tokens)). Send it the same way, `Authorization: Bearer dbk_...`, instead of signing in; no password is needed in the robot's configuration.
+
 ### Data endpoints
 All data endpoints start with `<databucket url>/api/bucket/{bucketName}`, where `{bucketName}` is the bucket name.
 
