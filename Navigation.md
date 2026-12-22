@@ -15,14 +15,37 @@ This is the Databucket project view, where you work on the stored data.
 * **Data / Settings / Management** - the areas of the application, as icons in the top bar before the user profile, on every page; the current one is highlighted. **Settings** is the configuration of the current project (for users with the **ADMIN** role), **Management** the management of users and projects (for users with the **SUPER** role). A user who can open only the data doesn't see these icons.
 
 ### Search
-**Search** finds by name, as you type:
-* **Buckets** - opens the table of the bucket; the names of its groups are shown next to it,
-* **Views** - as *bucket › view*: opens the table of the bucket with the view,
-* **Pages** - the data and, by your role, the pages of **Settings** and **Management**,
-* **Settings** (for an admin) - classes, enums, tags, columns, filters and tasks: opens the item in Settings,
-* **Projects** - your other projects: switches to the project.
+**Search** takes you to a bucket, a row, a setting or a page without the mouse. The areas at the top of the window say where to look; choose one with a click or with **Tab** / **Shift+Tab**:
 
-The letters don't have to be next to each other (*ordr* finds *orders*); names starting with the text come first. With nothing typed, the search shows the buckets you opened last. Choose with the arrow keys and **Enter**, or click; **Esc** closes the search.
+| Area | What it finds | For |
+|---|---|---|
+| **All** | everything below by name, the pages of the application and your other projects | everyone |
+| **Data** | buckets, views (as *bucket › view*), rows by id and a text in the data of all buckets | everyone |
+| **Settings** | the pages of Settings and their items: teams, users, classes, icons, enums, groups, buckets, tags, columns, filters, views, tasks and jobs | **ADMIN** |
+| **Management** | the pages of Management, projects, and users by name or email (from 2 characters) | **SUPER** |
+
+Names starting with the text come first, then those containing it. When no name contains the text, its letters don't have to be next to each other (*ordr* finds *orders*). With nothing typed, the search shows the buckets you opened last, and in **Settings** and **Management** their pages.
+
+Choose with the arrow keys and **Enter**, or click; **Esc** closes the search.
+
+#### A row by its id
+* `15` or `#15` - the row 15 in the buckets you opened last,
+* `orders 15` - the row 15 in the buckets with *orders* in the name.
+
+The row opens with its details and is the only one in the table: the chip **Row 15** over the table says so. Remove the chip to see all the rows.
+
+#### A text in the data of all buckets
+In **Data**, type at least 3 characters: Databucket looks for the text in the data of all the buckets you have access to. In **All**, choose **Search the data of all buckets for "…"** at the end of the list.
+
+Each bucket with the text shows the number of its rows (up to 100, then *more than 100 rows*) and the first 3 of them:
+* **Enter** on the bucket opens its table with the text in the search field,
+* **Enter** on a row opens its details.
+
+Good to know:
+* The text is searched in the same way as in the table, see [Searching](https://github.com/databucket/databucket-server/wiki/Searching).
+* In a bucket with protected data you find only the rows reserved by you (an admin finds all of them).
+* The filter of the view still applies when the bucket opens, so its table may show fewer rows than the search counted.
+* A bucket is searched for at most 3 seconds, and all the buckets together for 10. A bucket there was no time for is marked *Not searched here*: open it to search in its table.
 
 ### Links
 The address in the browser shows where you are, so you can copy it, share it or bookmark it:

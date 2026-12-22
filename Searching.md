@@ -9,8 +9,11 @@ The search shows the rows that contain the typed text. It looks in:
 | **Properties** | any part of the text, in all the properties of the row: also nested ones, lists, and those without a column in the view. Numbers and `true` / `false` are found as text. The names of the properties are searched too: `email` finds every row that has a property with this name |
 | **Id** | the whole number, e.g. `125` (since 3.30.2) |
 | **Tag** | a part of the name of the tag (since 3.30.2) |
+| **Users of the row** | a part of the user name in owner, created by and modified by |
 
-It does not look in: reserved, owner, created by, created at, modified by, modified at. To find rows by them, use the [filters](https://github.com/databucket/databucket-server/wiki/Filtering).
+It does not look in: reserved, created at, modified at. To find rows by them, use the [filters](https://github.com/databucket/databucket-server/wiki/Filtering).
+
+To search in all the buckets at once, use **Ctrl+K** and the area **Data** (since 4.4.0), see [Navigation](https://github.com/databucket/databucket-server/wiki/Navigation#a-text-in-the-data-of-all-buckets).
 
 Good to know:
 * Upper and lower case don't matter (since 3.30.2), accents do: `zoe` doesn't find `Zoë`.
