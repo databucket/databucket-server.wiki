@@ -28,6 +28,8 @@ Names starting with the text come first, then those containing it. When no name 
 
 Choose with the arrow keys and **Enter**, or click; **Esc** closes the search.
 
+![Search in all areas](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/quick-search-all.png)
+
 #### A row by its id
 * `15` or `#15` - the row 15 in the buckets you opened last,
 * `orders 15` - the row 15 in the buckets with *orders* in the name.
@@ -46,6 +48,8 @@ Good to know:
 * In a bucket with protected data you find only the rows reserved by you (an admin finds all of them).
 * The filter of the view still applies when the bucket opens, so its table may show fewer rows than the search counted.
 * A bucket is searched for at most 3 seconds, and all the buckets together for 10. A bucket there was no time for is marked *Not searched here*: open it to search in its table.
+
+![Search in the data of all buckets](https://github.com/databucket/databucket-server-wiki-resources/blob/master/resources/project/quick-search-data.png)
 
 ### Links
 The address in the browser shows where you are, so you can copy it, share it or bookmark it:
