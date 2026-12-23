@@ -16,7 +16,7 @@ Creating classes is optional. A class is a set of defined properties. A class de
 
 (*) Displayed in the class selection window.
 
-A class can't be removed while it is used by other items (buckets, tags, columns or filters).
+A class can't be removed while it is used by other items (buckets, tags, columns, filters or tasks); the tab **Used in** shows them.
 
 ### Properties fields:
 * **Title** - column title that users see in the web application

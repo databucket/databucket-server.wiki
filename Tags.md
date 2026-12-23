@@ -17,3 +17,5 @@ A tag is available in a bucket when it is assigned to the bucket directly or to 
 * **Created at** - creation date and time
 * **Modified by** - last modifier
 * **Modified at** - last modification date and time
+
+The tab **Used in** shows the filters, tasks and jobs that use the tag. Such a tag can't be removed (since 4.5.0). A tag that is only on data rows can be removed; the rows keep its id.

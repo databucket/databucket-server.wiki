@@ -17,7 +17,7 @@ Creating enums is optional. With enums, you can strictly define the values that 
 
 (*) Displayed in the enums selection window.
 
-An enum can't be removed while it is used by other items (columns, filters or tasks).
+An enum can't be removed while it is used by other items (classes, columns, filters, tasks or jobs); the tab **Used in** shows them.
 
 ### Enum item fields: 
 * **Value** - value stored in the data properties

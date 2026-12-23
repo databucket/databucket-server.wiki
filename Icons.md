@@ -7,6 +7,14 @@ Custom icons can be used for:
 * **buckets** (the **Icon** field, see [Buckets](https://github.com/databucket/databucket-server/wiki/Buckets)),
 * **enum items** (the **Icon** field, see [Enums](https://github.com/databucket/databucket-server/wiki/Enums)).
 
+### Choosing an icon
+Edit a bucket or an item of an enum and click its icon. The window has:
+* **Color** - a palette; the first circle is the colour of the theme, the last one any other colour (a picker or a code, e.g. `#1e88e5`),
+* **Project icons** - the icons of this project, from **Settings → Icons**,
+* **Material icons** - the built-in ones; for an icon that isn't in the list type its name (**More icons...** opens the whole set).
+
+The previews show the icon in light mode, in dark mode and in the bar. Only **Save** takes the choice; **Cancel**, **Esc** and a click beside the window leave the icon as it was.
+
 ### Adding icons
 1. Open **Settings → Icons** and click **Add**.
 2. In **Load**, choose where the picture comes from:
@@ -24,7 +32,8 @@ A file that can't be used is refused with the reason, e.g. `It isn't an SVG file
 **Limits.** An icon may only draw a picture: scripts, links, styles, embedded or external images, foreign content and references to external resources are removed when the file is loaded, and refused when an icon is saved through the API. An icon can have at most 32 KB.
 
 ### Icon fields: 
-* **Image** - preview of the icon
+* **Image** - preview of the icon, also as it looks in light mode, in dark mode and in the bar
+* **Used in** - the buckets and enums with this icon
 * **Name** - icon name (3-200 characters)
 * **Created by** - creator name
 * **Created at** - creation date and time

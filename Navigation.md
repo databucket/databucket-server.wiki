@@ -10,9 +10,14 @@ This is the Databucket project view, where you work on the stored data.
 * **User profile** - your user name and roles; **Current project** - the active project; **Switch project** - your other projects, sorted by name (click one to switch; shown when you are assigned to at least two projects); switching between the light and dark theme (**Dark mode** / **Light mode**), and **Logout**. The browser tab shows the active project (*Databucket - &lt;project&gt;*).
 * **Overview** - the buckets of the project with their numbers of rows and reserved rows and the size of their history; buckets without access can be asked for. See [Overview](https://github.com/databucket/databucket-server/wiki/Overview).
 * **Swagger** - the API documentation (available for users with the **ROBOT** role). See [Get started with API](https://github.com/databucket/databucket-server/wiki/Get-started-with-API).
-* **Application info** - under **Swagger**: the application version, useful links and the technology stack.
+* **Info** - at the bottom of the side panel, also in **Settings** and **Management**: the application version, useful links and the technology stack.
 * **Search** - the magnifier in the top bar, or **Ctrl+K** (**⌘K** on a Mac) on any page. See [Search](#search).
 * **Data / Settings / Management** - the areas of the application, as icons in the top bar before the user profile, on every page; the current one is highlighted. **Settings** is the configuration of the current project (for users with the **ADMIN** role), **Management** the management of users and projects (for users with the **SUPER** role). A user who can open only the data doesn't see these icons.
+
+### Linked items
+In **Settings** and **Management** an item often points to others, e.g. a view to its columns and filter. While the item is only read, the arrow next to such a field, or in a row of a list, opens the other item on its own page; go back with the browser's **Back**. The arrows are not shown while you edit.
+
+The tab **Used in** of columns, filters, classes, enums, icons, tasks and tags works the other way: it lists the items that use this one. Items used nowhere are grey and italic in the list.
 
 ### Search
 **Search** takes you to a bucket, a row, a setting or a page without the mouse. The areas at the top of the window say where to look; choose one with a click or with **Tab** / **Shift+Tab**:
